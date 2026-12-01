@@ -1,7 +1,7 @@
 name: MOIS temporal control526 private review handoff
 on:
   pull_request:
-    branches: [analysis/mois-temporal526-review-20261201]
+    branches: [analysis/mois-remote356-review-20261201]
     paths:
       - scripts/analysis/mois_temporal526_review_20261201.py
       - .github/workflows/mois-temporal526-review-handoff-20261201.yml
