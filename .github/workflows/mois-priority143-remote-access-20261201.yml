@@ -1,4 +1,4 @@
-name: MOIS priority143 frozen image access (aggregate only)
+name: MOIS priority143 frozen image access and encrypted private handoff
 on:
   pull_request:
     branches: [analysis/mois-global-floral-colour-assembly-null-20261118]
@@ -26,7 +26,7 @@ jobs:
           python-version: '3.12'
       - name: Install numerical and source-access dependencies
         run: |
-          python -m pip install --disable-pip-version-check 'numpy==2.1.3' 'pandas==2.2.3' 'pyarrow==19.0.1' 'pyproj==3.7.1' 'geopandas==1.1.1' 'shapely==2.2.0' 'pyogrio==0.13.0' 'scikit-learn==1.8.0' 'requests==2.32.3' 'pillow>=11,<13'
+          python -m pip install --disable-pip-version-check 'numpy==2.1.3' 'pandas==2.2.3' 'pyarrow==19.0.1' 'pyproj==3.7.1' 'geopandas==1.1.1' 'shapely==2.2.0' 'pyogrio==0.13.0' 'scikit-learn==1.8.0' 'requests==2.32.3' 'pillow>=11,<13' 'cryptography>=44,<48'
           python -m py_compile scripts/analysis/mois_priority143_remote_access_20261201.py
       - name: Retrieve only previously frozen MOIS numerical inputs
         run: |
@@ -45,9 +45,84 @@ jobs:
           EOF
           curl --fail --silent --show-error --location --retry 2 --max-time 90 'https://raw.githubusercontent.com/tdwg/wgsrpd/52da7828aba9d461dd133c27b3bd7a4407161f54/geojson/level3.geojson' -o source/tdwg.geojson
           echo 'c172bcf6aba20e19477adc60aebf0023068f0175dca8480f0760b090dcf64840  source/tdwg.geojson' | sha256sum -c
-      - name: Rebuild exactly 143 frozen IDs and run bounded read-only access checks
+      - name: Rebuild exactly 143 frozen IDs and encrypt image review payload in memory
         run: |
-          python -m scripts.analysis.mois_priority143_remote_access_20261201 --source source --out access-result
+          python - <<'PY'
+          import io,json,os,time,zipfile
+          from pathlib import Path
+          from PIL import Image
+          from cryptography.hazmat.primitives import hashes,serialization
+          from cryptography.hazmat.primitives.asymmetric import padding
+          from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+          from scripts.analysis import mois_priority143_remote_access_20261201 as m
+          public_pem="-----BEGIN PUBLIC KEY-----\nMIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAlOXgqtL3v5/B5bqIcp+1\npJvd6h1gCpFbTVhqtqPwcaEoSGWuQTj39U4cpwIpQTU3aw59yhdkOHFXFEf+zsW7\nrfmTHze9zaay7fCeD1bB3bMysG26HZdFbHfYPS89qAE28P2zOsTCLD2rjiosp6Wd\ndO5EoKvlYRl5iDp26qxLOrMO64I/vZqXHNES7tV95csVfFSxjtELTPvpzcpp8FZY\nNbxkBrTQa9t+586nfP/KJxKShMygZXNfz2OtvVJjTEEqDvTPswGOAnfEqKzLaS1k\nlgWNorttedvWK77mvnOoyQDicxLiXzCA9SaxVOGx5R7led0ajYtmJowINvY8c//O\nwZG4jeLLGei5+80JYV+WWkN1L19oF91GRoMGd9hLhD8ptTuXImsWKGcxQNWwf0YI\nwpyQz6nU2/DSjyX7qjFuePqmFYC/0QmbbVTp1LYPfsaZIFA8n11o4qy8popsFamh\nUdRlNFxPAoUawlg9vgf3aD8klWl5mNJhwq6hiyPc2esbAgMBAAE=\n-----END PUBLIC KEY-----\n".encode()
+          public=serialization.load_pem_public_key(public_pem)
+          assert public.key_size==3072
+          fingerprint=m.sha(public_pem)
+          out=Path('access-result'); out.mkdir()
+          p=m.reconstruct(Path('source'))
+          print('Frozen source identity passed',flush=True)
+          meta={}; captured={}
+          original_getjson=m.getjson
+          def record_json(session,url,params=None):
+              data,status=original_getjson(session,url,params)
+              for obs in (data or {}).get('results',[]):
+                  pos=any(str(a.get('controlled_attribute_id'))=='12' and str(a.get('controlled_value_id'))=='13' for a in obs.get('annotations',[]) or [])
+                  photos=list(obs.get('photos') or [])+[a.get('photo') or {} for a in obs.get('observation_photos') or []]
+                  for photo in photos:
+                      pid=str(photo.get('id',''))
+                      if pid.isdecimal():
+                          meta[pid]={'license':(photo.get('license_code') or '').lower(),'attribution':photo.get('attribution') or '', 'flowers_annotation_present':pos}
+              return data,status
+          def capture_image(session,url,photo):
+              time.sleep(.55)
+              try:
+                  with session.get(url,stream=True,timeout=(10,30),allow_redirects=False) as r:
+                      if r.status_code!=200:return 'http_'+str(r.status_code),None
+                      raw=bytearray()
+                      for b in r.iter_content(65536):
+                          raw.extend(b)
+                          if len(raw)>8*1024*1024:return 'image_size_limit',None
+                  with Image.open(io.BytesIO(raw)) as im: im.verify()
+                  with Image.open(io.BytesIO(raw)) as im:
+                      im.load(); w,h=im.size; fmt=im.format
+                  if min(w,h)<1:return 'invalid_dimensions',None
+                  if fmt not in ('JPEG','PNG','WEBP'):return 'unsupported_format',None
+                  info={'sha256':m.sha(raw),'size':len(raw),'width':w,'height':h}
+                  if photo in captured:return 'duplicate_capture',None
+                  if meta.get(photo,{}).get('license') not in m.LICENSES:return 'capture_metadata_unverified',None
+                  captured[photo]=(bytes(raw),dict(info,photo_id=photo,source_url=url,source_page='https://www.inaturalist.org/photos/'+photo,format=fmt,**meta[photo]))
+                  return 'decoded',info
+              except Exception as e:return type(e).__name__,None
+          m.getjson=record_json
+          m.image_access=capture_image
+          m.audit(p,out)
+          receipt=json.loads((out/'receipt.json').read_text())
+          assert len(captured)==receipt['decoded_images']>0
+          assert set(captured).issubset(set(p.photo_id))
+          assert sum(len(b) for b,_ in captured.values())<=256*1024*1024
+          archive=io.BytesIO()
+          with zipfile.ZipFile(archive,'w',compression=zipfile.ZIP_STORED) as z:
+              manifest=[]
+              for pid,(raw,row) in sorted(captured.items()):
+                  ext={'JPEG':'jpg','PNG':'png','WEBP':'webp'}[row['format']]
+                  member='images/'+pid+'.'+ext
+                  z.writestr(member,raw)
+                  manifest.append(dict(row,member=member))
+              z.writestr('manifest.json',json.dumps({'schema':'mois_private_image_transfer_v1','photo_id_set_sha256':m.ID_SHA,'records':manifest},sort_keys=True))
+              z.writestr('access_receipt.json',(out/'receipt.json').read_bytes())
+          aad=('MOIS priority143 private transfer v1 '+m.ID_SHA+' '+fingerprint).encode()
+          key=AESGCM.generate_key(bit_length=256)
+          nonce=os.urandom(12)
+          cipher=AESGCM(key).encrypt(nonce,archive.getvalue(),aad)
+          wrapped=public.encrypt(key,padding.OAEP(mgf=padding.MGF1(algorithm=hashes.SHA256()),algorithm=hashes.SHA256(),label=None))
+          transfer=Path('encrypted-transfer');transfer.mkdir()
+          (transfer/'payload.aesgcm').write_bytes(cipher)
+          (transfer/'wrapped_key.bin').write_bytes(wrapped)
+          transport={'schema':'mois_private_image_transfer_v1','recipient_public_key_sha256':fingerprint,'source_photo_id_set_sha256':m.ID_SHA,'encrypted_image_count':len(captured),'payload_sha256':m.sha(cipher),'wrapped_key_sha256':m.sha(wrapped),'nonce_hex':nonce.hex(),'aad':aad.decode(),'plaintext_image_or_id_export':False,'independent_botanical_labels':0,'encryption':'RSA-OAEP-SHA256 (3072-bit) + AES-256-GCM'}
+          (transfer/'transport_receipt.json').write_text(json.dumps(transport,indent=2,sort_keys=True)+'\n')
+          print('Encrypted transfer complete: '+str(len(captured))+' medium images; no botanical labels',flush=True)
+          PY
       - name: Check aggregate receipt
         run: |
           python - <<'PY'
@@ -67,4 +142,11 @@ jobs:
           name: mois-priority143-access-aggregate-only-20261201
           path: access-result/receipt.json
           retention-days: 30
+          if-no-files-found: error
+      - name: Preserve encrypted review transfer only
+        uses: actions/upload-artifact@v4
+        with:
+          name: mois-priority143-encrypted-review-handoff-20261201
+          path: encrypted-transfer/
+          retention-days: 7
           if-no-files-found: error
