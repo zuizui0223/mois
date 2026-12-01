@@ -1,0 +1,80 @@
+name: MOIS temporal control526 private review handoff
+on:
+  pull_request:
+    branches: [analysis/mois-remote356-review-20261201]
+    paths:
+      - scripts/analysis/mois_temporal526_review_20261201.py
+      - .github/workflows/mois-temporal526-review-handoff-20261201.yml
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: mois-temporal526-frozen-review-20261201
+  cancel-in-progress: false
+jobs:
+  frozen-source-access:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install numerical and source-access dependencies
+        run: |
+          python -m pip install --disable-pip-version-check 'numpy==2.1.3' 'pandas==2.2.3' 'pyarrow==19.0.1' 'pyproj==3.7.1' 'geopandas==1.1.1' 'shapely==2.2.0' 'pyogrio==0.13.0' 'scikit-learn==1.8.0' 'requests==2.32.3' 'pillow>=11,<13' 'cryptography>=44,<48'
+          python -m py_compile scripts/analysis/mois_temporal526_review_20261201.py
+      - name: Retrieve only previously frozen MOIS numerical inputs
+        run: |
+          set -euo pipefail
+          mkdir -p source
+          while read -r id label digest; do
+            curl --fail --silent --show-error --location --retry 2 --max-time 180 \
+              -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' \
+              "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" -o "source/$label.zip"
+            echo "$digest  source/$label.zip" | sha256sum -c
+          done <<'EOF'
+          14166701658 gbif 422f6d6489e61c6e57c5d51db614e47f613039781a901e3fd3481c13b2b085c2
+          12955803563 obs 66add2828a81a4fafd4def0f542aace00bcaec5a8faca5cd18e26c1ee8aa4593
+          14710329666 native c031cf8fe3f80d6cf868ee20477fdb4c550b836435b79ae16d75e771c564f951
+          12174290403 wcvp c10d8fc7bf39b0cb404d5eaa09e3e520596b8d1a9284e643dd007d5b485a93cf
+          EOF
+          curl --fail --silent --show-error --location --retry 2 --max-time 90 'https://raw.githubusercontent.com/tdwg/wgsrpd/52da7828aba9d461dd133c27b3bd7a4407161f54/geojson/level3.geojson' -o source/tdwg.geojson
+          echo 'c172bcf6aba20e19477adc60aebf0023068f0175dca8480f0760b090dcf64840  source/tdwg.geojson' | sha256sum -c
+      - name: Rebuild full and prior frozen pools; retrieve temporal526 envelope and encrypt
+        run: |
+          python -m scripts.analysis.mois_temporal526_review_20261201 --source source --out access-result --encrypted encrypted-transfer
+      - name: Check aggregate and encrypted handoff receipts
+        run: |
+          python - <<'PY'
+          import json,hashlib
+          from pathlib import Path
+          r=json.loads(Path('access-result/receipt.json').read_text())
+          e=json.loads(Path('encrypted-transfer/transport_receipt.json').read_text())
+          assert r['frozen_photo_count']==526 and r['acquisition_envelope_count']==526 and r['primary_envelope_count']==347 and r['exploratory_increment_count']==179 and r['prior_pool_count']==1123
+          assert sum(r['terminal_counts'].values())==526
+          assert r['independent_botanical_labels']==e['independent_botanical_labels']==0
+          assert not r['plaintext_photo_pixels_or_individual_identifiers_exported'] and not e['plaintext_image_or_id_export']
+          assert 0<r['decoded_images']==e['encrypted_image_count']<=526
+          assert hashlib.sha256(Path('encrypted-transfer/payload.aesgcm').read_bytes()).hexdigest()==e['payload_sha256']
+          assert hashlib.sha256(Path('encrypted-transfer/wrapped_key.bin').read_bytes()).hexdigest()==e['wrapped_key_sha256']
+          PY
+      - name: Preserve aggregate receipt only (no raw images or IDs)
+        if: always() && hashFiles('access-result/receipt.json') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: mois-temporal526-access-aggregate-only-20261201
+          path: access-result/receipt.json
+          retention-days: 30
+          if-no-files-found: error
+      - name: Preserve encrypted review transfer only
+        uses: actions/upload-artifact@v4
+        with:
+          name: mois-temporal526-encrypted-review-handoff-20261201
+          path: encrypted-transfer/
+          retention-days: 7
+          if-no-files-found: error
