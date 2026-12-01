@@ -1,0 +1,278 @@
+#!/usr/bin/env python3
+"""Rebuild the frozen 767-photo 5km/7d pool; transfer only 624 previously unacquired images.
+Only encrypted private image payloads and aggregate receipts may leave the runner.
+No new flower-stage or colour labels, no selection test.
+"""
+import argparse,hashlib,io,json,re,time,zipfile,os
+from cryptography.hazmat.primitives import hashes,serialization
+from cryptography.hazmat.primitives.asymmetric import padding
+from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+from collections import Counter
+from pathlib import Path
+from urllib.parse import urlsplit,urlunsplit
+import numpy as np,pandas as pd
+from pyproj import Transformer
+from sklearn.neighbors import BallTree
+from PIL import Image
+import requests
+from scripts.analysis.mois_native_hue9_whitefixed8_georegion_null_20261121 import source_guild_rows
+
+PIN={
+ 'gbif':('422f6d6489e61c6e57c5d51db614e47f613039781a901e3fd3481c13b2b085c2','all_37104_accepted_species_grid_coverage_and_photo9.csv.gz','6ce4ac5289dccfdfce3dae946de3b1617bbc646eba76de75086c59795e5a4603'),
+ 'obs':('66add2828a81a4fafd4def0f542aace00bcaec5a8faca5cd18e26c1ee8aa4593','canonical_observations_climate.csv.gz','f033661d76e07898a5c13199a55c5d0ce6e55353daa48b0058c456979e90644c'),
+ 'native':('c031cf8fe3f80d6cf868ee20477fdb4c550b836435b79ae16d75e771c564f951','native_photo9_georegion_cells.csv.gz','e07c5906c10bc6944189053ee11ef35da6b76f0f93365b74ac0d13f1d71b327e')
+}
+WCVP_SHA='c10d8fc7bf39b0cb404d5eaa09e3e520596b8d1a9284e643dd007d5b485a93cf'
+TDWG_SHA='c172bcf6aba20e19477adc60aebf0023068f0175dca8480f0760b090dcf64840'
+PAIR_SHA='e00b0408055984abfe4ec0ff0a24833fc148888afd1ea0e0c9b270a077d08b11'
+PRIOR_SHA='8ebafc9796cd9ad16b6901b0ef42216f99a4052ae999c70d38b8f3d60a18ee07'
+FULL_SHA='f4a28b8f118999cbb7227c5c370176fbf55842ff1f5d645f16a5bffeb7f4c2dd'
+ID_SHA='82d57e3a29bf0a39fe60c96df7bac58e50749e05317b01bc9fa1a146c08ddefd'
+N_NEW=624
+HUES='white yellow orange red pink magenta purple blue bronze'.split()
+HOSTS={'inaturalist-open-data.s3.amazonaws.com','static.inaturalist.org','www.inaturalist.org','inaturalist.org'}
+LICENSES={'cc0','cc-by','cc-by-sa','cc-by-nc','cc-by-nc-sa','cc-by-nd','cc-by-nc-nd'}
+UA='MOIS research source-identity and image-access QA/1.0'
+
+def sha(x):return hashlib.sha256(x).hexdigest()
+def guard(ok,msg):
+    if not ok:raise ValueError(msg)
+def read_csv(root,k):
+    outer,member,inner=PIN[k]
+    p=root/(k+'.zip');guard(sha(p.read_bytes())==outer,'Outer SHA '+k)
+    with zipfile.ZipFile(p) as z:b=z.read(member)
+    guard(sha(b)==inner,'Inner SHA '+k)
+    return pd.read_csv(io.BytesIO(b),compression='gzip',dtype=str,keep_default_na=False)
+
+def reconstruct(root):
+    cat=read_csv(root,'gbif');ref=read_csv(root,'native')
+    guard(len(cat)==37104 and cat.key.is_unique and cat.species.is_unique,'Catalogue drift')
+    coords=ref[['grid_x','grid_y']].astype(int)
+    guard(len(coords)==18577 and not coords.duplicated().any(),'Coordinate source drift')
+    with zipfile.ZipFile(root/'gbif.zip') as z:b=z.read('all_37104_species_x_EPSG6933_100km_cells.parquet')
+    guard(sha(b)==PAIR_SHA,'GBIF pair member SHA')
+    pairs=pd.read_parquet(io.BytesIO(b),columns=['specieskey','grid_x','grid_y','occurrence_count'])
+    pairs['specieskey']=pairs.specieskey.astype(str)
+    guard(len(pairs)==5493931 and pairs.occurrence_count.sum()==396142825,'GBIF pair counts')
+    wcvp=root/'wcvp';wcvp.mkdir()
+    guard(sha((root/'wcvp.zip').read_bytes())==WCVP_SHA,'WCVP outer SHA')
+    with zipfile.ZipFile(root/'wcvp.zip') as z:
+        for n in ['mois350399_wcvp_TDWG3_source_only_taxon_native_receipt.json','mois350399_wcvp_accepted_native_distribution_TDWG3.csv.gz','mois350399_wcvp_source_taxon_exact_name_resolution.csv.gz']:
+            (wcvp/n).write_bytes(z.read(n))
+    guard(sha((root/'tdwg.geojson').read_bytes())==TDWG_SHA,'TDWG SHA')
+    cohorts,audit=source_guild_rows(pairs,cat,coords,wcvp,root/'tdwg.geojson',coords)
+    native=cohorts['strict_native'];ci=native['cell_index'];si=native['species_index']
+    n=len(cat);h=cat.source_hue9.map({k:i for i,k in enumerate(HUES)}).to_numpy(int)
+    count=np.bincount(ci.astype(np.int64)*9+h[si],minlength=len(coords)*9).reshape(-1,9)
+    guard(len(ci)==2271852 and len(np.unique(si))==34781,'Native pair counts')
+    guard(np.array_equal(count,ref[[f'strict_native_observed_{k}_species' for k in HUES]].to_numpy(int)),'Native counts not exactly replayed')
+    d=read_csv(root,'obs')
+    guard(len(d)==1032882 and d.observation_id.is_unique and d.photo_id.is_unique,'Observation source drift')
+    d=d[d.source_subarm.eq('historical_main')&d.strict9.eq('True')].copy()
+    guard(len(d)==304668,'Strict historical count')
+    cat['si']=np.arange(n)
+    x=cat[~cat.inat_taxon_id.duplicated(False)][['si','inat_taxon_id','species']]
+    d=d.merge(x,on='inat_taxon_id',validate='many_to_one')
+    guard(len(d)==283422,'Taxon match count')
+    d['date']=pd.to_datetime(d.observed_on,errors='coerce')
+    d['lat']=pd.to_numeric(d.latitude,errors='coerce');d['lon']=pd.to_numeric(d.longitude,errors='coerce')
+    d=d[d.date.dt.year.between(2019,2025)&d.lat.between(-90,90)&d.lon.between(-180,180)].copy()
+    guard(len(d)==221753,'Dated count')
+    d['genus']=d.species.str.split().str[0]
+    d['year']=d.date.dt.year.astype(int);d['day']=d.date.dt.dayofyear.astype(int)
+    xx,yy=Transformer.from_crs('EPSG:4326','EPSG:6933',always_xy=True).transform(d.lon.to_numpy(),d.lat.to_numpy())
+    ix=pd.MultiIndex.from_frame(coords).get_indexer(pd.MultiIndex.from_arrays([np.floor(xx/100000).astype(int),np.floor(yy/100000).astype(int)]))
+    ok=(ix>=0)&np.isin(ix.astype(np.int64)*n+d.si.to_numpy(np.int64),ci.astype(np.int64)*n+si)
+    q=d[ok].reset_index(drop=True)
+    guard(len(q)==90610 and q.species.nunique()==7287,'Native observation replay failed')
+    focal={1:set(),5:set()};pool={1:set(),5:set()}
+    for year,t in q.groupby('year',sort=True):
+        r=np.deg2rad(t[['lat','lon']].to_numpy());tree=BallTree(r,metric='haversine')
+        g=t.genus.to_numpy();sp=t.si.to_numpy();day=t.day.to_numpy();idx=t.index.to_numpy()
+        for start in range(0,len(t),1000):
+            inds,dist=tree.query_radius(r[start:start+1000],r=5/6371.0088,return_distance=True)
+            for j,(ns,dd) in enumerate(zip(inds,dist),start=start):
+                good=(g[ns]!=g[j])&(np.abs(day[ns]-day[j])<=7)
+                for radius in (1,5):
+                    take=ns[good&(dd<=radius/6371.0088)]
+                    if len(np.unique(sp[take]))>=10:
+                        focal[radius].add(int(idx[j]));pool[radius].add(int(idx[j]));pool[radius].update(int(k) for k in idx[take])
+    prior=q.loc[sorted(pool[1])].copy();full=q.loc[sorted(pool[5])].copy()
+    def idhash(df):
+        guard(df.photo_id.is_unique and df.observation_id.is_unique,'Duplicated source identities')
+        return sha(('\n'.join(sorted(df.photo_id))+'\n').encode())
+    guard(len(focal[1])==47 and len(prior)==143 and idhash(prior)==PRIOR_SHA,'Original priority143 replay failed')
+    guard(len(focal[5])==359 and len(full)==767 and idhash(full)==FULL_SHA,'5km complete identity replay failed')
+    guard(set(prior.photo_id)<=set(full.photo_id),'Previously acquired pool not nested')
+    p=full[~full.photo_id.isin(set(prior.photo_id))].copy()
+    guard(len(p)==N_NEW and idhash(p)==ID_SHA and not set(p.photo_id)&set(prior.photo_id),'Missing-only identity gate; STOP before network')
+    return p,set(prior.observation_id)
+
+def getjson(session,url,params=None):
+    time.sleep(1.2)
+    try:
+        with session.get(url,params=params,timeout=(10,35),stream=True) as r:
+            if r.status_code!=200:return None,'http_'+str(r.status_code)
+            raw=bytearray()
+            for b in r.iter_content(65536):
+                raw.extend(b)
+                if len(raw)>12*1024*1024:return None,'metadata_size_limit'
+            obj=json.loads(raw)
+            return obj,'ok'
+    except Exception as e:return None,type(e).__name__
+
+def safe_medium(url,photo):
+    p=urlsplit(url)
+    if p.scheme!='https' or p.hostname not in HOSTS or p.username or p.password:return None
+    m=re.fullmatch(r'/photos/(\d+)/(?:square|small|medium|large|original)\.(jpe?g|png|webp)',p.path,re.I)
+    if not m or m.group(1)!=photo:return None
+    return urlunsplit(('https',p.netloc,'/photos/'+photo+'/medium.'+m.group(2),'',''))
+
+def image_access(session,url,photo):
+    time.sleep(.55)
+    try:
+        with session.get(url,stream=True,timeout=(10,30),allow_redirects=False) as r:
+            if r.status_code!=200:return 'http_'+str(r.status_code),None
+            raw=bytearray()
+            for b in r.iter_content(65536):
+                raw.extend(b)
+                if len(raw)>8*1024*1024:return 'image_size_limit',None
+        with Image.open(io.BytesIO(raw)) as im:
+            im.verify()
+        with Image.open(io.BytesIO(raw)) as im:
+            im.load();w,h=im.size
+        if min(w,h)<1:return 'invalid_dimensions',None
+        return 'decoded',{'sha256':sha(raw),'size':len(raw),'width':w,'height':h}
+    except Exception as e:return type(e).__name__,None
+
+def audit(p,out,prior_obs):
+    session=requests.Session();session.headers['User-Agent']=UA
+    num=sorted(p.loc[p.observation_id.str.isdecimal(),'observation_id'])
+    uu=sorted(p.loc[~p.observation_id.str.isdecimal(),'observation_id'])
+    guard(len(num)==559 and len(uu)==65,'ID namespace drift')
+    index={};calls=Counter()
+    def register(o):
+        for key in (str(o.get('id','')),str(o.get('uuid',''))):
+            if key:index[key]=o
+    for start in range(0,len(num),20):
+        data,status=getjson(session,'https://api.inaturalist.org/v1/observations/'+','.join(num[start:start+20]),{'per_page':200})
+        calls[status]+=1
+        for o in (data or {}).get('results',[]):register(o)
+    for u in uu:
+        guard(bool(re.fullmatch(r'[0-9a-fA-F-]{36}',u)),'Invalid UUID')
+        data,status=getjson(session,'https://api.inaturalist.org/v2/observations/'+u,{'fields':'id,uuid'})
+        calls[status]+=1
+        for o in (data or {}).get('results',[]):
+            if str(o.get('uuid',''))!=u or not str(o.get('id','')).isdecimal():continue
+            data2,status2=getjson(session,'https://api.inaturalist.org/v1/observations/'+str(o['id']))
+            calls[status2]+=1
+            for row in (data2 or {}).get('results',[]):register(row)
+    states=Counter();ann=Counter();lic=Counter();decoded=[];canonical=set()
+    for row in p.itertuples(index=False):
+        o=index.get(row.observation_id)
+        if not o:states['observation_not_resolved']+=1;continue
+        photos={str(x.get('id')):x for x in (o.get('photos') or [])}
+        for op in (o.get('observation_photos') or []):
+            x=op.get('photo') or {}
+            if x.get('id') is not None:photos[str(x['id'])]=x
+        photo=photos.get(row.photo_id)
+        if not photo:states['photo_membership_not_matched']+=1;continue
+        if str((o.get('taxon') or {}).get('id',''))!=row.inat_taxon_id:
+            states['taxon_changed_or_missing']+=1;continue
+        if str(o.get('observed_on',''))[:10]!=row.observed_on[:10]:
+            states['date_changed_or_missing']+=1;continue
+        cid=str(o.get('id',''))
+        if {cid,str(o.get('uuid',''))}&prior_obs:states['alias_of_previous_143_observation']+=1;continue
+        if cid in canonical:states['canonical_observation_alias']+=1;continue
+        canonical.add(cid)
+        pos=any(str(a.get('controlled_attribute_id'))=='12' and str(a.get('controlled_value_id'))=='13' for a in o.get('annotations',[]) or [])
+        ann['flowers_annotation_present' if pos else 'no_positive_annotation_seen']+=1
+        license=(photo.get('license_code') or '').lower()
+        lic[license if license in LICENSES else 'missing_or_other']+=1
+        if license not in LICENSES:states['open_license_not_verified']+=1;continue
+        url=safe_medium(photo.get('url') or '',row.photo_id)
+        if not url:states['provider_url_unverified']+=1;continue
+        status,info=image_access(session,url,row.photo_id)
+        states[status]+=1
+        if info:decoded.append(info)
+    guard(sum(states.values())==N_NEW,'Incomplete audit')
+    receipt={'status':'complete_access_audit','frozen_photo_count':N_NEW,'photo_id_set_sha256':ID_SHA,'full_pool_count':767,'full_pool_sha256':FULL_SHA,'excluded_previous_photo_count':143,'excluded_previous_photo_sha256':PRIOR_SHA,'full_pool_focal_count':359,
+      'api_call_counts':dict(calls),'terminal_counts':dict(states),'annotation_counts_after_identity_gate':dict(ann),
+      'license_counts_after_identity_gate':dict(lic),'decoded_images':len(decoded),'distinct_decoded_payload_hashes':len({a['sha256'] for a in decoded}),
+      'decoded_total_bytes':sum(a['size'] for a in decoded),'independent_botanical_labels':0,
+      'plaintext_photo_pixels_or_individual_identifiers_exported':False,'scope':'current metadata + medium provider image access only; missing annotation not nonflowering'}
+    (out/'receipt.json').write_text(json.dumps(receipt,indent=2,sort_keys=True)+'\n')
+    print(json.dumps(receipt,sort_keys=True),flush=True)
+
+PUBLIC_PEM="-----BEGIN PUBLIC KEY-----\nMIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEA7S6WvOwm8nVEzza9YMfI\nLeOEz+W2Tc8ukunrVJwOkHNBjWPy+djGoqG9fYlMP7yNdb5+RzwYh3CjBiinDwyF\nhkjr4o40mNl8hV064vh4Y4FOLgfVyB/gZtABVU2nJDdwDF3+IDdVZ+Iia1mT2jgA\nI/GW+h7AFQLSWKnZSdrXH8LOWPrhiunw4z0G/9oebQFNWMHfyFezj6Uuxge77Owp\nV1ITXEVtupjz1pPmjOTR4WCG3C/il3Zh5gDEC95wILLajHNBS4QKvkN9aV4TLwHS\nEZKOP8kraiGgTY4/WIn1XXjOhM85Hy+IsQJU3jFwZYLO8eIk3wNfB9B9OOLRfaE2\n5JOF/uV8aTHGdpjh/f+IJeRiNNJsKRDhmOGTkEYySnpX/aXCQNY8y66xdi6wNT9+\n5GWLQaUNJYuG/hHePJWzPF0+LjmPWOoLXzDCEGRUQwjx6jkloQXVaq1KctPfOPJ9\nb5QK3Jh7DrWpNDMla8U3GO63AulOimZ8l9z8Ax7maXQ9AgMBAAE=\n-----END PUBLIC KEY-----\n".encode()
+PUBLIC_SHA='43c269ad2b93509136ab6d3e16a3e1c48fff5f09a5fa6c8971091797d717393c'
+SCHEMA='mois_5km624_private_image_transfer_v1'
+# In-memory capture only; no raw replies or images written to disk.
+META={}; CAPTURED={}
+_original_getjson=getjson
+def record_json(session,url,params=None):
+    data,status=_original_getjson(session,url,params)
+    for obs in (data or {}).get('results',[]):
+        pos=any(str(a.get('controlled_attribute_id'))=='12' and str(a.get('controlled_value_id'))=='13' for a in obs.get('annotations',[]) or [])
+        photos=list(obs.get('photos') or [])+[a.get('photo') or {} for a in obs.get('observation_photos') or []]
+        for photo in photos:
+            pid=str(photo.get('id',''))
+            if pid.isdecimal():
+                META[pid]={'license':(photo.get('license_code') or '').lower(),'attribution':photo.get('attribution') or '',
+                           'flowers_annotation_present':pos,'canonical_observation_id':str(obs.get('id','')),'canonical_observation_uuid':str(obs.get('uuid',''))}
+    return data,status
+def capture_image(session,url,photo):
+    time.sleep(.8)
+    try:
+        with session.get(url,stream=True,timeout=(10,30),allow_redirects=False) as r:
+            if r.status_code!=200:return 'http_'+str(r.status_code),None
+            raw=bytearray()
+            for b in r.iter_content(65536):
+                raw.extend(b)
+                if len(raw)>8*1024*1024:return 'image_size_limit',None
+        with Image.open(io.BytesIO(raw)) as im:im.verify()
+        with Image.open(io.BytesIO(raw)) as im:
+            im.load(); w,h=im.size; fmt=im.format
+        if min(w,h)<1:return 'invalid_dimensions',None
+        if fmt not in ('JPEG','PNG','WEBP'):return 'unsupported_format',None
+        info={'sha256':sha(raw),'size':len(raw),'width':w,'height':h}
+        if photo in CAPTURED:return 'duplicate_capture',None
+        if META.get(photo,{}).get('license') not in LICENSES:return 'capture_metadata_unverified',None
+        CAPTURED[photo]=(bytes(raw),dict(info,photo_id=photo,source_url=url,source_page='https://www.inaturalist.org/photos/'+photo,format=fmt,**META[photo]))
+        return 'decoded',info
+    except Exception as e:return type(e).__name__,None
+
+def main():
+    global getjson,image_access
+    p=argparse.ArgumentParser();p.add_argument('--source',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--encrypted',type=Path,required=True);a=p.parse_args()
+    a.out.mkdir(exist_ok=False)
+    guard(sha(PUBLIC_PEM)==PUBLIC_SHA,'Recipient public key changed')
+    public=serialization.load_pem_public_key(PUBLIC_PEM);guard(public.key_size==3072,'Recipient key size mismatch')
+    q,prior_obs=reconstruct(a.source)
+    print('Source reconstruction passed: 767 full, 143 excluded, 624 missing-only; no previous photo fetch',flush=True)
+    getjson=record_json;image_access=capture_image
+    audit(q,a.out,prior_obs)
+    receipt=json.loads((a.out/'receipt.json').read_text())
+    guard(len(CAPTURED)==receipt['decoded_images']>0,'No usable image or capture count mismatch')
+    guard(set(CAPTURED)<=set(q.photo_id),'Unexpected captured photo identity')
+    guard(sum(len(b) for b,_ in CAPTURED.values())<=256*1024*1024,'Transfer size limit')
+    archive=io.BytesIO()
+    with zipfile.ZipFile(archive,'w',compression=zipfile.ZIP_STORED) as z:
+        manifest=[]
+        for pid,(raw,row) in sorted(CAPTURED.items()):
+            ext={'JPEG':'jpg','PNG':'png','WEBP':'webp'}[row['format']]
+            member='images/'+pid+'.'+ext
+            z.writestr(member,raw);manifest.append(dict(row,member=member))
+        z.writestr('manifest.json',json.dumps({'schema':SCHEMA,'photo_id_set_sha256':ID_SHA,'full_pool_sha256':FULL_SHA,'excluded_previous_photo_sha256':PRIOR_SHA,'records':manifest},sort_keys=True))
+        z.writestr('access_receipt.json',(a.out/'receipt.json').read_bytes())
+    aad=('MOIS 5km624 private transfer v1 '+ID_SHA+' '+PUBLIC_SHA).encode()
+    key=AESGCM.generate_key(bit_length=256);nonce=os.urandom(12)
+    cipher=AESGCM(key).encrypt(nonce,archive.getvalue(),aad)
+    wrapped=public.encrypt(key,padding.OAEP(mgf=padding.MGF1(algorithm=hashes.SHA256()),algorithm=hashes.SHA256(),label=None))
+    a.encrypted.mkdir()
+    (a.encrypted/'payload.aesgcm').write_bytes(cipher)
+    (a.encrypted/'wrapped_key.bin').write_bytes(wrapped)
+    transport={'schema':SCHEMA,'recipient_public_key_sha256':PUBLIC_SHA,'source_photo_id_set_sha256':ID_SHA,'full_pool_sha256':FULL_SHA,'excluded_previous_photo_sha256':PRIOR_SHA,'encrypted_image_count':len(CAPTURED),'payload_sha256':sha(cipher),'wrapped_key_sha256':sha(wrapped),'nonce_hex':nonce.hex(),'aad':aad.decode(),'plaintext_image_or_id_export':False,'independent_botanical_labels':0,'encryption':'RSA-OAEP-SHA256 (3072-bit) + AES-256-GCM'}
+    (a.encrypted/'transport_receipt.json').write_text(json.dumps(transport,indent=2,sort_keys=True)+'\n')
+    print('Encrypted transfer complete: '+str(len(CAPTURED))+' medium images; no botanical labels',flush=True)
+if __name__=='__main__':main()
