@@ -1,0 +1,696 @@
+# MOIS v0.9 — Consolidated Supporting Information
+
+Companion to MOIS_GEB_ALL_COLOUR_RESEARCH_ARTICLE_v09_20261205.md, 5 December 2026 (main draft commit ce61f5e422fd14823068335dbcdb63bd0d23a088). This document assembles the numerical and methodological material from the existing source records into a single supplement. No new fit, test or data collection. Older version dates, artifact names and fit counts in preserved technical passages refer to those completed source analyses. The current figure map is in S13.
+
+The primary response is full9. Fixed7 removes observed white/bronze keys before constructing memberships; conditional7 prediction recloses original held-out probability vectors. Eight-category repeat-cohort prediction is fitted separately. These estimands are not interchangeable. Q is a squared compositional contrast; Q/T is its membership-normalized diagnostic; signed-error loss and mean JS amplitude answer different questions. All biological interpretations are conditional on unauthenticated photographic labels and documented species membership.
+
+## S1 | Analysis populations and fixed boundaries
+| Population | Count | Use |
+|---|---:|---|
+| Frozen COLXR/GBIF catalogue with representative photo9 label | 37,104 source keys | Taxonomic and colour crosswalk |
+| Keys with usable global GBIF records | 36,758 | Global source support |
+| Strict-native-recorded keys | 34,781 | Species-level analysis |
+| Strict-native incidences | 2,271,852 | Species key once per 100-km EPSG:6933 cell |
+| Strict-native records | 179,284,871 | Record weighting, not abundance |
+| Nonempty strict-native cells | 9,195 | Full incidence/record accounting |
+| Native cells with >=100 keys | 5,389 | Fixed cell transfer evaluation |
+| Held-out species-sector rows | 44,382 | Repeated keys possible across six folds |
+| Complete-environment native cells with >=100 keys | 5,388 | Historical slope diagnostic |
+| Native keys eligible for 50-record rarefaction | 27,715 | Matched sensitivity |
+
+The 18,577-cell source table includes cells with zero eligible strict-native incidence. Neither it nor the 5,389 evaluation cells constitute a global flora census. Source occurrence records were filtered on accepted key/binomial, Plantae, presence, coordinate validity, severe geospatial flags and uncertainty <=50 km where known. WCVP exact-name matches supply TDWG3 regional native status, not local wildness. Source keys and accepted WCVP IDs are different taxonomic units; the 468 excess strict-native incidences and 242 conflicting taxon-cell hue groups are disclosed rather than silently collapsed. The signed cell-count reconstruction is exact, but a fresh independent original GEOS overlay has not been run. Earlier 309,439/313,535/350,399-photo studies used distinct, partly overlapping photographic populations; do not sum their sample sizes or treat their estimates as independent replications of the current native-incidence study. The 93.2-million-photo opportunity registry is not a count of measured flowers.
+
+## S2 | Transfer and representation sensitivity
+The primary analysis is full nine-label composition, geographic colour variation, and all nine representation and rarefaction contrasts, not pigment concentration. Binary white diagnostics are secondary and are not extrapolated to other labels. No hue-conditioned exclusion is used in the main models. Each source key is held out entirely from training if present in a target sector; test range membership is known. Probability averaging across each cell is the definition of predicted composition. Training congeneric smoothing uses five pseudo-observations allocated by training-only global frequencies (global half-count per label), with no-congener fallback. Sector and key holdouts do not establish transfer to new taxonomic clades; environmental averages and recorded footprint use known ranges. The six geographic sectors have already been inspected repeatedly.
+
+| Outcome | Baseline | Comparison | Result |
+|---|---|---|---|
+| Species log loss | Global prior 1.4060757 | Genus 1.3050649 | 7.18% reduction, six sectors improve |
+| Nine-label cell MSE | Global prior .001384916 | Genus .001061335 | 23.36% reduction, six sectors improve |
+| Centered within-sector MSE | Global prior | Genus | 24.58% reduction |
+| Nine-label cell MSE | Global prior | All four blocks .000783914 | 43.40% reduction, one sector worsens relative to global |
+| White cell MSE | Genus+modern environment .004806051 | +record count .003381928 | 29.63% reduction |
+| White cell MSE | Count+50-record support flag .003147052 | +rarefied width .003047740 | 3.16% incremental reduction |
+| White cell MSE | Count+rarefied width .003047740 | +LGM .003896167 | 27.84% increase |
+| Equal-cell white representation | Incidence weighted within cells | Record weighted within cells | +.995608 pp, interval [.704518,1.293858] |
+
+Rarefaction count-specific results are not interchangeable: 20, 50 and 100-record eligible sets differ; the common support flags ensure paired comparisons use the same model/evaluation frame. White cell improvements after count are -0.03%, +3.16%, +3.94%, respectively. Genus-only expected incidence white fraction is 59.8160% versus observed 62.3390%; this arithmetic contrast does not identify a causal genus pathway. The sampling-consensus-single cohort contains 2,555 native-recorded keys with 86 mixed-colour genera for the within-genus width comparison, and its interval spans both directions. The 74-cell consensus-only transfer sensitivity is highly selected. Bronze exclusion changes the within-cell density contrast from positive to negative. Neither sensitivity is evidence that all remaining labels are authentic petal colours.
+
+### S2.1 | All-colour geographic diversity and conditional transfer
+
+Source: MOIS_ALL_COLOUR_ASSEMBLAGE_20261202.md at df30f94e14f890db9d3d38ae5ed9d313d27c3258 and MOIS_all_colour_assemblage_20261202.zip SHA256 c0d9069992a44542283aa011fc063a02b30215e32d52c96e4479794191d1674c. The previously archived figure-generation script verifies the signed original grid counts and independently computes geographic Shannon/JS decomposition. All restricted compositions have positive denominator in the same 5,389 cells; no cell changes or new model fits.
+
+| Palette | Mean cell H (nats) | H of equal-cell mixture | Geographic JS | Within sectors | Between sectors |
+|---|---:|---:|---:|---:|---:|
+| All nine | 1.228349 | 1.265449 | .037100 | 79.7429% | 20.2571% |
+| Without white | 1.498973 | 1.577578 | .078605 | 85.3641% | 14.6359% |
+| Without bronze | 1.033323 | 1.067163 | .033839 | 81.4382% | 18.5618% |
+| Without both | 1.273920 | 1.353554 | .079634 | 85.6520% | 14.3480% |
+
+For full9, within-sector and between-sector contributions are .029584918 and .007515438 nats. Conditional7 contributions are .068208327 and .011425954. Entropy differences exactly match the direct weighted KL calculations. This is equal-cell descriptive geographic composition divergence, not species turnover or a statistical test of the importance of latitude, dispersal or environmental processes. Sector labels are six coordinate subdivisions. The retained denominators for conditional8 without white, conditional8 without bronze and conditional7 can be as low as 21, 80 and 11 keys. Category number and denominator change across palettes; do not interpret absolute entropy differences across palettes as increased biological diversity. No adjustment for finite retained species richness or colour classification error.
+
+| Palette | Genus gain | Modern environment gain | Genus+modern gain | All blocks gain | All-block improvement sectors |
+|---|---:|---:|---:|---:|---:|
+| Full9 | 23.36% | 22.76% | 39.64% | 43.40% | 5/6 |
+| Nonwhite8 | 23.96% | 20.56% | 40.62% | 37.96% | 6/6 |
+| Nonbronze8 | 28.04% | 8.36% | 35.24% | 36.53% | 5/6 |
+| Conditional7 | 28.47% | 19.16% | 40.43% | 45.74% | 6/6 |
+
+All gains compare fixed held-out predictions to the global prior reclosed to the same palette. Full per-hue, sector, Shapley, rarefaction and representation tables accompany figures. Mean marginal gain across 24 addition orders can be negative; retain negative historical allocation for nonwhite8 and nonbronze8. No new validation data.
+
+### S2.2 | White-focused historical and observation-process sensitivities (formerly main results)
+
+White share = 56.4187% by key, 62.3390% by spatial incidence, 69.0384% by record. Exact incidence-to-record decomposition: +6.6994 pp = +3.1816 between-cell weights +3.5178 within-cell reweighting. Equal-cell difference +.995608 pp, strict genus/breadth/affinity/climate null expected +.975607 pp (p=.895). Same cell/genus count contrast +3.49%, genus interval includes zero; bronze-excluded -1.85%, conditional-null p=.533 for original contrast. No general colour-specific recording or abundance advantage inferred.
+
+Base (genus + modern environment) white MSE .0048060513, +LGM .0041223468, +raw footprint .0033178514, +record count .0033819284, +count+raw footprint .0034169799. With common 50-record support flag, count .0031470517; count+rarefied footprint .0030477396; count+rarefied footprint+LGM .0038961671. Small additional rarefied footprint information and no consistent independent historical increment in this white-specific endpoint. The historical temperature slope +1.727460 pp per SD, strict-null residual +.055235 pp p=.782. These are secondary diagnostic findings on previously reused folds; no causal mediation claim, no inference about all colours from this white endpoint.
+
+### S2.3 | All-category representation and four-block attribution
+
+The following source tables extend the preceding summary, without replacing the original populations or extrapolating white-specific effects to other colours.
+
+### Actual executed data analysis
+Only existing MOIS data. Reconstructed the native join using the previously archived alternative decoder/region map; exact native NPZ SHA256 b290f13acdca2264b17c378cdafc7af5d56464952788dbad8f0e710da9d18693 and full-pair NPZ b78f354550fa1ae64373b4393e9f4b6b6d92aae086dcedb2678a8d4aaf5c7103. Verified five prior archive digests and available internal manifests. Independent pandas one-to-one join reproduces all nine record totals. 34,781 source species keys, 2,271,852 distinct native key-cell incidences, 179,284,871 records. Same known-range, geographic/species-held-out predictions on 5,389 cells from the previous 16-model four-block analysis. No new model fitting or independent outer validation.
+
+| Label | Keys | Species % | Incidence % | Record % | Mean occupied cells |
+|---|---:|---:|---:|---:|---:|
+| White |19623|56.4187|62.3390|69.0384|72.17|
+| Yellow |6039|17.3629|17.5595|18.2379|66.06|
+| Orange |236|.6785|.4768|.2582|45.90|
+| Red |1144|3.2892|2.0267|.9242|40.25|
+| Pink |1502|4.3184|2.8360|1.8546|42.90|
+| Magenta |498|1.4318|.9239|.6306|42.15|
+| Purple |1192|3.4272|2.6583|2.6953|50.67|
+| Blue |1200|3.4502|3.2560|2.8873|61.64|
+| Bronze |3347|9.6231|7.9240|3.4735|53.79|
+
+All nine genus-expected incidence fractions, between-/within-cell reweighting terms and equal-cell contrasts computed. These are exact accounting of recorded representation, not true distribution area or abundance. Native-status joins and photo9 labels retain previous limitations.
+
+### Beyond white: transfer of conditional colour composition
+Renormalize both observed and previously fitted predicted vectors within each retained palette, on the SAME 5,389 cells. This is an evaluation-only sensitivity, not retraining after excluding colour-labelled species. Relative cell MSE reduction versus the training-only global prior of the corresponding renormalized palette:
+
+| Palette | Genus only | Genus+modern climate+vegetation | Full (adds LGM) | Full improved sectors |
+|---|---:|---:|---:|---:|
+| Nine labels |23.36%|39.64%|43.40%|5/6|
+| Nonwhite 8 |23.96%|40.62%|37.96%|6/6|
+| Nonbronze 8 |28.04%|35.24%|36.53%|5/6|
+| Exclude white and bronze (7) |28.47%|40.43%|45.74%|6/6|
+
+Genus alone improves all six sectors under each palette. Full-model relative gain for conditional nonwhite8: 37.96%, fixed-prediction 500-km-block bootstrap interval 32.07–43.19%; conditional7: 45.74%, 42.59–48.69% (10,000 resamples, 618 blocks). The mean marginal attribution from all 24 addition orders is not causal variance partition: for nonwhite8, genus 58.86%, modern climate 28.43%, vegetation 14.94%, LGM -2.24%; conditional7: 47.29%, 17.26%, 13.83%, 21.62%. Historical contribution is palette-dependent, not a universal predictor.
+
+Per-hue squared error in original nine-category predictions, relative to corresponding global prior: full-model gain white +48.06%, yellow +30.42%, orange +12.04%, red +71.35%, pink +39.74%, magenta +17.38%, purple +32.37%, blue -27.57%, bronze +41.51%. Genus-only improves all nine pooled hue errors. These are descriptive relative gains against different baseline errors, not comparative causal effects or tests of pigment adaptation. Blue is an informative exception, not evidence of a particular blue-specific mechanism.
+
+### Exploratory record-number-standardized footprint
+For each label versus all other labels, within-genus contrast of log(1+expected occupied cells), computed by exact record rarefaction. At 50 records (27,715 eligible keys), transformed contrasts: white +4.59%, yellow +3.40%, orange +0.16%, red -6.45%, pink -9.44%, magenta -16.10%, purple -4.50%, blue +4.54%, bronze -4.73%. Marginal 95% genus-bootstrap intervals include zero for orange and blue; the nine contrasts are overlapping, exploratory and not simultaneously corrected. All nine raw and 20/50/100 record estimates provided; consensus-single-only sample is sparse, no orange/magenta support for contrasts and wide intervals in other labels. Rarefaction equalizes record number, not spatial observation effort. These are not direct tests of dispersal or habitat specialization.
+
+### Design
+Extends the existing November 29 transfer comparison without adding external biological data or changing the photo9 catalogue. Frozen native incidence NPZ SHA256 b290f13acdca2264b17c378cdafc7af5d56464952788dbad8f0e710da9d18693: 2,271,852 distinct species-cell pairs, 34,781 native species, 5,389 evaluated 100km cells with >=100 species. Environment ZIP 14397855889 SHA256 4f5d8fc3a308482fc3645d796a779d1a4725c51ed2afbf6a06e61fd6213f3ee6. 12,295 complete environment cells; 34,773 species with environment. Same six coordinate-sector/species holdouts (every target-sector species excluded entirely from training; 44,382 held-out species-sector rows). Known occurrence assemblages and range-mean covariates, not prediction of new ranges. No new taxonomy/phenotype validation. Four blocks: genus prior; modern temperature and log precipitation; NPP, NDVI and log woody biomass; LGM-to-present temperature/log precipitation change. Complete-cell rule shared across models. All 16 subsets per sector, 84 fitted ridge multinomial models plus 12 offset-only cases; same training-only scaling, leave-one-out training genus prior, alpha=5, ridge .01, missing standardized environment set to zero. All six previous pooled models reproduced exactly. Shapley values are predictive loss reductions averaged over all 24 addition orders, not causal contributions or explained variance. Ten thousand cluster bootstrap resamples conditional on fixed predictions (6,416 genera or 618 500km blocks), not model refits or independent regions.
+
+### Main results
+
+| Metric | Global baseline | Full model | Shapley shares genus / modern climate / vegetation / LGM |
+|---|---:|---:|---|
+| Species logloss | 1.4060757166 | 1.2995886298 | 92.74 / 3.97 / 2.37 / 0.91% |
+| Cell nine-colour MSE | .0013849156123 | .0007839138760 | 50.50 / 18.73 / 21.92 / 8.85% |
+| Cell white MSE | .0079362333893 | .0041223467692 | 38.60 / 13.21 / 23.26 / 24.93% |
+
+Cell nine-colour Shapley gains in units of MSE x 1000, genus .303505 [.268927,.340504], modern climate .112568 [.083054,.143124], vegetation .131761 [.115244,.148110], LGM .053168 [.022024,.083530]. Species LGM attribution .000974 [-.001591,.002997]. Conditional nonwhite8 LGM attribution -.00002914 [-.00025482,.00018587]. These are conditional percentile intervals.
+
+#### Historical climate
+Adding LGM change last reduces nine-colour cell MSE by 6.22% (.000052019 gain [.000032708,.000072302]), white MSE by 14.23% (.000683704 [.000477057,.000898366]), but increases conditional nonwhite MSE by 4.48% (uncertain). White's gain exceeds total gain summed over all nine colours; yellow/blue/bronze offset it. LGM addition improves nine-colour MSE in 3/6 sectors and worsens 3/6; equal-sector gain 3.87%. White improves in 4/6 sectors, equal-sector gain 10.27%; North America white improvement 50.98%. Shapley LGM allocation: mean sector error squared +.000072560; centered within-sector MSE -.000019392, net +.000053168. Positive aggregate information is primarily regional mean prediction, not a universal local gradient. Not evidence of specific refugia, historical adaptation or causal climate legacy.
+
+#### Vegetation
+Vegetation alone reduces nine-colour cell MSE 29.70%, but adding it last to genus+modern climate+LGM increases MSE by 1.80%; loss reduction -.000013889 [-.000019776,-.000008066]. Genus+modern climate+LGM has .0007700253 MSE versus .0007839139 for all blocks. Positive average attribution and negative last-block contribution indicate overlap/model dependence, not a unique independent vegetation effect. Do not select the best outer-evaluation model post hoc without new evaluation.
+
+Source records: [all-colour analysis](https://github.com/zuizui0223/mois/blob/20d0f15132dc45c58b96f8b7e2a854d95ae332e2/docs/MOIS_ALL_COLOUR_ASSEMBLAGE_20261202.md) (blob 7ef55c44b258c31f210325e04ccf915004e86d5e) and [four-block analysis](https://github.com/zuizui0223/mois/blob/20d0f15132dc45c58b96f8b7e2a854d95ae332e2/docs/MOIS_MACRO_FOUR_BLOCK_ATTRIBUTION_20261202.md) (blob 0eb2835bfc0599d4e5979560ec990bfab57f5840).
+
+## S3 | Multiscale turnover and conditional expectations
+
+Source record: [MOIS_TRAIT_TURNOVER_SCALE_SYNTHESIS_20261204.md](https://github.com/zuizui0223/mois/blob/20d0f15132dc45c58b96f8b7e2a854d95ae332e2/docs/MOIS_TRAIT_TURNOVER_SCALE_SYNTHESIS_20261204.md) (blob SHA 86bcff6a84b5b7c1adac82f96f5b3fcfbff2ceef). The following technical material is retained from that record; earlier version labels in provenance paragraphs refer to the historical analysis, not a new fit in this consolidation.
+
+### Sources and support
+Verified the original archive MOIS_turnover_across_scales_20261204.zip SHA256 4ff84b40a958f025b889199b489dbf2c0a807c2a0117a1e4711e97f720c7446c and all 14 manifest member digests. Its receipt pins native_pairs.npz b290f13acdca2264b17c378cdafc7af5d56464952788dbad8f0e710da9d18693, membership-conditioned archive 7401b549358a73213668eb8b56688e1946c15efd7ebab3451cd36fb69858bd6c and four-block prediction archive 6322e3f7cdc73c37f038e3190468992b67c90be5f84a79024af256507cfedc45. Same 34,781 native-recorded source keys, 2,271,852 incidences, 5,389 cells with at least 100 keys. No new original GEOS overlay. Projected EPSG:6933 cardinal lags, not geodesic distance bins. All same-sector horizontal/vertical positive-direction pairs: 6,944 / 5,787 / 4,404 / 3,338 / 1,908 at 100 / 200 / 500 / 1,000 / 2,000 km respectively (22,381 pairs). Fixed anchor-direction sensitivity: 366 combinations with valid endpoints at every lag, counts 37/2/182/55/47/43 in six sectors. The common support is geographically imbalanced. Pairs, anchor cells and species recur. Full9 and fixed7 (remove observed white and bronze keys before forming membership; 11,811 retained, minimum 11 per cell). Fixed7 is not the conditional7 held-out prediction, which instead recloses original nine-category predictions without using observed target labels to select prediction keys.
+
+### Exact map from species composition to categorical trait composition
+For normalized equal-species memberships a and b, define d=a-b. L is the one-hot K-by-S label matrix. TV(a,b)=sum |d_s|/2=1-m/max(n_i,n_j), with m shared species keys. By triangle inequality TV(La,Lb)<=TV(a,b). A more explicit identity: for label k let P_k=sum of positive d_s in k and M_k=sum of absolute negative d_s in k. Then TV(a,b)-TV(La,Lb)=sum_k min(P_k,M_k). This is cancellation of opposing species membership changes within a category. The inequality is algebraic and expected for any partition of species, not itself a new ecological finding or proof of functional redundancy. Observed magnitude and departure from a composition-preserving null are empirical.
+
+T=sum d_s^2=1/n_i+1/n_j-2m/(n_i*n_j); Q=||Ld||^2. Under global fixed-count exchangeability, E(Q)=T*N/(N-1)*(1-||p||^2) where N is catalogue size and p its global category frequencies. Under independent observed-count permutations within strata g, let D_g=sum of d_s within g, N_g stratum size, p_g observed hue frequencies, v_g=1-||p_g||^2. E(Q)=||sum_g D_g p_g||^2 + sum_{g:N_g>1} [v_g*N_g/(N_g-1)]*[sum_{s in g}d_s^2-D_g^2/N_g]. Singleton strata contribute deterministic means and zero variance. This separates squared expected composition contrast and finite-count uncertainty. It does not identify causal drivers. Strict strata are genus × original native footprint bands × dominant geographic affinity as in membership-conditioned diversity; observed label counts preserved in target cells' species pool, so this is not prediction of unknown labels. Primary 999 globally synchronized draws for each palette (1,998 total), maxT across five lags in each design.
+
+### Original distance-specific results
+| Projected lag km | Pairs | Full9 species TV | Full9 colour TV | Full9 observed/strict Q | Full9 maxT p | Fixed7 observed/strict Q |
+|---:|---:|---:|---:|---:|---:|---:|
+|100|6944|.467331|.043699|1.016077|.601|1.008512|
+|200|5787|.542389|.050189|1.049926|.014|1.037088|
+|500|4404|.652056|.060035|1.082119|.010|1.048382|
+|1000|3338|.744966|.072376|1.128929|.001|1.054350|
+|2000|1908|.830694|.084920|1.113990|.013|1.067943|
+
+Full9 ratio of sums colour TV / species TV .0921–.1022 across all-pair lags; fixed7 .1520–.1671. This is not a causal estimate of functional redundancy. Strict family p across five lags: pooled all-pair full9=.001, fixed7=.021; equal-sector .002/.023; matched-anchor pooled .052/.224, equal-sector .078/.404. Q/T is a membership-normalized squared contrast, not a bounded diversity index. Broad excess is sensitive to support; not a universal distance threshold.
+
+### New aggregate synthesis
+Let delta denote 2000 km minus 100 km of the pair-mean Q. Exact identity: delta Q = delta E_global + delta(E_strict - E_global) + delta(Q - E_strict). The three terms are expected increase from known membership geometry plus global label counts, additional expectation from the strict observed-count stratification, and residual. These are nested arithmetic contrasts, not explained variance or causal contributions.
+
+| Palette/cohort | Global expectation | Additional stratified expectation | Residual | Total strict expectation |
+|---|---:|---:|---:|---:|
+| Full9 all pairs |33.6218%|52.8883%|13.4899%|86.5101%|
+| Full9 matched |32.6063%|54.3243%|13.0694%|86.9306%|
+| Fixed7 all pairs |48.8292%|42.1848%|8.9860%|91.0140%|
+| Fixed7 matched |54.9043%|34.8375%|10.2582%|89.7418%|
+
+New retrospective endpoint diagnostic using stored synchronized draws: change in observed-minus-strict Q/T from 100 to 2000 km (not a fitted distance slope). Eight tests because two palettes, two supports, two weightings; Holm8 as descriptive safeguard. Endpoints already inspected. Full9 all-pair pair-T/sector-equal residual change +.120201/+.109514; adjusted p=.040/.042. Matched +.161223/-.002704, adjusted p=.114/1.000. Fixed7 all-pair +.060898/+.069248, adjusted p=.066/.066; matched +.094870/+.003580, adjusted p=.088/1.000. The equal-sector matched result is essentially zero for both palettes, emphasizing geographic support. Retain original maxT5 as main test; no new independent validation or evidence that residual slope is universal.
+
+### Held-out directional prediction
+From the original frozen predictions, full9 full-model gain against zero signed difference rises 15.66% to 37.88% for all pairs (genus 14.19% to 25.15%). On the SAME 366 anchor-directions, full model gain rises 17.62% to 38.28% (genus 15.00% to 26.23%); incremental difference in gains +2.62 to +12.05 percentage points. Conditional7 reclosed predictions matched anchors full gain 18.54% to 31.40% (genus 17.69% to 23.01%); incremental difference +.85 to +8.40 pp. These descriptive contrasts address point prediction, not amplitude under realized categorical draws or conditional observed-count expectations. Models/outer folds were reused, no new fits. Increased prediction gain at long lags persists in matched pooled support but has not been independently tested, and does not identify environmental causes.
+
+### Reproduction and manuscript boundary
+Original archive receipt: 614 direct checks and 4,200 independent arithmetic checks (max independent error 1.1879386363489175e-13), 1,998 permutations. New executed aggregate script verified 14 original member hashes and 120 arithmetic comparisons (max 2.220446049250313e-16); no new permutations or source-level refit. New archive MOIS_turnover_synthesis_20261204.zip, SHA256 d3ab42ef8e67fc812a20d10d5a23a75249eae5a12717c69876793fbcea7153ef, 124,150 bytes, 10 manifest members verified. Includes synthesize.py, plot.py, growth/compression/endpoint/prediction tables, receipt, README, FigS7 PNG/SVG. Original FigS6 and source archive preserved. No raw species IDs or occurrence coordinates exported. The photo-derived labels are not independently authenticated; recorded native memberships are not full flora census. All literature comparison limitations of v0.4 remain. Main branch unchanged, no submission.
+
+## S4 | Genus composition and within-genus colour contrasts
+
+Source record: [MOIS_GEB_ALL_COLOUR_v05_GENUS_TURNOVER_DECOMPOSITION_ADDENDUM_20261204.md](https://github.com/zuizui0223/mois/blob/20d0f15132dc45c58b96f8b7e2a854d95ae332e2/manuscript/MOIS_GEB_ALL_COLOUR_v05_GENUS_TURNOVER_DECOMPOSITION_ADDENDUM_20261204.md) (blob SHA 7923090801c656499b2f5878b67d0276d38403f7). The following technical material is retained from that record; earlier version labels in provenance paragraphs refer to the historical analysis, not a new fit in this consolidation.
+
+### Exact midpoint decomposition
+For cells i,j, let a_g,b_g be the genus masses and p_g,q_g their within-genus colour proportions. Define B=sum_g (a_g-b_g)(p_g+q_g)/2 and W=sum_g (a_g+b_g)(p_g-q_g)/2. If a genus is absent at one endpoint use the present endpoint's hue vector for both, so its within-genus term is zero. The signed colour difference is exactly B+W; its squared norm Q=||B||²+||W||²+2 B·W. The cross term can be negative. B depends on both genus mass and mean local composition; it is not exclusively a genus-level biological mechanism. This midpoint allocation is an arithmetic convention, not an independent variance partition. The linear species weights defining B and W allow the previous exact finite-count permutation expectation to be evaluated separately; expected cross is expected total minus expected squared terms. No new null permutations or component-specific significance tests.
+
+### Observed contrasts and previous strict-null replay
+Pinned native array b290f13acdca2264b17c378cdafc7af5d56464952788dbad8f0e710da9d18693, prior turnover archive 4ff84b40a958f025b889199b489dbf2c0a807c2a0117a1e4711e97f720c7446c and buffered transfer archive 617d18e4964cdff8c4bd289ca36855938cb25bc76a3e1b891c5a04edddcb7510. All 50 source archive manifest members checked, local turnover CSV byte-identical to archive. Same 34,781 native-recorded keys, 5,389 evaluation cells, 22,381 pairs at projected 100/200/500/1000/2000 km, 366 common anchors. Full9 and fixed7 (remove observed white and bronze before defining memberships). All prior Q totals and global/genus/strict expectations replayed.
+
+| Lag km | Full9 observed B² x1000 | W² x1000 | Cross x1000 |
+|---:|---:|---:|---:|
+|100|1.76084|.65118|-.13982|
+|200|2.31583|.78533|-.13532|
+|500|3.14827|1.01994|-.02007|
+|1000|4.52838|1.11671|.38745|
+|2000|6.76423|1.13489|.40726|
+
+Shares of observed mean Q growth, 100 to 2000 km:
+| Palette/support | B² | W² | Cross |
+|---|---:|---:|---:|
+|Full9 all pairs|82.92%|8.02%|9.07%|
+|Full9 matched anchors|84.30%|10.63%|5.06%|
+|Fixed7 all pairs|88.01%|4.37%|7.62%|
+|Fixed7 matched anchors|84.34%|5.17%|10.49%|
+
+At 2000 km, the arithmetic composition of observed-minus-strict Q is full9 45.65% B², -1.68% W², 56.03% cross; fixed7 28.47%, 4.12%, 67.41%. Thus within-genus squared contrast alone is not the main contributor to broad residual in the pooled sample, but aligned between/within changes matter. No claim of significant individual components; original strict-null excess is sensitive to common geographic support. Values depend on midpoint allocation, lag support, recorded memberships and labels.
+
+### Buffered held-out prediction error decomposition
+96 full-model refits solely to reconstruct previous species probabilities (same 48 tiles and two guards; global and genus offsets reproduced). Same taxon/accepted-WCVP-identity exclusions and training-only scaling. No new model selection. Decompose error vector as (B_observed-B_predicted)+(W_observed-W_predicted), with its three squared components. Q divided by K here to match previous MSE. Full9 observed/predicted use same species and genus masses. Conditional7 independently recloses observed retained memberships and predicted retained probabilities; the predicted genus masses can differ, so its B term additionally includes predicted palette retention. Do not use observed target hues to choose prediction keys. Same 47 tiles at both endpoints, 6211 vs 1697 edges, not the same pairs.
+
+Additional full-over-genus signed-contrast error reduction, percentage points of zero-contrast loss:
+| Palette | Guard km | Lag km | B error reduction | W error reduction | Cross error reduction | Total |
+|---|---:|---:|---:|---:|---:|---:|
+|Full9|500|100|1.2234|.0392|.2065|1.4691|
+|Full9|500|1000|4.1071|.3256|1.7114|6.1441|
+|Full9|1000|100|1.2609|.0337|.2168|1.5114|
+|Full9|1000|1000|4.0457|.2485|1.4833|5.7775|
+|Conditional7|500|1000|2.0734|.1630|.8933|3.1297|
+|Conditional7|1000|1000|2.4403|.1422|.9698|3.5523|
+
+For full9 at 1000 km, the B term accounts for 66.85% and 70.02% of incremental gain under 500/1000-km guards; W 5.30% and 4.30%, cross 27.85% and 25.67%. The increase in additional gain between 100 and 1000 km in matched tiles is +4.6750 pp (B +2.8837, W +.2864, cross +1.5049) and +4.2661 pp (B +2.7848, W +.2149, cross +1.2664). 10,000 paired tile resamples of fixed predictions give B growth intervals [+.8406,+4.7150] and [+.8389,+4.8074] pp; W intervals [-.0133,+.5990] and [-.1112,+.5573]. These are marginal conditional percentile ranges, not refit/new-region intervals or component-wise multiplicity-adjusted inference. No conclusion that environmental selection acts mainly between genera. The full model combines modern climate, vegetation and historical climate; no separate causal effect is identified.
+
+### Verification and archive
+Actual local execution: 96 replay fits converged, maximum gradient 6.778892137566304e-7; 200 direct observed formula checks (max 8.951e-16), 560 archived conditional-total replays (max 3.331e-16), 2,292 direct buffered genus checks (max 7.502e-15), 2,292 buffered loss replays (max 1.110e-16), 6,908 aggregate checks (max 3.464e-14). Four 12-tile chunks completed. Archive MOIS_genus_turnover_decomposition_20261204.zip, 577095 bytes, SHA256 d22be686b7dfa5cf868351e81d01dd4d82c4819577f9322994b722bf92b4311e, 27 manifest entries verified. Includes code, aggregate components, growth and residual tables, incremental gains and paired resampling summaries, receipts and Figure S8 PNG/SVG. No raw species identities, occurrence coordinates or pixels. Figure top shows observed and strict expectation components; bottom stacked incremental gain and total conditional intervals. This is a new arithmetic and predictive decomposition on existing data, not new biological data, independent test region, CI rerun or independent flower-organ validation. Preserve main v0.5; addendum is a proposed supporting section and figure, not a submission. The result sharpens the multiscale trait-turnover interpretation; avoid additional ad hoc tests without a defined question. Main branch unchanged.
+
+## S5 | Alternative buffered geographic transfer
+
+Source record: [MOIS_GEB_ALL_COLOUR_v05_BUFFERED_TRANSFER_ADDENDUM_20261204.md](https://github.com/zuizui0223/mois/blob/20d0f15132dc45c58b96f8b7e2a854d95ae332e2/manuscript/MOIS_GEB_ALL_COLOUR_v05_BUFFERED_TRANSFER_ADDENDUM_20261204.md) (blob SHA d8d5ed7db3c1f75997850ad9e57afe309ce6b1dc). The following technical material is retained from that record; earlier version labels in provenance paragraphs refer to the historical analysis, not a new fit in this consolidation.
+
+### Design and source verification
+The native incidence array was reconstructed from the prior MOIS archives, reproducing SHA256 b290f13acdca2264b17c378cdafc7af5d56464952788dbad8f0e710da9d18693 (34,781 native-recorded source keys, 2,271,852 unique species-cell pairs). All 18,577 x 9 signed native cell counts reproduced. Catalogue, WCVP crosswalk, environment and earlier prediction archive are pinned in the code. Complete environmental support = 12,295 cells. All environment rows are either wholly complete or missing; an explicitly masked complete-case numerator reproduces the earlier calculation. No new original polygon overlay.
+
+New nonoverlapping 20 x 20 EPSG:6933 tiles, each with at least 30 evaluation cells having >=100 recorded keys. Geometry/richness determines support, not new model performance. 48 tiles, 4,983 of the original 5,389 evaluation cells. Exclude all keys recorded in each tile and its square 5- or 10-cell guard (500 or 1,000 projected km), including native incidences in cells below the evaluation-richness threshold. Additionally exclude every key corresponding to a uniquely matched WCVP accepted identity represented in the guard. Longitude grid x wraps by 348 indices; guard lengths are not geodesic distances. Per fold, zero shared training/test keys and zero shared accepted identities between training and guarded area. Alias-based exclusion adds 72 and 64 key-fold exclusions across the 500 and 1,000 km designs respectively. 102,180 test key-tile rows per guard, repeated keys across tiles possible. Training key counts 28,927–34,175 and 27,488–34,022 respectively. Known membership and range-average environment are available for target keys; unknown labels, not unknown distributions, are predicted.
+
+Four model specifications: training global frequencies, genus prior, genus + modern climate/vegetation, genus + modern climate/vegetation/LGM. Same earlier ridge .01 and smoothing 5, training-only scaling and leave-one-key-out training genus prior. 192 new ridge fits (48 tiles x 2 guards x 2 environmental models), plus global and genus offsets; no tuning. Conditional7 re-closes predicted and observed nine-category vectors independently after dropping white and bronze, rather than selecting prediction keys using their observed labels. Edges within each tile AND original sector at projected cardinal offsets of 100/200/500/1000 km: 6,259/5,013/3,275/1,697. Same-tile endpoint diagnostic retains 47 tiles, not matched anchor-directions. Earlier six-sector predictions are included for descriptive comparison only.
+
+### Results
+
+Relative cell MSE gain against training global frequencies:
+| Palette | Guard | Genus | Full | Full improved tiles | Full equal-tile gain |
+|---|---:|---:|---:|---:|---:|
+| Full9 |500 km|25.49%|44.87%|41/48|41.14%|
+| Full9 |1000 km|23.91%|41.81%|40/48|38.28%|
+| Conditional7 |500 km|32.07%|49.37%|44/48|46.69%|
+| Conditional7 |1000 km|30.99%|49.91%|44/48|47.03%|
+
+Conditional fixed-prediction tile-resampling intervals for full gain: full9 37.79–50.79% and 35.35–46.80%; conditional7 39.92–56.98% and 39.77–58.12%. These 10,000 resamples do not propagate refit or overlapping-range/fold dependence and are not independent new-region confidence intervals. Leave-one-tile-out estimates remain positive.
+
+Full9 signed-contrast prediction gain against zero contrast:
+| Guard |100 km|200 km|500 km|1000 km|
+|---|---:|---:|---:|---:|
+|500 km|18.48%|20.61%|22.61%|29.05%|
+|1000 km|17.62%|19.60%|21.32%|27.60%|
+
+On the same 47 tiles (6,211 edges at 100 km, 1,697 at 1000 km), full-minus-genus gain increases from 1.469 to 6.144 pp at 500-km guard (change +4.675 pp; conditional resample range +1.377 to +7.415 pp), and from 1.511 to 5.778 pp at 1000-km guard (change +4.266 pp; +.925 to +7.429 pp). Conditional7 analogous changes +2.514 and +2.907 pp. These comparisons match tiles, not individual pair origins or directions; support still changes with lag. Descriptive retrospective evidence of scale-related prediction gains, not an independent causal environmental test.
+
+### Exact full9 contrast amplitude
+Use the independent-categorical-key covariance identity from v0.4 on each new fold: mean squared contrast Q/9 = squared mean contrast + sum of membership-difference squared weights times trace categorical covariance divided by nine. Expectations are calculated directly, not from a new Monte Carlo label simulation. 
+| Guard | Lag | Full mean/observed Q | Full shared-key expected/observed Q | Incorrect independent-cell expected/observed Q |
+|---|---:|---:|---:|---:|
+|500 km|100 km|13.56%|94.95%|191.97%|
+|500 km|200 km|14.10%|86.70%|152.30%|
+|500 km|500 km|15.71%|80.84%|119.53%|
+|500 km|1000 km|17.59%|69.87%|89.11%|
+|1000 km|100 km|13.10%|95.03%|193.03%|
+|1000 km|1000 km|16.85%|69.57%|89.05%|
+
+At 500-km guard the global shared-key expectation alone gives 91.85% and 58.72% at the two endpoints. Thus recovery of local contrast magnitude persists in alternative folds, but expected amplitude remains substantially below observation at longer lags. The ratios are not explained variance, recovery of specific signed contrasts, or causal shares. Independent-cell expectation is an intentionally wrong comparison because shared species lose their covariance; it need not exceed observation at all lags. The observed support differs by lag; this is an amplitude diagnostic, not a universal distance law. A categorical draw adds variance to expected squared point error. No inference of neutral evolution, absence of ecological selection, or independently measured botanical colour.
+
+### Verification and archive
+Actual completed four 12-tile chunks. Original unchunked attempt and one combined chunk call exceeded runtime limits; chunked synchronous execution succeeded. All 192 optimizations converged; largest gradient infinity norm 6.778892137566304e-7. 1,528 direct variance checks, maximum discrepancy 1.6154612370034016e-17; 604 aggregate arithmetic checks, maximum discrepancy 6.461844948013606e-17. Training exclusions cross-checked against sparse native incidence membership. Archive MOIS_buffered_geographic_transfer_20261204.zip, 564124 bytes, SHA256 617d18e4964cdff8c4bd289ca36855938cb25bc76a3e1b891c5a04edddcb7510, 36 manifest members verified. Executed analysis.py SHA256 22607105c09f8acff07658b55a050e3c230cb4e6f070856a132376a8b7c34f44; summarize.py SHA256 75feb2813ef6efe599f20d341528da8d4e44d93a6551b7d773df5d1f5bd7e5d0. Includes all checkpoint and pooled aggregate tables, code, README and receipts. No raw species identities or individual occurrence records/images. No independent CI rerun, new biological database, phenotype authentication, new main manuscript or main merge. Alternative folds strengthen retrospective robustness of the proposed trait-aggregation framework but cannot substitute for independent external data.
+
+### S5.2 | Scale-specific predictive performance and local calibration
+
+The added analysis reuses the frozen four-block predictions without fitting new models. Five existing models are compared using observed and predicted Shannon entropy; separately centered within-sector entropy; signed compositional changes across adjacent 100-km cells; and signed adjacent entropy differences. Both endpoints of each edge come from the same geographic holdout fold. Of 6,962 total adjacent pairs, 18 cross-sector pairs are excluded, leaving 6,944 edges. The original 5,389 cells are unchanged. Observed and predicted conditional palettes are reclosed independently. The global prior predicts zero within-sector change.
+
+| Palette | Outcome | Genus gain (%) | Full-model gain (%) |
+|---|---|---:|---:|
+| Full9 | Cell entropy | 24.23 [22.91,25.46] | 52.13 [48.82,55.22] |
+| Full9 | Within-sector centered entropy | 22.77 [20.63,24.85] | 38.24 [32.53,43.52] |
+| Full9 | Adjacent signed composition | 14.19 [12.79,15.55] | 15.66 [14.18,17.13] |
+| Full9 | Adjacent signed entropy | 8.85 [6.97,10.66] | 10.26 [8.29,12.14] |
+| Conditional7 | Cell entropy | 27.48 [25.89,29.02] | 52.64 [48.99,55.96] |
+| Conditional7 | Within-sector centered entropy | 22.07 [20.12,23.96] | 36.91 [31.99,41.48] |
+| Conditional7 | Adjacent signed composition | 12.26 [10.92,13.54] | 12.68 [11.25,14.05] |
+| Conditional7 | Adjacent signed entropy | 13.31 [11.28,15.35] | 13.62 [11.54,15.73] |
+
+Intervals from 10,000 spatial block resamples of fixed predictions (618 cell blocks, 547 edge-midpoint blocks). Not refitting uncertainty, not independent adjacent pairs, not a significance test of the difference between genus and full. Centering is an evaluation-only diagnostic. Full-model mean predicted entropy exceeds observed entropy (full9: 1.37000 vs 1.22835; conditional7: 1.42289 vs 1.27392 nats). Adjacent mean JS divergence (observed/genus/full): full9 .004093/.000262/.000278, conditional7 .010741/.000516/.000535. This attenuation does not identify whether shrinkage, probability averaging, unmodelled information or source measurement is responsible. It does not estimate an irreducible ecological variance. Plug-in entropy is not expected entropy of stochastic realizations. Fixed palette restriction and equal cell weights do not standardize species richness.
+
+Exact source archive and independent edge/entropy checks: docs/MOIS_SPATIAL_PREDICTION_SCALE_20261202.md (commit 58e377b0ec033747e109a4ac4acf3b41e8749020). Reproduction archive MOIS_transfer_geometry_20261202.zip SHA256 11cf813dfaae40eb8c17524e49c0f2e0f10ba23d09c87e165aba9c6afe98d975; nine manifest entries verified. Contains five-model/four-palette results, sector-specific results, calibration, code, Figure 5 and receipts. No new fit or independent outer validation.
+
+## S6 | Realized contrasts, shared membership and diversity
+
+### S6.1 | Stochastic realization, covariance and point-prediction loss
+
+New reproducible calculation with the same inputs and model specifications as the four-block transfer, seed 20261203. The preceding conversational stochastic run was not archived, so these are independently seeded results. Six full models refitted solely to recover source-key probabilities; every model 0/1/15 cell probability and species log loss reproduced within 9.975e-17. No tuning, new folds, new biological data or phenotype validation.
+
+| Palette | Observed adjacent JS | Global realization / observed | Genus realization / observed | Full realization / observed | Observed-count null / observed |
+|---|---:|---:|---:|---:|---:|
+| Full9 | .004093 | 89.89% | 91.97% | 92.85% | 98.35% |
+| No white | .009544 | 78.46% | 81.03% | 83.78% | 97.78% |
+| No bronze | .003935 | 91.72% | 94.13% | 94.10% | 98.76% |
+| Conditional7 | .010741 | 78.19% | 81.85% | 82.75% | 98.81% |
+
+499 draws per model per fold, 8,982 model-sector draws; plus 499 globally synchronized permutations with observed labels exchanged within genus × footprint breadth × dominant coordinate-sector strata (19,111 mobile species, 3,638 mixed strata). No zero denominator in any restricted palette. Fold draws share labels within fold but not across different folds; pooled quantiles are conditional Monte Carlo quantiles, not a globally coherent predictive map, confidence intervals or new-region validation. For full9 and conditional7, full-model JS realization ranges [.003673,.003914] and [.008441,.009362]; observed means exceed all pooled draws. Observed-count conditional null ranges [.003928,.004126] and [.010215,.011040] contain their observed means. These scalar comparisons do not establish equivalence or a causal mechanism. Mean realized entropy remains higher than observed (full9 1.354459 vs 1.228349, seven 1.387768 vs 1.273920). Null entropy means 1.242182 and 1.296063. Conditional null uses observed target labels.
+
+### Exact full9 conditional variance
+
+The species-level one-hot Z_s has covariance diag(p_s) - p_s p_s^T, with trace 1 - sum_k p_sk². For weighted incidence difference d_s = w_is - w_js, independence across keys gives trace of the edge covariance = sum_s d_s² trace(Cov(Z_s)). Mean squared contrast equals squared contrast of expected compositions plus this variance divided by K. Independent labels in each cell would omit the shared-species covariance 2 sum_s w_is w_js Cov(Z_s). The same trace term adds to expected squared error against a fixed observed contrast. This explains why simulation can calibrate amplitude while worsening expected point error.
+
+| Model | Observed squared contrast | Plug-in | Shared-species expected | Independent-cell expected |
+|---|---:|---:|---:|---:|
+| Global | .000252465988 | ~0 | .000234722617 | .000520382270 |
+| Genus | .000252465988 | .000025370718 | .000240336939 | .000500142033 |
+| Full | .000252465988 | .000029110769 | .000239533856 | .000492232282 |
+
+Full-model shared variance .000210423088 versus independent-cell .000463121513 (54.56% reduction); expected point error .000423352156 versus plug-in .000212929068. Analytic-vs-simulated mean differences at most 0.412 MC standard errors; all first/last draw metrics independently verified. These equations apply to full9, not directly to random-denominator reclosed palettes. Distributions describe uncertainty about fixed catalogue labels, not actual colour dynamics or neutral evolution. Known species memberships encode biological and sampling geography.
+
+Source record: docs/MOIS_STOCHASTIC_SPATIAL_ASSEMBLY_20261203.md (b297e5c1c63fe4f1b9a426e9b4c1a2235f786876). Reproduction archive MOIS_stochastic_assembly_20261203.zip, SHA256 4d849f30c5a2b555418077878e23183ffe53ef06e31811627b3a392c7e5da29a, 18 members verified. Aggregate draw arrays, exact formulas, fit replay receipt, Figure 6 PNG/SVG and code. No raw species keys, occurrence identifiers, images or private records. No independent CI rerun.
+
+### S6.2 | Richness- and membership-conditioned diversity
+
+Source record: [MOIS_GEB_ALL_COLOUR_v04_MEMBERSHIP_DIVERSITY_ADDENDUM_20261203.md](https://github.com/zuizui0223/mois/blob/20d0f15132dc45c58b96f8b7e2a854d95ae332e2/manuscript/MOIS_GEB_ALL_COLOUR_v04_MEMBERSHIP_DIVERSITY_ADDENDUM_20261203.md) (blob SHA c8c0a3bc66ebca0b2115c7a39c6c94a52b54ffdb). The following technical material is retained from that record; earlier version labels in provenance paragraphs refer to the historical analysis, not a new fit in this consolidation.
+
+#### Question and fixed inputs
+
+How much additional geographical variation in colour diversity remains after conditioning on the recorded species memberships, richness, taxonomic composition and geographic affinities? Use the exact native incidence NPZ SHA256 b290f13acdca2264b17c378cdafc7af5d56464952788dbad8f0e710da9d18693 and environmental archive SHA256 4f5d8fc3a308482fc3645d796a779d1a4725c51ed2afbf6a06e61fd6213f3ee6. Same 34,781 species keys, 2,271,852 distinct incidences, 5,389 original evaluation cells and 6,944 within-sector rook-neighbour pairs as v0.4. All edges independently reproduced by relational joins. Complete climate available in 5,388 cells and all 6,944 edges. Seven-colour sensitivity first removes observed white and bronze keys (11,811 remaining); the retained richness and membership are fixed exactly, minimum 11 keys. Unlike the earlier stochastic reclosure of nine-colour simulations, labels cannot move into/out of the retained palette. Mean adjacent Jaccard overlap .454562 (full9) and .452250 (seven).
+
+#### Exact diversity measures and nulls
+
+Within-cell alpha is the probability that two distinct species keys sampled without replacement have different labels: A_c = (n_c^2 - sum_k n_ck^2)/(n_c(n_c-1)). This adjusts the finite-richness bias of the with-replacement Simpson contrast, not detection, species completeness or true richness. Equal-cell means are used.
+
+For edge i,j with membership weights w_cs=1/n_c for recorded members and 0 otherwise, T_ij = sum_s (w_is-w_js)^2 = 1/n_i + 1/n_j - 2 shared_ij/(n_i*n_j). Let Q_ij = ||p_i-p_j||^2 for observed colour proportions. The beta diagnostic is sum Q / sum T, not a conventional bounded beta-diversity index or explained variance. The global fixed-count permutation expectation for A and Q/T is identically N/(N-1)*(1-sum_k p_k^2) because the weights for the signed edge difference sum to zero. This controls shared species and finite label counts explicitly.
+
+Three whole-key exchangeability nulls preserve observed colour counts globally, by genus, or by genus x original full native footprint bands (1,2–5,6–20,21–100,101+) x dominant geographic sector (>=65% of incidences; otherwise mixed). One draw per key is shared across all cells and all sectors. Each of six palette/model combinations uses 999 draws, total 5,994. Strict full9: 15,824 strata, 3,638 mixed strata and 19,111 mobile keys; strict seven: 6,452 strata, 1,037 mixed and 4,443 mobile keys. Analytic finite-population expectations for alpha and beta derived from within-stratum covariance; independently computed using explicit off-diagonal covariance corrections. Shannon and adjacent JS are additional pooled diagnostics. All nulls use observed labels to define stratum counts, not out-of-sample geographic predictions.
+
+Four joint tests per palette/model compare the centered six-sector profiles of alpha and beta, and joint temperature/precipitation slopes for each endpoint. Alpha OLS uses sector indicators, log richness and absolute latitude; beta WLS uses weights T, sector indicators, log mean richness, Jaccard, mean absolute latitude and mean climate. Beta climate predictors are absolute adjacent differences in temperature and log1p annual precipitation. Standardize climate predictors on the fixed design. Joint statistic is max absolute standardized deviation from analytic expectation, ranked against synchronized draws; Holm4 within each model/palette. Strict full9 is principal diagnostic, seven and simpler nulls sensitivity/descriptive. Marginal slopes and pooled endpoint p values are exploratory; no claim of independent confirmation or project-wide correction.
+
+#### Results
+
+| Palette | Statistic | Observed | Global expectation | Genus expectation | Genus/width/affinity expectation |
+|---|---|---:|---:|---:|---:|
+| Full9 | Mean alpha | .569750 | .636741 | .596221 | .574515 |
+| Full9 | Beta per membership contrast | .689221 | .636741 | .679565 | .678316 |
+| Seven | Mean alpha | .608571 | .690389 | .620845 | .611131 |
+| Seven | Beta per membership contrast | .677486 | .690389 | .683857 | .671768 |
+
+The gap in alpha under the global shuffle diminishes from -6.6991 to -0.4765 percentage points (full9), and from -8.1818 to -0.2560 points (seven). This is arithmetic agreement under progressively constrained observed-count nulls, not a causal decomposition. Strict full9 beta is 1.0161 times its expectation (p=.253), seven 1.0085 (p=.515). Strict full9 alpha nominal pooled p=.025, Shannon deficit .014060 nats nominal p=.006; seven alpha p=.241, Shannon p=.121. Do not hide these small full9 deficits, but they are exploratory and do not persist in the fixed seven palette. Observed full9 adjacent JS .004092661 versus strict expectation .004023932 (p=.187); seven .010741 versus .010657 (p=.569).
+
+Full9 alpha sector means range from .539381 (Asia/Oceania east north) to .651516 (Asia/Oceania east south). Corresponding strict-null means .544377 and .646293. The observed precipitation slope for full9 alpha is -.034133 per SD log rain versus strict expectation -.030347, residual -.003786 (marginal p=.028). Seven alpha temperature slope -.030479 versus -.029158; seven alpha precipitation slope +.001374 versus +.001813. These are associational comparisons.
+
+| Joint diagnostic | Full9 global Holm4 | Full9 genus Holm4 | Full9 strict raw p / Holm4 | Seven strict raw p / Holm4 |
+|---|---:|---:|---:|---:|
+| Alpha geographic profile | .004 | .004 | .052 / .208 | .439 / .878 |
+| Beta geographic profile | .004 | .044 | .311 / .622 | .067 / .201 |
+| Alpha climate | .004 | .004 | .057 / .208 | .936 / .936 |
+| Beta adjacent climate differences | .004 | .044 | .643 / .643 | .025 / .100 |
+
+Seven strict beta precipitation-difference coefficient .019864 versus .005665 null, excess .014199 (nominal marginal p=.016); joint beta climate p=.025, Holm4=.100. Preserve as exploratory, not an independently demonstrated environmental-filtering effect. No strict-null primary family passes Holm4. These nulls preserve realized geographic ranges and observed label counts and may therefore retain outcomes of ecological filtering or evolutionary history. Lack of robust residual is not evidence that those mechanisms are absent, nor an equivalence test. Conditional seven also has fewer mobile keys and different retained richness. All six geographic sectors are coordinate subdivisions, not formal realms.
+
+#### Integration and limitations
+
+This result strengthens the interpretation of the v0.4 shared-species realization: both within-cell label diversity and membership-normalized between-cell contrast can be reconstructed substantially by conditioning on taxonomic and geographic trait representation. It adds an exact finite-richness/shared-membership baseline, separate from the previous held-out probability model. The positive transfer results remain important because the conditional nulls are NOT predictions for unknown labels. No claims of neutral evolution, adaptive advantages, causal environment filtering, true floral diversity or independently authenticated petal colour. Source measurement and geographic sampling remain limiting. Richness correction concerns pairs of documented species; it does not standardize record effort or guarantee a representative flora.
+
+Figure S2 shows observed pooled alpha and beta contrasts versus the three nulls, with 2.5–97.5% permutation quantiles. Main text v0.4 unchanged; use this addendum rather than increasing the number of main figures.
+
+#### Reproducibility
+
+Actual local run; first streaming invocation was rejected before execution, then all six synchronous analyses completed. Independent direct per-stratum covariance calculations, relational edge construction, weighted least squares, permutation ranks and Holm replay passed: 14,968 checked arithmetic outputs, maximum discrepancy 2.739e-14. The verifier recomputed all 5,389 cells and 6,944 edges for each of six designs; no new original polygon overlay or CI rerun.
+
+Archive MOIS_membership_conditioned_diversity_20261203.zip, 1,030,989 bytes, SHA256 7401b549358a73213668eb8b56688e1946c15efd7ebab3451cd36fb69858bd6c; 39 manifest entries verified. Executed analysis.py SHA256 5128dd45fc97d54545a31f49808d02ad845bf10be9b19cf2d7a8aeac8dd6b4de; verify.py 0606a28c391525f30358e31dac3a3a2d08f711c81a3c0d19ee984fbd16a8c72d. Includes aggregate CSVs, 5,994 aggregate permutation rows, scripts, receipts, verification and supplementary PNG/SVG. Figure lettering/axis overlap corrected after visual review. No species identifiers, raw occurrence rows, photos, private records, outside biological databases, main merge or submission. Draft v0.4 source preserved; addendum recorded on its existing draft PR branch.
+
+## S7 | Repeated-photo consistency and alternative broad labels
+
+Source record: [MOIS_GEB_ALL_COLOUR_v07_PHOTO_LABEL_CONSISTENCY_ADDENDUM_20261204.md](https://github.com/zuizui0223/mois/blob/20d0f15132dc45c58b96f8b7e2a854d95ae332e2/manuscript/MOIS_GEB_ALL_COLOUR_v07_PHOTO_LABEL_CONSISTENCY_ADDENDUM_20261204.md) (blob SHA 1ab2bae53264bfa54056b857ada91fd91848f62b). The following technical material is retained from that record; earlier version labels in provenance paragraphs refer to the historical analysis, not a new fit in this consolidation.
+
+### Fixed source and agreement selection
+Native incidence NPZ reconstructed exactly, SHA256 b290f13acdca2264b17c378cdafc7af5d56464952788dbad8f0e710da9d18693; 34,781 native-recorded keys, 2,271,852 incidences and all 18,577 x 9 signed cell counts reproduced. All 37,104 catalogue botanical_petal_hue_validated flags are false. Catalogue ZIP SHA256 422f6d6489e61c6e57c5d51db614e47f613039781a901e3fd3481c13b2b085c2. Existing canonical-observation climate join ZIP SHA256 66add2828a81a4fafd4def0f542aace00bcaec5a8faca5cd18e26c1ee8aa4593; exact archived member digest verified, 1,032,882 distinct observation IDs and photo IDs. Restrict historical_main, strict9 valid, four-hue classifiable, exact iNaturalist taxon ID match. 283,422 valid observations matched catalogue, of which 275,976 matched native-recorded keys; 11,026 such keys have at least one valid observation, 4,644 at least five (including bronze). Grouped counts independently reproduced. Four-class agreement mapping is white, yellow/orange, red/pink/magenta, blue/purple; bronze has no direct corresponding four-hue label and is excluded from agreement selection. This mapping is an analysis choice; agreement does not validate fine distinctions within broad classes. The source photos may overlap atlas construction; distinct observation IDs do not establish biological independence. Missing data are not disagreement.
+
+Native catalogue statuses: provisional_single 20,307; multicolour_candidate 7,249; sampled_multicolour 4,670; sampling_consensus_single 2,555. Consensus subset contains 1,963 white and 524 yellow keys (97.34% together); only 74 original evaluation cells retain >=100 consensus keys. Broad agreement offers a less colour-imbalanced alternative sensitivity, not an independent quality-certified cohort.
+
+| Cohort | Keys | Native pairs | Original cells with >=20 retained keys |
+|---|---:|---:|---:|
+| Full9 |34781|2271852|5389|
+| Nonbronze8 |31434|2091831|5389|
+| Single-status union |22862|909546|5341|
+| Consensus status |2555|153014|2795|
+| >=5 valid observations, nonbronze |4557|824185|4663|
+| >=5, >=80% broad agreement |2469|424994|3624|
+| >=10, >=90% broad agreement |1577|270043|2902|
+
+Primary repeated agreement cohort retains all eight nonbronze labels (counts white 1348, yellow 776, orange 25, red 61, pink 61, magenta 35, purple 89, blue 74); many rare classes remain sparse. Thresholds are retrospective design choices, not calibrated reliability probabilities. Among repeat5 nonbronze keys, 4,499 have a unique observed broad mode; 440 disagree with the mapped catalogue broad label. Compare the two label representations on identical memberships, without interpreting either as independent ground truth.
+
+### Observed turnover sensitivity
+Same original five projected lags and baseline cells (>=100 original keys); require >=20 retained keys per cell in each sensitivity, compare parent palette on exactly the selected edges. Same-anchor and equal-sector summaries retained. Recompute exact midpoint B/W/cross decomposition and finite-count strict Q expectation using retained-pool hue counts, original footprint and affinity strata. No new permutation draws or significance tests. The all9 previous observed and strict expected values replay (25 entries, max error 9.6711e-17). Direct midpoint formula checks 350, max 8.7431e-16.
+
+| Selected cohort | B share of growth 100–2000 km, all pairs | Matched-parent B share | Common-anchor B share | Obs/strict Q 100 km / 2000 km |
+|---|---:|---:|---:|---:|
+| Full9 |82.92%|—|84.30%|1.0161 / 1.1140|
+| Nonbronze8 |83.58%|—|86.68%|1.0200 / 1.1109|
+| Single-status |89.14%|82.55%|90.60%|.9999 / 1.0324|
+| Consensus status |94.53%|77.49%|107.42%|.9995 / 1.0451|
+| Repeat5 any |90.36%|86.03%|94.20%|1.0281 / 1.0260|
+| Repeat5 agreement80 |94.17%|88.52%|95.15%|1.0336 / .9979|
+| Repeat10 agreement90 |95.42%|89.36%|95.72%|1.0348 / .9866|
+| Repeat5 unique mode, catalogue broad4 |90.52%|—|94.55%|1.0325 / 1.0233|
+| Same keys, photo-mode broad4 |87.58%|—|88.54%|1.0386 / 1.0497|
+
+Common-anchor support drops from 366 to 234 (four sectors) and 196 (three sectors) in agreement80/90. Consensus has only 50 anchors; B share may exceed 100% because cross is negative. Same-key alternative four-hue representation uses 4,499 keys, 4,627 cells and 286 common anchors. Between-genus component predominance persists; the larger percentage in selected cohorts is not an isolated measurement-quality effect because membership and support change. Broad-lag excess beyond the strict null weakens in repeat-agreement cohorts, with ratios near or below one at 2,000 km. Do not retain an unconditional broad residual law.
+
+### Buffered prediction sensitivity
+Original 48 tile geometry, 1,000 projected-km guard, exclude all native keys and matching accepted WCVP IDs from guarded area. Common support: >=20 agreement80 keys/cell and >=20 such cells/tile; 38 tiles and 3,305 cells for three nonbronze cohorts. These are new eight-category models trained separately on each eligible cohort, not reclosure of the previous nine-category model. Same half-count global prior, genus smoothing 5, ridge .01, seven original environmental means and training-only scaling. 114 converged full fits, plus genus/global offsets. Selected target membership depends on observed labels and photo availability; this does not test imputation of unknown labels in the unselected flora. 10,000 tile resamples of fixed losses, not independent-region or refit uncertainty.
+
+| Cohort | Cell MSE gain genus | Full gain | Full 95% fixed-loss range | Full improved tiles |
+|---|---:|---:|---:|---:|
+| Nonbronze8 |31.44%|30.06%|23.06–36.97%|34/38|
+| Repeat5 any |23.38%|24.69%|10.18–35.38%|27/38|
+| Repeat5 agreement80 |20.33%|22.09%|7.17–34.28%|24/38|
+
+Same 35 tiles at both endpoint lags (3913 edges at 100 km, 996 at 1000 km); full-minus-genus gain in pp:
+| Cohort | 100 km | 1000 km | Change |
+|---|---:|---:|---:|
+| Nonbronze8 |+2.5683|+7.7381|+5.1698|
+| Repeat5 any |+.6742|+3.0081|+2.3340|
+| Repeat5 agreement80 |+1.2513|-.1833|-1.4345|
+
+Full signed gain on all eligible edges at 100/1000 km = 30.86/41.65%, 17.01/19.75%, and 19.80/17.62% respectively. Shared-key expected squared contrast / observed: nonbronze8 94.85/73.58%; repeat5 any 104.20/98.54%; repeat5 agreement80 104.94/99.23%. The previous broad-lag underestimation is not reproduced in the reduced repeated-photo cohorts. Small assemblage size and selection of taxa may matter. The conditional mean and realized amplitude remain distinct quantities. Retain the evidence for transferable genus information and between-genus predominance; restrict the increasing environmental gain and decreasing amplitude calibration with lag to the broader original cohort. Neither differing label reliability, ecological selection nor geographic representation is isolated as the cause of changes.
+
+### Archive
+Actual local runs, first mapping indexing error corrected, slow sparse decomposition invocation exceeded time limit; exact compiled sparse-row merge completed. 114 fits, max gradient 7.03746e-7, 1341 direct variance checks max 2.12504e-17, 45 aggregate gain checks max 3.33067e-16. Source reconstructed and grouped count checks performed as above. Archive MOIS_label_quality_sensitivity_20261204.zip SHA256 de5cd9332cae798543430e273d54ed8148bb10e4bcfa03a36804e4194eec514f (344147 bytes), 32 manifest entries verified, including executed scripts, aggregate CSVs, fit chunks/receipts, FigS9 PNG/SVG. No raw occurrence/photo identifiers, species names or private mask arrays in archive. No new image download, external biological data, botanical organ authentication, independent CI or main merge. Figure S9: (a) between/within/cross shares of contrast growth, (b) buffered cell prediction gain with fixed-loss tile intervals, (c) full-minus-genus signed prediction gain by lag. The v0.7 manuscript is preserved; v0.8 should qualify the environmental scale interpretation and distinguish the original broad cohort from the selected consistency sensitivity.
+
+## S8 | Conditional membership selection and training/target comparisons
+
+Source record: [MOIS_GEB_ALL_COLOUR_v08_AGREEMENT_SELECTION_ADDENDUM_20261204.md](https://github.com/zuizui0223/mois/blob/20d0f15132dc45c58b96f8b7e2a854d95ae332e2/manuscript/MOIS_GEB_ALL_COLOUR_v08_AGREEMENT_SELECTION_ADDENDUM_20261204.md) (blob SHA c79092ebd7cb1713520c7c1ed693c69099440ddb). The following technical material is retained from that record; earlier version labels in provenance paragraphs refer to the historical analysis, not a new fit in this consolidation.
+
+### Source verification and design
+Native incidence NPZ SHA256 b290f13acdca2264b17c378cdafc7af5d56464952788dbad8f0e710da9d18693; full pairs b78f354550fa1ae64373b4393e9f4b6b6d92aae086dcedb2678a8d4aaf5c7103; prior photo-consistency archive de5cd9332cae798543430e273d54ed8148bb10e4bcfa03a36804e4194eec514f, all 32 members verified. Rebuilt broad agreement counts from pinned canonical observations using independent grouped counts, matching all previous masks exactly. Native occurrence join reproduces 179,284,871 records. The repeat5 nonbronze cohort contains 4,557 source keys; 2,469 agreement80 and 2,088 below .80. Median valid photo observations 65 vs 47, native occupied cells 94 vs 108.5, native GBIF records 3394 vs 3537. The high-agreement group is not simply a wider-range cohort within repeat5.
+
+Conditional selection references preserve the number of observed agreement80 keys selected per stratum, rather than perturbing colour labels. Primary strata are catalogue hue x dominant geographic affinity (>=65%, otherwise mixed) x valid-photo-count bins (5–9, 10–19, 20–49, 50–99, 100+) x native occupied-cell bins (<=20,21–100,101–300,301+) x native record count (<1000,1000–9999,10000–99999,100000+). Strict sensitivity adds genus. Seed 2026120411, 99 draws per design. Primary 679 strata, 289 mixed, 3,872 mobile keys, 2,118 mobile selected, mean replacement 741.74 of 2,469 keys. Strict 3,969 strata, 135 mixed, 358 mobile keys, 186 mobile selected, mean replacement 84.95. All draws contain 2,469 keys. Actual mean agreement .923405, primary .822138, strict .912955. Draws overlap the actual selected set; the strict reference has limited mobility. These are coarse conditional comparisons, not random assignment of reliability. Match geography and membership support symmetrically before examining outcomes: 3,225 original evaluation cells retain >=20 keys in every observed/reference selection. Five original lags give 3,968/3,228/2,377/1,763/1,002 pairs, 210 common anchor-directions across four sectors. Analyze 100, 1,000 and 2,000 projected km; no new hue-label permutations. Recompute strict analytic expectation on each retained cohort.
+
+### Observed-turnover sensitivity
+| Group | B share of mean squared contrast growth 100–2000 km | Observed/strict Q 100 km | Observed/strict Q 2000 km |
+|---|---:|---:|---:|
+| Repeat5 all on same cells |92.5304%|1.028720|1.025648|
+| Actual agreement80 |93.6725%|1.034591|.983152|
+| Support-matched mean |94.7172%|1.012411|.995100|
+| Genus+support-matched mean |94.4005%|1.031504|.987302|
+
+Actual between-genus share lies within both central 95% reference ranges (88.7017–101.1093%, 92.3828–96.4636%). Ratios greater than 100% are possible due to negative cross terms. Common-anchor pooled B share 92.0398%, primary mean 94.1873%; 2000-km ratio change is inside both reference ranges on all pairs. Actual delta Q is near the upper edge of support-matched reference (one-sided upper rank .03); common-anchor equal-sector 2000-km ratio is a marginal exception (actual .979987 vs reference mean 1.105531, lower rank .02), but its endpoint ratio change lies inside the reference range. Report marginal exceptions without promoting them to a globally corrected test. Selection can reproduce the predominance and near-null broad contrast, but the selected cohorts differ in remaining taxonomic and geographic details.
+
+### Buffered prediction sensitivity
+First 19 primary-reference masks fixed before prediction outcomes. 35 original-geometry tiles with >=20 common cells, total 2,927 cells, same 1,000 projected-km guard and accepted WCVP identity exclusions. Twenty-one full fits per tile: repeat5, actual, 19 references (735 full fits = 665 new reference fits and 70 replay fits); same prior offsets and hyperparameters. Coupled selection trains/evaluates the same cohort; fixed actual target holds evaluation membership and labels fixed while substituting training cohorts; fixed repeat5 training holds training information fixed while substituting evaluation cohorts. Same 32 tiles at endpoints, 3,462 vs 880 pairs. These are retrospective model diagnostics using known labels and memberships, not prediction for unlabelled flora.
+
+| Comparison | Actual change in incremental full-over-genus gain (1000 minus 100 km, pp) | Reference mean | Central reference range |
+|---|---:|---:|---:|
+| Coupled | -2.116322 | -.008482 | [-5.187136,6.709225] |
+| Fixed actual target | -2.116322 | -1.408313 | [-7.973391,3.476273] |
+| Fixed repeat5 training | +.418873 | +1.318035 | [-1.331174,5.076371] |
+
+Actual scale pattern lies inside each reference range. Coupled shared-key amplitude change -6.704791 pp vs reference +1.000668 [-7.395683,15.239393]. Thus reduced scale gain is not uniquely associated with higher agreement. Nineteen draws are descriptive (rank resolution .05), not a conclusive test of equivalence. Common tiles do not equate individual pair origins or members.
+
+Average composition prediction merits a separate observation. Coupled actual full gain 20.845386%, reference mean -.939386%, maximum 19.345131%; these relative gains compare different training-specific baselines and target compositions. Absolute coupled full MSE actual .001752, reference mean .001941, minimum .001478. On identical actual targets, actual full MSE .001752 vs reference mean .002128 and minimum .001713: 18/19 reference-trained fits aggregated across tiles have higher MSE; one lower. Fixed repeat5 training gives actual full gain 25.556667% vs reference 23.381478%, and actual absolute MSE .002954 vs .002864. These are different estimands; the fixed-target comparison suggests training-cohort differences, but it does not isolate true photo-label accuracy or exclude residual environmental/taxonomic confounding. No confidence that quality itself causes differences.
+
+### Conclusion and integration
+The between-genus predominance remains the stable descriptive result. Its larger share in agreement-selected subsets does not require a measurement-quality explanation. The scale-dependent environmental prediction effect remains cohort-dependent; matched references encompass the observed change even when training and target memberships are separated. Preserve the bounded v0.8 interpretation rather than adding another mechanistic claim. All source labels remain unauthenticated; agreement may use atlas-construction photos, conditioning uses observed labels, bins and coverage are incomplete, and selected pools overlap. The strict reference is very restricted. No new outside DB, photo download, independent region, true perianth validation, main merge or submission.
+
+### Reproduction
+Actual local execution. Initial streaming invocation rejected before execution; synchronous chunks succeeded. 198 conditional selection draws, 105 direct turnover checks, 735 converged fits (max gradient 1.369857989956839e-6), 210 prior loss replays (max 9.75781955236954e-17), 12,060 variance checks (max 2.1250362580715887e-17), 1,080 initial aggregation checks, 264,100 independent grouped count checks and 5,072 independent stored-result arithmetic checks (max 5.1514348342607263e-14). Reproduction archive MOIS_agreement_selection_20261204.zip, 1,036,509 bytes, SHA256 9d39e9213a0088eb9d807897473d41eeca3c2c2f3ac11146f17f7c61ee86bc53, 33 verified manifest entries. Code, aggregate tables, receipts and FigS10 PNG/SVG; private masks excluded. README specifies dependency on prior quality.py and pinned sources. Figure S10 (a) B growth shares in two selection references, (b) incremental gain growth across three train/target designs, (c) absolute full MSE with fixed actual target. Points represent conditional selections, not independent observations or confidence intervals. The main v0.8 remains unchanged; this is a proposed supplementary addendum, not a new submission-ready draft.
+
+## S9 | Climate niche breadth
+
+Source record: [MOIS_GEB_ALL_COLOUR_v04_CLIMATE_NICHE_BREADTH_ADDENDUM_20261203.md](https://github.com/zuizui0223/mois/blob/20d0f15132dc45c58b96f8b7e2a854d95ae332e2/manuscript/MOIS_GEB_ALL_COLOUR_v04_CLIMATE_NICHE_BREADTH_ADDENDUM_20261203.md) (blob SHA 1562dcc5a8f63d85cfd65843f99df9283839664d). The following technical material is retained from that record; earlier version labels in provenance paragraphs refer to the historical analysis, not a new fit in this consolidation.
+
+### Question and source frame
+Does the variation in recorded geographic spread among colour categories correspond to variation in climate breadth after accounting for geography, taxonomic composition and recording support? Frozen native incidence NPZ SHA256 b290f13acdca2264b17c378cdafc7af5d56464952788dbad8f0e710da9d18693 and full-pair NPZ b78f354550fa1ae64373b4393e9f4b6b6d92aae086dcedb2678a8d4aaf5c7103 reconstructed exactly using previous alternative Parquet decoder/TDWG region assignment. Same 34,781 native-recorded source keys, 2,271,852 incidences and 179,284,871 records. Environment archive SHA256 4f5d8fc3a308482fc3645d796a779d1a4725c51ed2afbf6a06e61fd6213f3ee6. Retain prior 12,295 complete-environment-cell mask (also requires vegetation and LGM covariates). Primary eligibility: >=10 complete occupied cells, >=80% of native recorded occupied cells complete, >=50 complete-cell records. 23,231 keys in 5,284 genera. Selected coverage, not a complete global flora.
+
+### Measures and conditional test
+Equal-occupied-cell RMS climate distance between two distinct cells for each key, in standardized temperature and log(1+annual precipitation) axes (complete-cell SDs 12.3921064 C and .9051176 log units). The joint squared distance is the sum of the two axis-specific squared distances. Geographic spread = RMS chord distance of occupied grid centres on a 6371-km-radius sphere. Mean squared pairwise distance is exactly twice the corresponding sum of unbiased sample variances. Record-weighted sensitivity uses distinct occurrence records sampled without replacement (same-cell pairs have zero distance); its squared dispersion equals the expected sample pairwise squared dispersion of a fixed-size record rarefaction, not the expectation of a log or square-root transformed estimator. No spatial effort correction.
+
+Outcomes log(1+RMS) for joint climate, temperature and precipitation. Genus-only one-versus-rest contrasts are descriptive. Hue-blind nuisance model: genus FE, log geographic spread, log native footprint, log record count, mean climate, mean absolute latitude, coverage and geographic affinity; quadratic terms for six principal continuous variables and interactions of geographic spread with climate centroids. Primary statistic is the difference in mean residual for each hue versus all others (not a fitted hue coefficient). Exchange whole-key labels preserving observed counts within genus x full-native-width bands (1,2–5,6–20,21–100,101+) x geographic affinity (>=65% of full incidences in one coordinate sector, else mixed) x total recorded-count bins (<250,250–999,1000–9999,>=10000). Analytic null expectation and variance from finite-population sampling, synchronized label permutations, maxT across hue x three outcomes within cohort. Primary 1,999 draws (27 estimable tests); four sensitivities 999 each. This is conditional inference on documented memberships and observed label counts, not held-out prediction, independent preregistered confirmation or a test of equivalence.
+
+### Results
+
+| Hue | Primary keys | Median native occupied cells | Median geo RMS (km) | Median temp RMS (C) | Median joint standardized RMS |
+|---|---:|---:|---:|---:|---:|
+| White | 13395 | 49 | 1117.961 | 3.989 | .669 |
+| Yellow | 4118 | 46 | 1025.835 | 3.822 | .670 |
+| Orange | 156 | 30.5 | 832.580 | 3.984 | .699 |
+| Red | 681 | 34 | 904.448 | 3.891 | .670 |
+| Pink | 894 | 32.5 | 865.741 | 3.737 | .646 |
+| Magenta | 297 | 30 | 824.144 | 3.475 | .666 |
+| Purple | 777 | 38 | 859.985 | 3.751 | .625 |
+| Blue | 815 | 46 | 1039.328 | 3.894 | .662 |
+| Bronze | 2098 | 38.5 | 1039.611 | 3.584 | .662 |
+
+Occupied-cell medians count all native cells; geographic and climate RMS use the complete subset. These colour-level summaries are unadjusted and do not measure fundamental niches. Geographic spread varies more visibly than joint climate RMS. Prior record-rarefied footprint contrasts should not be automatically interpreted as niche-breadth differences.
+
+| Cohort | Keys | Mobile keys | Mixed strata | Estimable contrasts | MaxT family p |
+|---|---:|---:|---:|---:|---:|
+| Primary equal-cell | 23231 | 8726 | 2282 | 27 | .3195 |
+| Record-weighted, same cohort | 23231 | 8726 | 2282 | 27 | .177 |
+| >=20 complete cells, >=90% coverage, >=100 complete records | 17133 | 6033 | 1572 | 27 | .550 |
+| Exclude bronze | 21133 | 6791 | 1777 | 24 | .314 |
+| Sampling-consensus-single only | 1919 | 63 | 27 | 15 | .800 |
+
+No hue-axis contrast passes the within-cohort maxT correction. Primary magenta precipitation residual excess +.008524 log1p standardized RMS, marginal p=.0185, maxT=.3195; nominal p=.047 with stricter coverage, maxT=.550; excluding bronze nominal p=.031, maxT=.314; record-weighted nominal p=.148. Record-weighted bronze joint residual excess -.003226, nominal p=.013, maxT=.177. Do not suppress these marginal results, but no robust additional colour-specific climate-breadth signal. Consensus-only very sparse (no orange/magenta keys, pink/blue not exchangeable). Insufficient evidence is not proof of identical niches. Conditional nulls and continuous controls can retain/remove variation associated with ecological sorting and evolutionary history. Geographic and record coverage, coarse grids, imperfect photo9 labels and low mobile counts limit inference. No adaptive advantage, dispersal capacity, niche specialization, physiological tolerance, or absence of selection inferred.
+
+### Integration, figure and verification
+The distinction between recorded geographic spread and recorded climate breadth is important for v0.4's trait-aggregation framework. The next separable question is niche position (mean climate occupied), rather than repeatedly subdividing the width comparison. Figure S3 displays the primary per-hue geographic/climate medians and joint climate residual excess against marginal 95% conditional null quantiles, not uncertainty intervals for effects. Main text unchanged.
+
+Actual local execution: 5,995 synchronized permutation draws, 960 direct pairwise distance checks (max error 1.819e-12), 1,167 independent numeric checks (max error 2.274e-13), including relational source join, grouped sample variance, primary residual and conditional expectation/variance, all saved rank summaries. Initial streaming invocation rejected before execution; synchronous reconstruction successful. Archive MOIS_colour_climate_niche_breadth_20261203.zip SHA256 3ebe7242e5720151b0345e7fd7cc707e7b77fa382bdab48a199d5226cf4b0d57, 1,213,079 bytes, 12 verified manifest members. Executed analysis.py SHA256 802bbeececc4c5d00932b455c4e512c39cbba3670e5752068e9b44e47abba57a; verify.py 58078b516eb7a81a4abd2221a67214c15975875f0d1bbd6fb2ab371dfed5899f. Archive includes aggregate contrasts and support, joint tests, conditional draw arrays, code, receipts and PNG/SVG. No raw species IDs, occurrences, photos, external biological DB, fresh original GEOS overlay, independent CI run, main merge or submission.
+
+### S9.2 | Climate niche position
+
+Source record: [MOIS_GEB_ALL_COLOUR_v04_CLIMATE_NICHE_POSITION_ADDENDUM_20261204.md](https://github.com/zuizui0223/mois/blob/20d0f15132dc45c58b96f8b7e2a854d95ae332e2/manuscript/MOIS_GEB_ALL_COLOUR_v04_CLIMATE_NICHE_POSITION_ADDENDUM_20261204.md) (blob SHA 080aa37bb1b00cab9338813571b594563524466b). The following technical material is retained from that record; earlier version labels in provenance paragraphs refer to the historical analysis, not a new fit in this consolidation.
+
+#### Inputs and analysis
+Only existing MOIS data. Reconstructed exact native NPZ SHA256 b290f13acdca2264b17c378cdafc7af5d56464952788dbad8f0e710da9d18693 and full-pair NPZ b78f354550fa1ae64373b4393e9f4b6b6d92aae086dcedb2678a8d4aaf5c7103, with the prior alternative Parquet decoder and TDWG region map; all signed cell counts match, no fresh original GEOS overlay. Environment archive SHA256 4f5d8fc3a308482fc3645d796a779d1a4725c51ed2afbf6a06e61fd6213f3ee6. Prior breadth archive SHA256 3ebe7242e5720151b0345e7fd7cc707e7b77fa382bdab48a199d5226cf4b0d57 and all 12 manifest members verified. Identical primary 23,231 source keys, 5,284 genera, >=10 complete occupied cells, >=80% coverage, >=50 complete-cell records. Same prior complete environmental mask, 12,295 cells. Source totals 34,781 native-recorded keys, 2,271,852 incidences, 179,284,871 records. All cohort, per-hue and strict-null mobility counts reproduce the breadth analysis.
+
+Outcomes are equal-occupied-cell mean temperature and mean log(1+annual precipitation), standardized over the fixed environmental cell frame (SD 12.3921064 C and .9051176 log units). Genus-only fixed-effect contrasts (each hue versus others) are descriptive coefficients; permutation scores compare mean genus-demeaned outcomes with fixed counts within genus. Primary geography-conditioned scores compare mean residuals after hue-blind least squares on genus, log RMS chord spread, log native recorded footprint, log native records, mean Cartesian geographic centroid on the unit sphere, mean absolute latitude, coverage, quadratic terms for the first seven standardized continuous covariates, spread x centroid/absolute latitude interactions and dominant geographic affinity. No climate position covariates in nuisance fit. Conditional permutations preserve observed counts within genus x native footprint band x geographic affinity x record-count bin, exactly as breadth analysis. Scores and FE coefficients have different weighting; do not interpret attenuation as a causal mediation fraction. Two primary comparison families of 18 hue-axis scores, each 1,999 synchronized permutations; four sensitivity cohorts 999 each; maxT within cohort. Geography-conditioned family is the primary additional-position test; genus-only is a less-conditioned reference. No across-cohort/project-wide correction, independent confirmation or equivalence test.
+
+#### Results
+
+| Hue | Keys | Median species mean temperature C | Median exp(mean log1p precipitation)-1 mm | Genus FE temperature C | Genus FE log1p precipitation |
+|---|---:|---:|---:|---:|---:|
+| White | 13395 |17.0599|824.225|-.015061|+.025130|
+| Yellow |4118|16.3437|697.793|-.287931|-.017648|
+| Orange |156|18.0807|795.779|+.372994|-.013498|
+| Red |681|19.4287|1032.417|+.934425|+.022914|
+| Pink |894|17.3517|763.516|+.026191|-.027662|
+| Magenta |297|17.4526|715.628|+.200521|+.034673|
+| Purple |777|15.0095|670.529|-.156599|-.040381|
+| Blue |815|16.8047|755.309|-.749345|-.074131|
+| Bronze |2098|18.3831|842.486|+.361896|+.004230|
+
+Genus-only joint maxT p=.0005, with red temperature maxT=.0005, blue temperature .0010, bronze temperature .0165, white log precipitation .0035 and blue log precipitation .0005. These comparisons support within-genus climate position associations in the recorded distributions. They do not measure thermal or moisture preference, and do not imply red and blue are directly compared pairs.
+
+| Conditional family | Keys | Mobile keys | Mixed strata | Estimable tests | Draws | MaxT p |
+|---|---:|---:|---:|---:|---:|---:|
+| Genus-only reference |23231|17732|1868|18|1999|.0005|
+| Primary geography |23231|8726|2282|18|1999|.0475|
+| Record-weighted |23231|8726|2282|18|999|.022|
+| Strict coverage |17133|6033|1572|18|999|.067|
+| Exclude bronze |21133|6791|1777|16|999|.136|
+| Consensus-single |1919|63|27|10|999|.551|
+
+Primary geography: only yellow temperature passes maxT, observed residual contrast -.066162 C versus null -.021329, excess -.044833 C, marginal p=.0030, adjusted .0475. Its record-weighted, strict-coverage and bronze-excluded adjusted p values are .138, .997 and .208. Blue temperature excess -.108915 C in primary (marginal .009, maxT .116), -.143290 C in record-weighted sensitivity (maxT .022), -.043773 C in strict coverage (maxT .997), -.103504 C excluding bronze (maxT .136); blue nonexchangeable in consensus cohort. Red primary excess +.074965 C (maxT .731). No robust same hue-axis corrected result across sensitivities; do not suppress the borderline primary yellow and record-weighted blue findings or present them as universally reproduced. No adjusted precipitation score survives any geography-conditioned family. Null quantiles are not confidence intervals for an effect.
+
+#### Interpretation
+Compared with the prior breadth diagnostics (primary joint p=.3195), the observed climatic centroids show clearer within-genus associations, but their additional association after geography conditioning is small and sensitive to design. This is consistent with colour-related geographic sorting being encoded in known species distributions, rather than demonstrating fundamental niche preferences, local climatic selection or independent effects of pigments. Geography controls can remove part of the biological signal itself; the analysis cannot identify which historical or ecological mechanism produced these distributions. Label authentication, geographic effort, coarse gridding, taxonomic collisions and low consensus cohort mobility remain constraints. No claim of equality of fundamental niche widths or positions. Keep all-colour trait aggregation and held-out transfer as the main story; this is a supporting diagnostic.
+
+#### Outputs
+Actual local execution, 7,994 synchronized label permutations, seed 20261204. Independent relational source join and species means, both primary null expectations/variances, all permutation ranks, and prior cohort/mobility counts verified. 1,256 independent numerical checks, maximum absolute discrepancy 4.774847e-12; 1,440 direct mean checks, zero discrepancy. Figure S4: genus-only FE coefficients and geography-conditioned residual excess relative to marginal 95% null quantiles. Footnote layout corrected and figure visually checked. Reproduction archive MOIS_colour_climate_position_20261204.zip (1,213,000 bytes), SHA256 16e92dc9ed7c87438bd565010669fa1ad1d6d26cc3f3c0a597a2614442e0c77a, 12 verified manifest members. Executed analysis.py SHA256 be4f11ac7729a0775ce2fd75ef1e04401a3aa59d6404922f91265f9efe31f8fe; verify.py b42fac3064f3b37e091e1dee2c26bb090b9f1b9b0fe5b6572e2e1aceb7837602. Aggregate CSVs, null arrays, receipts, source-pinned code and PNG/SVG included; no raw species identities, coordinates, pixels or outside biological data. No independent CI rerun, new predictive fit, main merge or submission.
+
+## S10 | Vegetation position and breadth
+
+Source record: [MOIS_GEB_ALL_COLOUR_v04_VEGETATION_NICHE_ADDENDUM_20261204.md](https://github.com/zuizui0223/mois/blob/20d0f15132dc45c58b96f8b7e2a854d95ae332e2/manuscript/MOIS_GEB_ALL_COLOUR_v04_VEGETATION_NICHE_ADDENDUM_20261204.md) (blob SHA 281dd2ab74dc3d41310deb3b45798989167b6c71). The following technical material is retained from that record; earlier version labels in provenance paragraphs refer to the historical analysis, not a new fit in this consolidation.
+
+### Inputs and fixed support
+Only existing MOIS data. Verified native incidence NPZ SHA256 b290f13acdca2264b17c378cdafc7af5d56464952788dbad8f0e710da9d18693, full-pair NPZ b78f354550fa1ae64373b4393e9f4b6b6d92aae086dcedb2678a8d4aaf5c7103, catalogue ZIP 422f6d6489e61c6e57c5d51db614e47f613039781a901e3fd3481c13b2b085c2 and environmental ZIP 4f5d8fc3a308482fc3645d796a779d1a4725c51ed2afbf6a06e61fd6213f3ee6. Used previously reconstructed native pairs, not a fresh original polygon overlay. Climate-position archive SHA256 16e92dc9ed7c87438bd565010669fa1ad1d6d26cc3f3c0a597a2614442e0c77a and all 12 manifest entries verified. Same 34,781 native-recorded keys, 2,271,852 incidences, 179,284,871 records, 12,295 complete environmental cells. Primary eligibility unchanged: >=10 complete occupied cells, >=80% coverage, >=50 complete-cell records; 23,231 keys in 5,284 genera.
+
+Vegetation axes: NPP (2001–2023 mean kg C m^-2 yr^-1), NDVI (2001–2021 mean) and woody AGB (2020 Mg ha^-1, log1p transform). Source NPP retained unmodified, including 79 slightly negative environmental-frame values (minimum -0.004); no independent product audit or correction. These are environmental attributes of occupied grid cells, not productivity or biomass of the focal species. Standardize across complete cells; axis SDs .3746580, .1997810 and 1.7416175 log1p AGB. Position = mean standardized occupied-cell axis; breadth = log(1+RMS pairwise standardized difference between distinct cells). Record-weighted sensitivity uses distinct records without replacement, with same-cell differences zero. Mean squared dispersion is the expectation of the corresponding fixed-record subsample squared dispersion, not the expected transformed breadth.
+
+### Analysis
+Same hue-blind geography nuisance design as climate-position analysis (genus, spherical centroid, log RMS chord spread, log native footprint, log native records, absolute latitude, coverage, dominant sector affinity, quadratic and interaction terms), plus mean standardized temperature and log1p precipitation and separate log1p standardized climate RMS breadths (linear and quadratic terms and temperature x precipitation centroid interaction). Design rank 34 after genus demeaning. Position and breadth tested together as six outcomes, 54 hue-axis scores per complete palette. Genus-only descriptive reference and primary geography+climate comparison; four sensitivities as prior. Each hue score contrasts its mean residual with all other hues; genus FE coefficients are separate descriptive summaries with different weighting. Whole-key label shuffles preserve observed hue counts within genus alone or genus x native-footprint band x geographic affinity x recorded-count bin, as previous analyses. MaxT across all estimable scores within each cohort. 1,999 draws for each primary reference/conditional family; 999 per sensitivity. Seed 2026120402. No independent new validation or project-wide adjustment.
+
+### Results
+
+| Hue | Keys | Median NPP | Median NDVI | Median exp(mean log1p AGB)-1 |
+|---|---:|---:|---:|---:|
+| White |13395|.640075|.556953|27.977787|
+| Yellow |4118|.591658|.523639|21.443190|
+| Orange |156|.724201|.533577|23.203310|
+| Red |681|.818945|.579499|34.224314|
+| Pink |894|.645874|.544645|26.494784|
+| Magenta |297|.611766|.523762|23.074983|
+| Purple |777|.555083|.517923|22.591154|
+| Blue |815|.599580|.535544|23.267651|
+| Bronze |2098|.694592|.544075|23.622917|
+
+Genus-only family p=.0005. Four maxT-supported genus-only scores: white NDVI position (excess +.004087; adjusted p=.0045), white log1p AGB position (+.028632; p=.0175), pink NDVI breadth (-.013342 log1p standardized RMS; p=.0295), blue NPP position (-.028048 kg C m^-2 yr^-1; p=.0005). Corresponding descriptive genus FE contrasts +.006794, +.047594, -.018085 and -.040822. Red has highest unadjusted median environmental positions but no red score passes genus-only maxT; do not conflate these results.
+
+| Family | Keys | Mobile keys | Mixed strata | Estimable | MaxT p |
+|---|---:|---:|---:|---:|---:|
+| Genus-only reference |23231|17732|1868|54|.0005|
+| Primary geography+climate |23231|8726|2282|54|.833|
+| Record-weighted |23231|8726|2282|54|.313|
+| Strict coverage |17133|6033|1572|54|.840|
+| No bronze |21133|6791|1777|48|.989|
+| Consensus-single |1919|63|27|30|.187|
+
+No geography+climate-conditioned hue-axis score passes maxT in any cohort. Primary strongest nominal departure: bronze log1p AGB position excess -.009838 log units, marginal p=.046, adjusted p=.833. Record-weighted blue NDVI position marginal p=.008, adjusted .313; strict-coverage purple log1p AGB position marginal .041, adjusted .840; consensus yellow log1p AGB position marginal .019, adjusted .187. All retained in aggregate tables. These are conditional null diagnostics, not estimates of causal mediation or proof of equivalence. Joint adjustment does not isolate the unique role of climate relative to geography. The prior assemblage-level predictive gains from vegetation and current species-level conditional tests address different estimands.
+
+### Integration and reproducibility
+Together with the previous climate position and breadth diagnostics, the new results are consistent with most observed colour-environment associations being embedded in documented taxonomic and geographic representation. Geography and climate adjustment can remove biologically meaningful variation; these results neither identify the original mechanisms forming ranges nor establish absence of environmental selection. Independent perianth-colour authentication, complete flora sampling, explicit observer effort and new geographic validation remain absent. Avoid additional ad hoc splits searching for significant associations. Next prioritize a concise integration of all-colour assemblage prediction, shared-species variance and environmental diagnostics; preserve unresolved mechanistic hypotheses as such.
+
+Actual local execution of 7,994 synchronized permutations. Independent pandas source join, sample moments, pseudoinverse, analytic conditional moments and all stored rank results: 3,220 numerical checks, max discrepancy 2.0605739337042905e-13. Direct mean checks 2,160, zero discrepancy. Prior cohort/per-hue counts and label mobility exactly match. First session-based invocation rejected before execution; synchronous run completed. Executed analysis.py SHA256 e564a8ab28a78b8d10c7bc632e08c618cda91d5b15558ab98edec44835faaf06; archived comment-only correction SHA256 af2def6fd978adfd0971409ebc40f48aed1e6b2f6938e4a9e84d271ce0bb1411; verify.py 2e9059a48d9ccbac7d082c7af1299a3fac082a44ac68efb0de3b2454f5ed0e86. Archive MOIS_colour_vegetation_niche_20261204.zip (3,356,589 bytes) SHA256 28d9df50f6329da73389d1caa4dd163e4b1d0513830e514f979d7e971a5d4051, all 12 manifest members verified. Figure S5 PNG/SVG visually checked; shows unadjusted position medians and standardized deviations from conditional nulls (not effect sizes), stars indicate cohort-specific maxT p < .05. No raw identities, occurrence records, images, external biological DB, independent CI run, main merge or submission. Main v0.4 unchanged.
+
+## S11 | Conditional nulls and mechanism limits
+Synchronized whole-species label draws preserve each species' geographic memberships; exchange within fixed genus/footprint/affinity strata and, where applicable, coarse range-mean climate strata. Occupied native cell bands: 1, 2–5, 6–20, 21–100, 101+; dominant six-sector affinity requires >=65%, otherwise mixed. Climate bins use native range-mean temperature and log(1+rainfall) median cutoffs, missing separate. These are conditioning choices, not randomizations of actual biological interventions. Some species cannot exchange labels, and additional restrictions reduce mobility. Diagnostic p-values are not independent across null families or overlapping analyses.
+
+| Diagnostic | Result | Interpretation |
+|---|---|---|
+| Adjacent-cell nine-label JSD | observed .004095388, genus/width/affinity expected .004025834, p=.178 | No supported excess local similarity |
+| Adjacent rainfall difference and JSD | unadjusted p=.040; Holm3=.120 | No corrected support |
+| Signed wet-minus-dry nine-colour direction | joint p=.834 | No supported directional excess |
+| Regional directional contrast | joint p=.291 (nine); .551 (white fixed) | No supported sector-specific shift |
+| Heterogeneric nine-label match | +.485831 pp, p=.026; climate-conditioned Holm2=.080 | Sensitive to climate conditioning |
+| Conditional nonwhite8 match, white fixed | +.394444 pp, p=.008; climate-conditioned Holm2=.182 | Sensitive to climate conditioning |
+| Seasonal photo context | local seasonal incremental log-loss gain -.0003824, interval [-.0008363,.0000891] | No additional seasonal information demonstrated |
+| Screened temporal primary 5 km, k10 | 20 focal/16 keys/2 spatial components; excess +1.5926 pp, p=.5622 | Under-supported; no robust excess |
+| Screened temporal exploratory 5 km, k5 | 137 focal/71 keys/2 components; excess -.7088 pp, p=.8492 | Positive raw shift explained by tested null |
+| Screened temporal exploratory remote 10 km, k5 | 42 focal/36 keys/4 components; excess -1.8663 pp, p=.6394 | Positive raw shift explained by tested null |
+
+The original local-image screen was a one-AI candidate triage, not independent botanical authentication. Near/far windows were <=7 and 30–60 days, respectively, within the same year and radius. The remote k10 comparison has zero eligible focal records; missing is not a zero effect. The isolated white-fixed, component-equal k10 sensitivity gave p=.0348 but not species-equal p=.0912, was not multiplicity controlled and was sensitive to component removal. Report it, but do not promote it to primary evidence. The current dataset contains no reproductive fitness, flower abundance or verified shared pollinator data. Frequency-dependent selection and postglacial adaptation remain untested mechanisms. Geographic components are support diagnostics, not independent biological experiments.
+
+## S12 | Source-to-claim evidence and archive identifiers
+All paths below refer to existing source files/analysis records, not new independent studies. The earlier v0.2 figure package used signed aggregate result tables and computes a new descriptive entropy decomposition from the signed grid counts; original code and numerical outputs remain in the named archives.
+
+| Evidence | Repository source at fixed commit | Reproduction archive |
+|---|---|---|
+| Native incidence source | Actions artifact 14710329666; catalogue 14166701658; environment 14397855889 | mois_14710329666.zip; mois_14166701658.zip; mois_14397855889.zip |
+| Regional congeneric transfer | docs/MOIS_REGIONAL_TAXONOMIC_COLOUR_TRANSFER_20261129.md at 4b3e9cb3a300ca8e5220c1dc1fbd26c1bb8cd9be | MOIS_regional_taxonomic_transfer_20261129.zip |
+| Modern environment and heterogeneric match | docs/MOIS_HETEROGENERIC_COLOUR_MATCHING_FREQUENCY_CONTEXT_20261129.md at c973e30d7d413a36a4c2555026e380efc6d4add9 | MOIS_frequency_context_20261129.zip |
+| Adjacent-cell and directional tests | docs/MOIS_NATIVE_ADJACENT_BETA_NULL_20261125.md; docs/MOIS_ADJACENT_NATIVE_COLOUR_ENVIRONMENT_NULL_20261125.md; docs/MOIS_DIRECTIONAL_NATIVE_HUE_MOISTURE_NULL_20261126.md; docs/MOIS_REGIONAL_DIRECTIONAL_MOISTURE_HETEROGENEITY_20261126.md | MOIS_native_beta_null_20261125.zip; MOIS_adjacent_environment_20261125.zip; MOIS_directional_moisture_20261126.zip; MOIS_regional_moisture_20261126.zip |
+| Seasonal context | docs/MOIS_SEASONAL_HETEROGENERIC_FREQUENCY_CONTEXT_20261130.md at 60f6ca5a60bcd81958834a3459a356be32fbf953 | MOIS_seasonal_frequency_20261130.zip |
+| Screened temporal null | PR #211 comment 7335228964 | MOIS_screened_temporal_conditional_null_20261202.zip |
+| Four-block contribution | docs/MOIS_MACRO_FOUR_BLOCK_ATTRIBUTION_20261202.md at 4f24ab89f208b941e7bff461325d266ffc3ca05e | MOIS_macro_four_block_attribution_20261202.zip |
+| Footprint / historical diagnostic | docs/MOIS_WHITE_RANGE_HISTORICAL_CLIMATE_20261202.md at a8e41cfdc55ddd603d1950054b054fc25bbdaa82 | MOIS_white_range_historical_climate_20261202.zip |
+| Rarefied transfer | docs/MOIS_RECORD_STANDARDIZED_FOOTPRINT_TRANSFER_20261202.md at d046b6b6902e266b0a308093c306ece1d7cd6641 | MOIS_record_standardized_footprint_transfer_20261202.zip |
+| All-colour representation, palette-conditioned transfer | docs/MOIS_ALL_COLOUR_ASSEMBLAGE_20261202.md at df30f94e14f890db9d3d38ae5ed9d313d27c3258 | MOIS_all_colour_assemblage_20261202.zip |
+| Record weighting | docs/MOIS_RECORD_DENSITY_DECOMPOSITION_20261202.md at ca4ce379aaca017a6bcf80443550bc1bd8f66cf4 | MOIS_record_density_decomposition_20261202.zip |
+
+Native incidence digest b290f13acdca2264b17c378cdafc7af5d56464952788dbad8f0e710da9d18693. Source-level GBIF attribution is the frozen receipt's citation (1 November 2026; DOI 10.15468/dl.jeesns); confirm publication access/citation before submission. Figure source hashes and member validation are in figure_receipt.json of the accompanying local figure package. See the current figure correspondence in S13. Original archive names and numerical definitions are preserved.
+
+### S12.1 | Fixed source documents integrated into this supplement
+
+All following paths are pinned to the parent commit of v0.9 (20d0f15132dc45c58b96f8b7e2a854d95ae332e2); exact blob hashes recorded when fetched.
+
+| Material | Source record | Git blob SHA |
+|---|---|---|
+| base | [MOIS_GEB_ALL_COLOUR_SUPPORTING_INFORMATION_v04_20261203.md](https://github.com/zuizui0223/mois/blob/20d0f15132dc45c58b96f8b7e2a854d95ae332e2/manuscript/MOIS_GEB_ALL_COLOUR_SUPPORTING_INFORMATION_v04_20261203.md) | 2d672d0c2547a1c1eb7f2efcda0fd8226d084dba |
+| all | [MOIS_ALL_COLOUR_ASSEMBLAGE_20261202.md](https://github.com/zuizui0223/mois/blob/20d0f15132dc45c58b96f8b7e2a854d95ae332e2/docs/MOIS_ALL_COLOUR_ASSEMBLAGE_20261202.md) | 7ef55c44b258c31f210325e04ccf915004e86d5e |
+| blocks | [MOIS_MACRO_FOUR_BLOCK_ATTRIBUTION_20261202.md](https://github.com/zuizui0223/mois/blob/20d0f15132dc45c58b96f8b7e2a854d95ae332e2/docs/MOIS_MACRO_FOUR_BLOCK_ATTRIBUTION_20261202.md) | 0eb2835bfc0599d4e5979560ec990bfab57f5840 |
+| scale | [MOIS_TRAIT_TURNOVER_SCALE_SYNTHESIS_20261204.md](https://github.com/zuizui0223/mois/blob/20d0f15132dc45c58b96f8b7e2a854d95ae332e2/docs/MOIS_TRAIT_TURNOVER_SCALE_SYNTHESIS_20261204.md) | 86bcff6a84b5b7c1adac82f96f5b3fcfbff2ceef |
+| genus | [MOIS_GEB_ALL_COLOUR_v05_GENUS_TURNOVER_DECOMPOSITION_ADDENDUM_20261204.md](https://github.com/zuizui0223/mois/blob/20d0f15132dc45c58b96f8b7e2a854d95ae332e2/manuscript/MOIS_GEB_ALL_COLOUR_v05_GENUS_TURNOVER_DECOMPOSITION_ADDENDUM_20261204.md) | 7923090801c656499b2f5878b67d0276d38403f7 |
+| buffer | [MOIS_GEB_ALL_COLOUR_v05_BUFFERED_TRANSFER_ADDENDUM_20261204.md](https://github.com/zuizui0223/mois/blob/20d0f15132dc45c58b96f8b7e2a854d95ae332e2/manuscript/MOIS_GEB_ALL_COLOUR_v05_BUFFERED_TRANSFER_ADDENDUM_20261204.md) | d8d5ed7db3c1f75997850ad9e57afe309ce6b1dc |
+| membership | [MOIS_GEB_ALL_COLOUR_v04_MEMBERSHIP_DIVERSITY_ADDENDUM_20261203.md](https://github.com/zuizui0223/mois/blob/20d0f15132dc45c58b96f8b7e2a854d95ae332e2/manuscript/MOIS_GEB_ALL_COLOUR_v04_MEMBERSHIP_DIVERSITY_ADDENDUM_20261203.md) | c8c0a3bc66ebca0b2115c7a39c6c94a52b54ffdb |
+| breadth | [MOIS_GEB_ALL_COLOUR_v04_CLIMATE_NICHE_BREADTH_ADDENDUM_20261203.md](https://github.com/zuizui0223/mois/blob/20d0f15132dc45c58b96f8b7e2a854d95ae332e2/manuscript/MOIS_GEB_ALL_COLOUR_v04_CLIMATE_NICHE_BREADTH_ADDENDUM_20261203.md) | 1562dcc5a8f63d85cfd65843f99df9283839664d |
+| position | [MOIS_GEB_ALL_COLOUR_v04_CLIMATE_NICHE_POSITION_ADDENDUM_20261204.md](https://github.com/zuizui0223/mois/blob/20d0f15132dc45c58b96f8b7e2a854d95ae332e2/manuscript/MOIS_GEB_ALL_COLOUR_v04_CLIMATE_NICHE_POSITION_ADDENDUM_20261204.md) | 080aa37bb1b00cab9338813571b594563524466b |
+| vegetation | [MOIS_GEB_ALL_COLOUR_v04_VEGETATION_NICHE_ADDENDUM_20261204.md](https://github.com/zuizui0223/mois/blob/20d0f15132dc45c58b96f8b7e2a854d95ae332e2/manuscript/MOIS_GEB_ALL_COLOUR_v04_VEGETATION_NICHE_ADDENDUM_20261204.md) | 281dd2ab74dc3d41310deb3b45798989167b6c71 |
+| quality | [MOIS_GEB_ALL_COLOUR_v07_PHOTO_LABEL_CONSISTENCY_ADDENDUM_20261204.md](https://github.com/zuizui0223/mois/blob/20d0f15132dc45c58b96f8b7e2a854d95ae332e2/manuscript/MOIS_GEB_ALL_COLOUR_v07_PHOTO_LABEL_CONSISTENCY_ADDENDUM_20261204.md) | 1ab2bae53264bfa54056b857ada91fd91848f62b |
+| selection | [MOIS_GEB_ALL_COLOUR_v08_AGREEMENT_SELECTION_ADDENDUM_20261204.md](https://github.com/zuizui0223/mois/blob/20d0f15132dc45c58b96f8b7e2a854d95ae332e2/manuscript/MOIS_GEB_ALL_COLOUR_v08_AGREEMENT_SELECTION_ADDENDUM_20261204.md) | c79092ebd7cb1713520c7c1ed693c69099440ddb |
+| literature | [MOIS_LITERATURE_POSITIONING_20261204.md](https://github.com/zuizui0223/mois/blob/20d0f15132dc45c58b96f8b7e2a854d95ae332e2/docs/MOIS_LITERATURE_POSITIONING_20261204.md) | 50e9ea4796c16cd6a154a2a9581d5bf2bde49a86 |
+
+## S13 | Figure correspondence and evidence package
+
+The present main manuscript uses four main figures. Figures 1–3 reproduce the verified v0.6 files unchanged; Figure 4 is newly assembled from existing aggregate tables in the repeated-photo and selection archives. The earlier v0.6 Figure 4 is now Figure S1. This supplement uses the following current names. Historical figure identifiers in source-verification text above remain provenance.
+
+| Current figure | File stem (PNG and SVG) | Content and source |
+|---|---|---|
+| Fig. 1 | figures/Fig1_turnover | Species and colour TV, conditional expectation across lags; v0.6 Fig1 |
+| Fig. 2 | figures/Fig2_taxonomic_decomposition | B, W and cross, observed growth allocation; v0.6 Fig2 |
+| Fig. 3 | figures/Fig3_buffered_transfer | Guarded transfer and signed contrast error decomposition; v0.6 Fig3 |
+| Fig. 4 | figures/Fig4_label_selection | New summary of label/selection sensitivities from S7–S8 |
+| Fig. S1 | supplementary/FigS1_realized_contrasts | Earlier v0.6 Fig4; exact contrast magnitudes under shared-key and independent-cell expectations |
+| Fig. S2 | supplementary/FigS2_membership_conditioned_diversity | Membership-conditioned alpha and beta diagnostics |
+| Fig. S3 | supplementary/FigS3_colour_niche_breadth | Climate breadth |
+| Fig. S4 | supplementary/FigS4_colour_climate_position | Climate position |
+| Fig. S5 | supplementary/FigS5_colour_vegetation_niche | Vegetation position and breadth |
+| Fig. S6 | supplementary/FigS6_turnover_across_scales | Original detailed multi-lag analysis |
+| Fig. S7 | supplementary/FigS7_contrast_growth | Nested conditional expectation growth |
+| Fig. S8 | supplementary/FigS8_genus_turnover_decomposition | Full observed/expected and predictive-error components |
+| Fig. S9 | supplementary/FigS9_label_quality | Detailed repeated-photo sensitivity |
+| Fig. S10 | supplementary/FigS10_agreement_selection | Detailed matched selection and fixed-target MSE |
+| Fig. S11 | supplementary/FigS11_stochastic_assembly | Earlier v0.4 Fig6; shared-key JS realizations and exact squared contrasts |
+| Fig. S12 | supplementary/FigS12_spatial_prediction_limits | Earlier v0.3 Fig5; mean prediction and spatial calibration |
+
+### Supplementary figure captions
+
+**Figure S1.** Exact full9 contrast magnitude under the buffered geographic designs. (a) Ratios of mean-probability, shared-key and independent-cell expected Q to observed Q, at projected lags of 100–1,000 km, for both guards. (b) Shared-key expected Q for global, genus and full probabilities at the 500-km guard. Ratios are not explained variance or point accuracy; pair sets change with lag.
+
+**Figure S2.** Within-cell distinct-species colour diversity and membership-normalized between-cell squared contrast versus global, genus and genus/footprint/affinity fixed-count nulls. Full9 and fixed7 preserve their observed retained memberships; intervals are conditional permutation quantiles.
+
+**Figure S3.** Recorded geographic and climatic breadth and climate-breadth residual scores by hue. RMS metrics are based on complete occupied cells. Geography-conditioned excess is displayed against marginal conditional null ranges, not effect confidence intervals.
+
+**Figure S4.** Recorded temperature and precipitation positions by hue, including genus-only descriptive differences and geography-conditioned residual excess. Null quantiles are marginal; corrected significance is assessed across hue-axis scores.
+
+**Figure S5.** Recorded NPP, NDVI and woody AGB niche positions and breadths. Standardized departures from conditional nulls are not biological effect sizes. Stars indicate within-cohort maxT-adjusted p<.05. Original source units and complete-cell criteria retained.
+
+**Figure S6.** Original multi-lag species/colour contrasts and conditional-null and held-out prediction diagnostics. Lags are projected cardinal offsets. All-pair and common-anchor supports differ, and fixed7 observed-count analysis differs from conditional7 prediction.
+
+**Figure S7.** Exact arithmetic components of mean squared-contrast growth, 100 to 2,000 km: global membership/count expectation, additional stratified expectation and residual, by palette and geographic support. Not a causal variance allocation.
+
+**Figure S8.** Observed and strict expected B, W and cross terms and the corresponding decomposition of incremental full-model prediction gain. Retain the negative cross terms and fixed-prediction total resampling intervals; no separate component-specific significance test.
+
+**Figure S9.** Repeated-photo sensitivity: observed B/W/cross growth shares across label cohorts, buffered cell composition MSE gains, and full-minus-genus signed-contrast gain by lag. Broad agreement is not independent botanical authentication; retained keys differ by cohort.
+
+**Figure S10.** Matched-selection comparisons: B share versus 99 conditional reference selections per design; change in additional predictive gain with distance under three train/target designs; absolute full-model MSE on fixed actual targets. Nineteen prediction reference selections; central ranges describe conditional selections, not independent-region confidence intervals.
+
+**Figure S11.** Shared-species categorical realizations in the original six-sector folds, with 499 draws per model/fold and a separate observed-count conditional null. Mean adjacent JS relative to observation in full9 and conditional7; exact full9 squared-contrast identity contrasts mean probabilities, shared species and independent cells. Quantiles are conditional simulation ranges; the observed-count null uses target label counts.
+
+**Figure S12.** Original scale-specific point-prediction evaluation: relative MSE gains for entropy, within-sector centered entropy, signed adjacent composition and signed adjacent entropy; predicted versus observed adjacent JS divergence. Plug-in entropy and divergence describe mean probabilities rather than realized labels. Fixed-loss spatial-block resample intervals do not capture model refit uncertainty.
+
+All figure sources are pinned in the local v0.9 figure-package receipt. Figure 4 panels explicitly use distinct spatial supports: original eligible cells, 3,225 common cells, 38 tiles/3,305 cells, and 32 common endpoint tiles within 35 tiles. The package includes four main and twelve supplementary figures in PNG/SVG, the new figure's extracted aggregate input tables and the build script. It is not a public deposit. The complete earlier v0.2 atlas package is still unavailable in the working directory; its older geographic maps are not represented as recovered figure assets. The all-colour geographic composition and representation results remain in S2 and source records.
+
+## S14 | Remaining submission gates
+
+This version integrates the existing data, methods and supporting results. No new model fit, new biological data, new permutation test, independent validation region or independent photo-label authentication was performed in preparing v0.9. The source-level population definitions, original checks, and figure hashes are preserved. Full citation/source product metadata and licensing checks, full-text comparison with Boyko and Siefert, external access to reproduction inputs and code, final anonymous typesetting, independent floral-organ assessment and author/coauthor approval remain open. Do not claim a systematic literature review, complete flora census, validated flower-colour atlas, a new general beta-diversity index, causal taxonomic/ environmental mechanisms, neutral evolution or a universally transferable distance rule. Earlier manuscripts and the main branch remain unchanged.
