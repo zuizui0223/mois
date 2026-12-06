@@ -1,0 +1,49 @@
+{
+  "archive_sha256": "e392e51671a11438f054d332616a81741bccd6e61c6b000790efef264d36f39a",
+  "compressed_bytes": 701079,
+  "decompressed_bytes": 16605397,
+  "verified_crc32": true,
+  "all_evidence_rows": 27095,
+  "flower_colour_rows": 21712,
+  "flower_colour_species": 7966,
+  "results": [
+    {
+      "cohort": "explicit_perianth",
+      "rows": 11280,
+      "unparsed_fields": 1581,
+      "species": 4601,
+      "status": {
+        "single": 2345,
+        "multiple": 1395,
+        "unresolved": 861
+      },
+      "single_class_counts": {
+        "white": 843,
+        "yellow_orange": 615,
+        "red_pink": 390,
+        "blue_purple": 497
+      }
+    },
+    {
+      "cohort": "include_generic_flower",
+      "rows": 21325,
+      "unparsed_fields": 4012,
+      "species": 7852,
+      "status": {
+        "single": 3654,
+        "multiple": 2129,
+        "unresolved": 2069
+      },
+      "single_class_counts": {
+        "white": 1333,
+        "yellow_orange": 1067,
+        "red_pink": 536,
+        "blue_purple": 718
+      }
+    }
+  ],
+  "source_url": "https://github.com/zuizui0223/island/blob/ecb9ec4444d81cbad2f5e0ef421bdd8aa94a2194/data/v2/staging/traits/direct_llm_pilot/20260808_nhm_adept_bhl/nhm_adept_bhl_evidence.csv.gz",
+  "source_commit": "ecb9ec4444d81cbad2f5e0ef421bdd8aa94a2194",
+  "status": "SOURCE_INVENTORY_COMPLETE_NO_MOIS_JOIN_YET",
+  "description": "Exact archived NHM ADEPT BHL gzip bytes read via GitHub connector. SHA256, gzip CRC and original row counts checked. Same field-level eligibility and broad-palette token rules as the new Python replication script. This is independently sourced NLP evidence, not independent expert image truth; no photo or GBIF overlap or turnover result claimed."
+}
