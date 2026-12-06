@@ -1,59 +1,80 @@
-# Independent botanical-text replication of MOIS geographic colour turnover — 2026-12-06
+# Botanical-text comparison of MOIS geographic colour composition — 2026-12-06
 
-Status: completed source-pinned empirical analysis (not a prospective plan). Supplements manuscript v0.11, without changing the frozen photo catalogue or the main nine-class analysis. [Actions run 47629252207](https://github.com/zuizui0223/mois/actions/runs/47629252207) completed successfully; aggregate artifact [15978727419](https://github.com/zuizui0223/mois/actions/runs/47629252207/artifacts/15978727419), reported ZIP SHA256 8673a54ea186977b0ec75f35d98fbf7bedf316ee8d61fcb5f961accd177127b2. All original source and strict-native membership checks passed (2,271,852 original incidences, 34,781 keys, 179,284,871 records, 9,195 cells, 5,389 parent cells >=100). Independently verified BHL archive SHA and inventory in [receipt](../results/source_receipts/mois_independent_BHL_source_inventory_20261206.json). The full result receipt below was read from successful job logs; the aggregate CSV artifact was not independently downloaded in this runtime. Derived ratios and pooled prediction gains here use the six-decimal log printouts, so are approximate. No new significance tests, no image-level truth labels, no new photographs, no change of main branch.
+**Status: completed source-pinned analysis, integrated into manuscript v0.12.** This revision uses exact archived aggregate CSVs, superseding the six-decimal-log arithmetic in commit 9a9ce64787fcd56a1d18260b199aed95af9d036c. [Main text](../manuscript/MOIS_GEB_ALL_COLOUR_RESEARCH_ARTICLE_v012_20261206.md), [Supporting Information S15](../manuscript/MOIS_GEB_ALL_COLOUR_SUPPORTING_INFORMATION_v012_20261206.md#s15--botanical-text-comparison-on-matched-recorded-memberships), and [Figure S13](../figures/mois_independent_bhl_20261206/FigS13_independent_bhl.png).
 
-## Source and matched comparisons
+The completed [Actions run 47629252207](https://github.com/zuizui0223/mois/actions/runs/47629252207) generated [artifact 15978727419](https://github.com/zuizui0223/mois/actions/runs/47629252207/artifacts/15978727419). Its original 11,658-byte ZIP was downloaded for this revision: SHA256 8673a54ea186977b0ec75f35d98fbf7bedf316ee8d61fcb5f961accd177127b2, CRC valid, all 13 members byte-matched, and all 12 CSV hashes matched the run receipt. The new summary/figure code reads saved aggregates only. No source analysis or fitted model was rerun.
 
-NHM ADEPT botanical text evidence (Araujo, Hartley & Brummitt, 2026; https://doi.org/10.5519/p3dm31kc), archived BHL-derived evidence from island at ecb9ec4444d81cbad2f5e0ef421bdd8aa94a2194, contains 21,712 colour-evidence rows among 7,966 species. This is an independent information source but NLP-derived, geographically and taxonomically selected, not a randomly sampled expert image reference. Exact binomials only; duplicate MOIS names excluded; explicit petal/corolla fields primary; generic flower fields sensitivity; labellum alone excluded. Unrecognized or out-of-palette tokens and multi-category species remain separate from primary single-class data; cream counts as white, pink/magenta as red-pink, yellow/orange together, blue/purple together; bronze photo labels excluded from the four-class comparison. Both label sources are evaluated on the same recorded native key-cell memberships and pairs. Source keys are fixed, not claims of all wild populations. The stricter external label set and thresholds are design choices made after viewing the earlier MOIS work, not a preregistration.
+## 1. Source and agreement
 
-| Reference | Exact matched names | Single external class + mappable photo | Exact broad agreement | Set compatibility, resolved and mappable | Native common keys | Native incidences | Parent cells with >=20 common keys |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| explicit_perianth | 2670 | 1177 | 729/1177 (61.94%) | 1435/2042 (70.27%) | 1129 | 175115 | 2987 |
-| include_generic_flower | 4441 | 1798 | 1149/1798 (63.90%) | 2250/3125 (72.00%) | 1732 | 252856 | 3707 |
+NHM ADEPT (Araujo, Hartley & Brummit, 2026; https://doi.org/10.5519/p3dm31kc), BHL-derived evidence archived in island at ecb9ec4444d81cbad2f5e0ef421bdd8aa94a2194. Official source metadata checked 6 December 2026. The source archive includes 21,712 flower-colour evidence rows among 7,966 species. It is NLP-derived botanical text, not expert image truth. Petal/corolla fields define the primary reference, with generic flower fields admitted only in sensitivity. One unrecognized/out-of-palette eligible field makes a species unresolved; otherwise a single broad class must cover all retained evidence for the geographic comparison. This does not establish monomorphism. Exact-name joins exclude duplicate MOIS names and unmappable bronze photograph labels.
 
-Agreement is not accuracy. Compatibility asks whether the photo broad category occurs in the set of known description categories; denominator excludes unresolved and out-of-palette cases. Disagreement may reflect real phenotypic variation, stage, colour ontology, different sampling or extraction/masking error.
+| Reference | Exact matched names | Single-class comparison N | Agreement | Resolved-set comparison N | Set compatibility | Photograph white | Text white |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Petal/corolla | 2670 | 1177 | 729/1177 (61.94%) | 2042 | 1435/2042 (70.27%) | 705 (59.90%) | 394 (33.47%) |
+| Plus generic flower | 4441 | 1798 | 1149/1798 (63.90%) | 3125 | 2250/3125 (72.00%) | 1067 (59.34%) | 606 (33.70%) |
 
-## Geographic turnover: equal support, not the original full9 population
+These agreement denominators precede native filtering. The primary matched-name white proportions (59.90% photograph; 33.47% text) differ substantially. Neither should be called true global white-flower prevalence. Species-level disagreement cannot by itself identify the erroneous source.
 
-| Cohort | Label source | Pair support | 100-km pairs | 2000-km pairs | TV species 100/2000 | TV colour 100/2000 | Observed / global expected Q growth | Genus / observed growth | Strict / observed growth |
-|---|---|---|---:|---:|---|---|---:|---:|---:|
-| explicit_perianth_20 | photo | all_pairs | 3411 | 756 | 0.349 / 0.720 | 0.065 / 0.114 | 1.449 | 87.85% | 112.80% |
-| explicit_perianth_20 | photo | common_anchors | 127 | 127 | 0.305 / 0.732 | 0.051 / 0.113 | 1.471 | 96.80% | 119.61% |
-| explicit_perianth_20 | external | all_pairs | 3411 | 756 | 0.349 / 0.720 | 0.080 / 0.122 | 0.996 | 112.38% | 106.47% |
-| explicit_perianth_20 | external | common_anchors | 127 | 127 | 0.305 / 0.732 | 0.061 / 0.120 | 1.090 | 117.95% | 113.32% |
-| explicit_perianth_50 | photo | all_pairs | 1069 | 169 | 0.219 / 0.601 | 0.038 / 0.081 | 2.012 | 81.85% | 107.08% |
-| explicit_perianth_50 | photo | common_anchors | 12 | 12 | 0.166 / 0.462 | 0.026 / 0.053 | 1.124 | 86.69% | 118.28% |
-| explicit_perianth_50 | external | all_pairs | 1069 | 169 | 0.219 / 0.601 | 0.046 / 0.084 | 1.220 | 123.24% | 118.25% |
-| explicit_perianth_50 | external | common_anchors | 12 | 12 | 0.166 / 0.462 | 0.026 / 0.076 | 1.536 | 96.62% | 102.08% |
-| include_generic_flower_20 | photo | all_pairs | 4407 | 1061 | 0.391 / 0.752 | 0.065 / 0.106 | 1.337 | 104.70% | 108.22% |
-| include_generic_flower_20 | photo | common_anchors | 191 | 191 | 0.346 / 0.748 | 0.052 / 0.099 | 1.159 | 126.33% | 127.41% |
-| include_generic_flower_20 | external | all_pairs | 4407 | 1061 | 0.391 / 0.752 | 0.078 / 0.121 | 1.209 | 97.05% | 100.14% |
-| include_generic_flower_20 | external | common_anchors | 191 | 191 | 0.346 / 0.748 | 0.061 / 0.115 | 1.309 | 101.91% | 101.37% |
-| include_generic_flower_50 | photo | all_pairs | 1832 | 319 | 0.265 / 0.626 | 0.039 / 0.072 | 1.543 | 122.56% | 124.55% |
-| include_generic_flower_50 | photo | common_anchors | 32 | 32 | 0.186 / 0.528 | 0.025 / 0.061 | 1.313 | 107.04% | 118.30% |
-| include_generic_flower_50 | external | all_pairs | 1832 | 319 | 0.265 / 0.626 | 0.047 / 0.081 | 1.241 | 104.26% | 106.40% |
-| include_generic_flower_50 | external | common_anchors | 32 | 32 | 0.186 / 0.528 | 0.029 / 0.077 | 1.981 | 80.57% | 98.37% |
+## 2. Native support and projected offsets
 
-Primary explicit-perianth >=20: 1,129 keys, 2,987 cells, 127 common anchors. Both colour sources show strong attenuation relative to species turnover (a necessary property of aggregation, not proof of functional redundancy). The photo source has greater growth than the global expectation (all pairs ~1.45x), but external source growth is essentially equal to it (~1.00x). With common anchors, photo ~1.47x and external ~1.09x. Including generic flower fields gives modest above-global-expectation growth in both sources; >=50 common-key comparisons have fewer long-lag pairs and especially few common anchors (12 or 32). The broad-catalogue full9 result of 2.97x cannot be claimed as independently replicated. Even on the same four-class matched cohort, label source and support matter. Genus and strict expectations can exceed observed growth; do not call them percentages explained or causally interpreted variance. No permutation p-values were calculated in this new analysis.
+| Reference / matched-key threshold | Native pool keys | Full-pool native incidences | Eligible cells | Common anchor-directions | 100-km pairs | 2,000-km pairs |
+| --- | --- | --- | --- | --- | --- | --- |
+| Petal/corolla, >=20 | 1129 | 175,115 | 2987 | 127 | 3411 | 756 |
+| Petal/corolla, >=50 | 1129 | 175,115 | 1044 | 12 | 1069 | 169 |
+| Plus generic flower, >=20 | 1732 | 252,856 | 3707 | 191 | 4407 | 1061 |
+| Plus generic flower, >=50 | 1732 | 252,856 | 1724 | 32 | 1832 | 319 |
 
-## Geographic transfer of withheld labels: a more transferable result
+Native pool totals describe the complete matched footprint, not only evaluated cells. Every evaluation cell also has >=100 parent native keys. Common anchors are origin-direction combinations, not necessarily distinct cells. All eligible pairs are positive horizontal/vertical same-sector pairs in EPSG:6933; offsets are projected distances, not geodesic bins. The source replay recovered 34,781 parent keys and 2,271,852 native incidences. Both label sources use identical memberships and edges within each cohort.
 
-| Cohort | Photo gain | External botanical-text gain | Improved zones (photo) | Improved zones (external) |
-|---|---:|---:|---:|---:|
-| explicit_perianth_20 | 13.08% | 15.65% | 6/6 | 6/6 |
-| explicit_perianth_50 | 7.73% | 14.26% | 4/5 | 5/5 |
-| include_generic_flower_20 | 9.96% | 12.61% | 6/6 | 6/6 |
-| include_generic_flower_50 | 7.85% | 11.61% | 5/6 | 4/6 |
+## 3. Contrast growth depends on source and support
 
-Pooled gain is 1 - sum(n_cells*genus_mse)/sum(n_cells*global_mse), based on rounded logs. Each sector excludes every species recorded in that sector from training; known memberships are retained for evaluation. These are six-sector, not buffered-tile splits. Some sectors have very little >=50-key support; no uncertainty interval, no independence across folds claimed. Positive pooled prediction gains for both label sources across both thresholds are encouraging evidence that genus identity contains transferable broad-colour information. The primary >=20 comparison improves all six sectors for both labels. This is replication across a different label source on matched geographic records, not an independent geographic distribution sample, not causal taxonomic effects.
+| Reference / threshold | Source | Pair support | Observed Q growth | Global expected growth | Observed / global | Genus / observed | Strict / observed |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Petal/corolla, >=20 | Photograph | Eligible axial pairs | 0.016084 | 0.011096 | 1.449516 | 0.878524 | 1.128054 |
+| Petal/corolla, >=20 | Photograph | Common anchor-directions | 0.019829 | 0.013483 | 1.470727 | 0.967962 | 1.196123 |
+| Petal/corolla, >=20 | Botanical text | Eligible axial pairs | 0.014075 | 0.014124 | 0.996519 | 1.123775 | 1.064680 |
+| Petal/corolla, >=20 | Botanical text | Common anchor-directions | 0.018711 | 0.017162 | 1.090252 | 1.179493 | 1.133215 |
+| Petal/corolla, >=50 | Photograph | Eligible axial pairs | 0.011815 | 0.005872 | 2.012120 | 0.818469 | 1.070897 |
+| Petal/corolla, >=50 | Photograph | Common anchor-directions | 0.005050 | 0.004491 | 1.124421 | 0.866831 | 1.182770 |
+| Petal/corolla, >=50 | Botanical text | Eligible axial pairs | 0.009120 | 0.007474 | 1.220183 | 1.232296 | 1.182366 |
+| Petal/corolla, >=50 | Botanical text | Common anchor-directions | 0.008783 | 0.005716 | 1.536392 | 0.966145 | 1.020820 |
+| Plus generic flower, >=20 | Photograph | Eligible axial pairs | 0.012831 | 0.009599 | 1.336634 | 1.046926 | 1.082117 |
+| Plus generic flower, >=20 | Photograph | Common anchor-directions | 0.012344 | 0.010654 | 1.158596 | 1.263294 | 1.274196 |
+| Plus generic flower, >=20 | Botanical text | Eligible axial pairs | 0.014695 | 0.012153 | 1.209126 | 0.970523 | 1.001462 |
+| Plus generic flower, >=20 | Botanical text | Common anchor-directions | 0.017655 | 0.013488 | 1.308894 | 1.019077 | 1.013738 |
+| Plus generic flower, >=50 | Photograph | Eligible axial pairs | 0.007336 | 0.004754 | 1.543052 | 1.225674 | 1.245593 |
+| Plus generic flower, >=50 | Photograph | Common anchor-directions | 0.005683 | 0.004327 | 1.313320 | 1.070569 | 1.183098 |
+| Plus generic flower, >=50 | Botanical text | Eligible axial pairs | 0.007471 | 0.006019 | 1.241356 | 1.042426 | 1.063891 |
+| Plus generic flower, >=50 | Botanical text | Common anchor-directions | 0.010852 | 0.005478 | 1.981040 | 0.805761 | 0.983739 |
 
-## Manuscript decision
+The primary four-class all-pair observed/global growth ratios are 1.449516 for photographs and 0.996519 for text. Common anchors give 1.470727 and 1.090252. These ratios compare changes in mean squared colour contrast Q from 100 to 2,000 projected km. They do not test a difference in TV slopes, statistical equality with a null or a difference between sources. Each source has its own fixed global colour counts. The full9 catalogue's 2.97-fold magnitude is not independently established by this different population and palette. Genus/observed and strict/observed ratios are not fractions of variance explained and can exceed one. The 12/32-anchor sensitivities have narrow support.
 
-Keep the original full9/fixed7 result as a photo-catalogue-specific observation. Add an independent-source sensitivity section that reports both the positive prediction replication and weaker / absent above-global growth under primary external labels. Emphasize that geographical transfer of genus information is the strongest cross-source result, whereas the magnitude of distance-related excess is label- and sample-sensitive. Do not describe the 61.94% broad-class agreement as verified classification accuracy. Do not infer a universal selection mechanism, convergence, true global flower proportions or independent nine-colour phenotype validation. The independent-source analysis is four broad classes only.
+## 4. Genus information improves prediction within the selected cohorts
 
-## Result provenance
+| Reference / threshold | Source | Cells | Pooled global MSE | Pooled genus MSE | Relative gain | Improved sectors / eligible | Smallest sector cells |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Petal/corolla, >=20 | Photograph | 2987 | 0.005632038 | 0.004895367 | 13.08% | 6/6 | 56 |
+| Petal/corolla, >=20 | Botanical text | 2987 | 0.005748800 | 0.004848881 | 15.65% | 6/6 | 56 |
+| Petal/corolla, >=50 | Photograph | 1044 | 0.003774407 | 0.003482819 | 7.73% | 4/5 | 1 |
+| Petal/corolla, >=50 | Botanical text | 1044 | 0.002843726 | 0.002438703 | 14.24% | 5/5 | 1 |
+| Plus generic flower, >=20 | Photograph | 3707 | 0.005778576 | 0.005203073 | 9.96% | 6/6 | 96 |
+| Plus generic flower, >=20 | Botanical text | 3707 | 0.006575084 | 0.005746370 | 12.60% | 6/6 | 96 |
+| Plus generic flower, >=50 | Photograph | 1724 | 0.003764452 | 0.003468449 | 7.86% | 5/6 | 9 |
+| Plus generic flower, >=50 | Botanical text | 1724 | 0.004567033 | 0.004036493 | 11.62% | 4/6 | 9 |
 
-Workflow commit 0e95ac32b1fd2a30aff13334b43876db338e6450; analysis code commit 6460b9c6ca7e1ddde686be0f9922e5e91b755428. Job 146017726444, successful source gate and upload. The following is the exact JSON receipt printed in the verified run:
+Pooled gains are ratios of cell-weighted losses, not means of sector percentage gains. Both sources improve all six sectors for the primary >=20-key comparison. The higher threshold includes negative sector gains and very small sectors; all 46 sector rows are retained in the aggregate tables.
+
+Each target sector withholds all source keys recorded anywhere within it, and prediction is conditional on known target membership. Distinct source names resolving to the same WCVP accepted ID are not jointly withheld; possible accepted-identity overlap and its influence are unmeasured. Selection uses full-source text and photograph label eligibility before folds. There is no spatial guard, independent distribution sample or blind external validation. The evidence supports recurring genus information within this selected source-key task, not causal taxonomy or generalization to unseen clades.
+
+## 5. Manuscript integration and verification
+
+Main v0.12 adds Methods 2.6 and Results 3.5, revises the abstract/discussion/conclusion, and pairs positive genus prediction with the weak primary text Q-growth excess. Supporting Information S15 preserves both agreement matrices, all primary lag values, endpoint-growth comparisons, pooled and sector losses, negative sensitivities and source provenance. Figure S13 shows turnover, all reference/support ratios, pooled prediction and primary sector results. Environmental increments, B/W decomposition and stochastic contrast calibration remain photographic analyses.
+
+The [exact aggregate source](../results/mois_independent_bhl_matched_turnover_20261206/), [derived tables and verification manifest](../results/mois_independent_bhl_manuscript_20261206/), [figure exports and caption](../figures/mois_independent_bhl_20261206/) and [summary/figure script](../scripts/analysis/mois_bhl_manuscript_summary_20261206.py) are saved with this revision. The original frozen [source inventory](../results/source_receipts/mois_independent_BHL_source_inventory_20261206.json) is unchanged; its status refers to the completed source inventory before the later join. Source labels remain unchanged.
+
+Rounding corrections from archived log arithmetic: explicit >=50 text 14.26% ->14.24%; generic >=20 text 12.61% ->12.60%; generic >=50 photo/text 7.85%/11.61% ->7.86%/11.62%. Primary all-pair ratios at three decimals are 1.450/0.997 rather than 1.449/0.996. These corrections do not result from new fits.
+
+### Exact original analysis receipt
 
 ```json
 {

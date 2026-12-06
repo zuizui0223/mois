@@ -26,7 +26,7 @@
     "global_climate26_comparison_species": 20694,
     "global_climate26_genera": 1934
   },
-  "active_manuscript": "docs/MOIS_GLOBAL_MOISTURE_MANUSCRIPT_20261014.md",
+  "active_manuscript": "manuscript/MOIS_GEB_ALL_COLOUR_RESEARCH_ARTICLE_v012_20261206.md",
   "primary_result_paths": [
     "results/fcp_macro_direction_20261013/decision_receipt.json",
     "results/fcp_m1_matched_spatial_support_20261014/decision_receipt.json"
@@ -85,5 +85,40 @@
     "MOIS_is_not_the_active_home_for_ALAN": true,
     "existing_historical_docs_and_source_preserved": true,
     "experimental_or_causal_flower_selection_claims": false
+  },
+  "active_manuscript_previous": "docs/MOIS_GLOBAL_MOISTURE_MANUSCRIPT_20261014.md",
+  "active_supporting_information": "manuscript/MOIS_GEB_ALL_COLOUR_SUPPORTING_INFORMATION_v012_20261206.md",
+  "navigation_updated": "2026-12-06",
+  "historical_snapshot_context": "The 2026-10-16 schema, fixed_analysis_frame, original primary_result_paths and other dated scope entries describe their historical analyses. The current_analysis_branch_20261206 entry and active manuscript links describe the current PR #206 draft; historical numerical frames are not its denominators.",
+  "current_analysis_branch_20261206": {
+    "branch": "analysis/mois-global-floral-colour-assembly-null-20261118",
+    "draft_pr": "https://github.com/zuizui0223/mois/pull/206",
+    "status": "MANUSCRIPT_AND_SI_V012_INTEGRATED_FROM_VERIFIED_COMPLETED_ANALYSIS",
+    "title": "Transferable taxonomic information in geographic floral-colour composition",
+    "scientific_axis": "Geographic floral-colour composition, taxonomic prediction and source-sensitive conditional turnover expectations",
+    "manuscript_guide": "manuscript/README.md",
+    "botanical_text_workflow": "https://github.com/zuizui0223/mois/actions/runs/47629252207",
+    "primary_result_paths": [
+      "results/mois_independent_bhl_matched_turnover_20261206/receipt.json",
+      "results/mois_independent_bhl_manuscript_20261206/summary.json",
+      "results/mois_independent_bhl_manuscript_20261206/verification_manifest.json",
+      "results/source_receipts/mois_bhl_manuscript_integration_20261206.json"
+    ],
+    "original_nine_class_native_source_keys": 34781,
+    "bhl_primary_four_class_agreement_names_before_native_filter": 1177,
+    "bhl_primary_native_pool_source_keys": 1129,
+    "bhl_primary_full_pool_incidences_before_cell_thresholds": 175115,
+    "bhl_primary_eligible_cells": 2987,
+    "independent_information_source_added": "NHM ADEPT BHL botanical-text extraction, with recorded memberships fixed between sources",
+    "new_source_analyses_during_integration": 0,
+    "new_fitted_models_during_integration": 0,
+    "new_significance_tests_during_integration": 0,
+    "source_key_sector_withholding_verified": true,
+    "accepted_taxon_joint_withholding_verified": false,
+    "expert_authenticated_colour_labels": false,
+    "independent_assemblage_sampling": false,
+    "botanical_text_environmental_replication_performed": false,
+    "submitted": false,
+    "ALAN_research_home": "zuizui0223/alan"
   }
 }

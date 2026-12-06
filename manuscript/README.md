@@ -1,0 +1,30 @@
+# Current MOIS manuscript — 6 December 2026
+
+## Current version
+
+The current working drafts in [draft PR #206](https://github.com/zuizui0223/mois/pull/206) are **[Research Article v0.12](MOIS_GEB_ALL_COLOUR_RESEARCH_ARTICLE_v012_20261206.md)** and **[Supporting Information v0.12](MOIS_GEB_ALL_COLOUR_SUPPORTING_INFORMATION_v012_20261206.md)**. Their title is *Transferable taxonomic information in geographic floral-colour composition*. The target journal is provisional; the manuscript is not submitted.
+
+This revision adds the independently sourced BHL botanical-text comparison to the abstract, Methods 2.6, Results 3.5, discussion, conclusion and references; SI S15 provides the full comparison. Figures 1–4 and S1–S12 and the original photographic numerical analyses are retained. [Figure S13](../figures/mois_independent_bhl_20261206/FigS13_independent_bhl.pdf) adds four panels comparing turnover, conditional contrast growth and genus-informed prediction across label sources. [Its caption](../figures/mois_independent_bhl_20261206/caption.md) defines the estimands and limitations.
+
+## Completed in this revision
+
+1. Recovered the completed [BHL workflow](https://github.com/zuizui0223/mois/actions/runs/47629252207) archive and verified its SHA256, ZIP integrity and all 13 extracted files, including all 12 CSV digests.
+2. Preserved the [original aggregate outputs](../results/mois_independent_bhl_matched_turnover_20261206/) byte for byte and recalculated manuscript summaries from their full numeric precision. [Derived tables](../results/mois_independent_bhl_manuscript_20261206/) and a [reproduction script](../scripts/analysis/mois_bhl_manuscript_summary_20261206.py) accompany the figure.
+3. Distinguished the pre-native agreement pool (1,177 names), complete matched native pool (1,129 source keys; 175,115 incidences) and primary evaluation support (2,987 cells). Corrected prior rounded-log summaries and disclosed source-specific marginal colour frequencies.
+4. Integrated the evidence and its limits into the manuscript and SI. No source analysis, fitted model, permutation or significance test was rerun as part of this integration.
+
+## Interpretation to preserve
+
+Genus information improved primary six-sector prediction in both label sources, by 13.08% for photographs and 15.65% for botanical text. The squared-contrast growth ratios differed (1.45 versus approximately 1.00 relative to each source's own global expectation). This does not establish equivalence to the null or a universal geographic trait rule. Categorical aggregation contracts total variation, and the observed attenuation alone does not establish functional equivalence or convergence.
+
+Broad-class agreement was 729/1,177 (61.94%). In the same matched-name pool, photographs labelled 705 names white (59.90%) and botanical text labelled 394 white (33.47%). These are selected-sample agreement and marginal frequencies, not expert accuracy or global phenotype prevalence. The four-class BHL sector design and the original buffered nine-class photographic design have different populations and withholding rules.
+
+## Remaining work and scope
+
+The manuscript integration is complete. Scientific and submission limitations remain documented in SI S14–S15:
+
+1. Quantify and, if required, guard against train/test overlap of distinct source names sharing an accepted WCVP taxon. The current BHL workflow excludes target-sector source keys; accepted-taxon independence has not been verified. This is an unmeasured possibility, not observed leakage.
+2. Assess label validity and uncertainty if stronger phenotype or source-equivalence claims are pursued. The present comparison adds neither expert authentication nor new uncertainty intervals, permutations or significance tests.
+3. Resolve original image-to-label rules, remaining environmental/GBIF attribution, anonymous reproduction access, full-text literature comparison, typesetting and author approval before submission. Botanical-text environmental replication is outside the completed comparison.
+
+The [results report](../docs/MOIS_INDEPENDENT_BHL_MATCHED_TURNOVER_RESULTS_20261206.md) and [integration receipt](../results/source_receipts/mois_bhl_manuscript_integration_20261206.json) identify the frozen inputs and verification. Earlier manuscript versions remain historical records. The ALAN programme remains in [zuizui0223/alan](https://github.com/zuizui0223/alan).
