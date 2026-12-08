@@ -2,7 +2,7 @@
 
 ## Current version
 
-The current working drafts in [draft PR #206](https://github.com/zuizui0223/mois/pull/206) are **[Research Article v0.13](MOIS_GEB_ALL_COLOUR_RESEARCH_ARTICLE_v013_20261208.md)** and **[Supporting Information v0.13](MOIS_GEB_ALL_COLOUR_SUPPORTING_INFORMATION_v013_20261208.md)**. Their title is *Transferable taxonomic information in geographic floral-colour composition*. The target journal is provisional; the manuscript is not submitted.
+The current working drafts in [draft PR #206](https://github.com/zuizui0223/mois/pull/206) are **[Research Article v0.14](MOIS_GEB_ALL_COLOUR_RESEARCH_ARTICLE_v014_20261208.md)** and **[Supporting Information v0.14](MOIS_GEB_ALL_COLOUR_SUPPORTING_INFORMATION_v014_20261208.md)**. Their title is *Transferable taxonomic information in geographic floral-colour composition*. The target journal is provisional; the manuscript is not submitted.
 
 This revision adds the independently sourced BHL botanical-text comparison to the abstract, Methods 2.6, Results 3.5, discussion, conclusion and references; SI S15 provides the full comparison. Figures 1–4 and S1–S12 and the original photographic numerical analyses are retained. [Figure S13](../figures/mois_independent_bhl_20261206/FigS13_independent_bhl.pdf) adds four panels comparing turnover, conditional contrast growth and genus-informed prediction across label sources. [Its caption](../figures/mois_independent_bhl_20261206/caption.md) defines the estimands and limitations.
 
@@ -26,6 +26,10 @@ The manuscript integration and accepted-identity audit are complete. Scientific 
 
 1. The WCVP accepted-identity audit is complete (SI S16; [results](../docs/MOIS_BHL_ACCEPTED_IDENTITY_GUARD_RESULTS_20261208.md)). No mapped accepted IDs overlap training and target sets, and pooled gains are unchanged under the parent-catalogue guard. Fixed-loss spatial ranges are positive in both primary label sources. Expert phenotype validity and independent geographic validation remain open.
 2. Assess label validity and uncertainty if stronger phenotype or source-equivalence claims are pursued. The present comparison adds conditional fixed-loss intervals, but no expert authentication, independent-region/refit uncertainty, new permutations or significance tests.
-3. Resolve original image-to-label rules, remaining environmental/GBIF attribution, anonymous reproduction access, full-text literature comparison, typesetting and author approval before submission. Botanical-text environmental replication is outside the completed comparison.
+3. Resolve original image-to-label rules, remaining environmental/GBIF attribution, anonymous reproduction access, full-text literature comparison, typesetting and author approval before submission. The matched botanical-text environmental comparison is complete (SI S17); contemporary predictor gains are cohort-dependent and all-environment additions are negative for botanical text. Independent geographic validation and causal mechanisms remain open.
 
 The [results report](../docs/MOIS_INDEPENDENT_BHL_MATCHED_TURNOVER_RESULTS_20261206.md) and [integration receipt](../results/source_receipts/mois_bhl_manuscript_integration_20261206.json) identify the frozen inputs and verification. Earlier manuscript versions remain historical records. The ALAN programme remains in [zuizui0223/alan](https://github.com/zuizui0223/alan).
+
+## 8 December: v0.14 matched environmental results
+
+[Results and provenance](../docs/MOIS_BHL_ENVIRONMENT_TRANSFER_RESULTS_20261208.md) · [successful workflow](https://github.com/zuizui0223/mois/actions/runs/48076502680). All 644 ridge fits and original-loss replay succeeded. The primary botanical-text cohort does not reproduce positive modern-climate or vegetation increments from photographs, although both increments are positive in the more inclusive reference. All-environment addition worsens primary prediction in both sources. Preserve genus transfer as the strongest cross-source result; do not infer the absence of environmental selection.
