@@ -22,3 +22,7 @@ For both nulls, branch covariance is permuted in both dimensions. The real ident
 ## Synthetic fixture correction
 
 Initial run 48314137162 stopped before any source retrieval because the synthetic donor subset was entirely within one family, yielding zero family-kernel variance. Commit a84b47bbbe95fed007b304c423f6865096b25152 changes only the synthetic fixture to include both simulated families and updates its target-label firewall check. Corrected run [48314336383](https://github.com/zuizui0223/mois/actions/runs/48314336383). No biological model, input, threshold, permutation count or seed was changed.
+
+## Completed
+
+Corrected run 48314336383 succeeded, with 60 strict donor MSE replays and 796 randomized mappings. [Full results](MOIS_TAXONOMY_PRESERVING_TREE_NULL_RESULTS_20261209.md) and [log-derived receipt](../results/source_receipts/mois_taxonomy_preserving_tree_null_20261209_log_receipt.json). Both text block-null tests pass Holm8 (.040); no within-genus/family test passes. No outcome-driven changes.
