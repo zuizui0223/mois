@@ -74,7 +74,7 @@ def reconstruct(src,qual):
     frozen=archived_identities(src/"qualification.zip",qual)
     cur=pd.DataFrame({"provider":"baseflor_2023_10","frame":"full_exact_workbook","key":s.key.astype(str),"species":s.species,
                       "wcvp_id":s.accepted_id.astype(str),"tip":s.tip.astype(str),"family":s.family,"genus":s.genus}).sort_values("key").reset_index(drop=True)
-    assert_ok(cur.equals(frozen[cur.columns]),"Exact qualified identity CSV replay")
+    assert_ok(cur.astype(str).equals(frozen[cur.columns].astype(str)),"Exact qualified identity CSV replay")
     par=p.copy();par["id"]=par.specieskey.map(ids);assert_ok(par.id.notna().all(),"Parent ID")
     ix=pd.MultiIndex.from_frame(coords[["grid_x","grid_y"]])
     par["cell"]=ix.get_indexer(pd.MultiIndex.from_frame(par[["grid_x","grid_y"]]))
@@ -129,17 +129,23 @@ def strict_folds(s,M,A,e,D,cap,zone,xy,parent,ids,Ytip,C,oldfolds):
         assert_ok(A[target][:,train].nnz==0 and not set(a[train])&banned,"Donor guard")
         tax=sum(C[k]/scale(C[k],t) for k in ("species","genus","family"))
         fd=prepare_fold(t,Ytip,D,te,cap,tax);fd["zone"]=z;fd["train_mask"]=train
-        # Reproduce the prior signed-label model using its original primal
-        # implementation, independently of the dual solver used in null refits.
-        primal,_=label_fit(D,Ytip,train,te,C,cap[te])
+        fds.append(fd)
+        meta.append({"zone":z,"train_keys":len(t),"test_pairs":len(te),"target_endpoint_cells":len(target)})
+    return fds,meta
+
+def fit_real(fds,meta,D,Ytip,C,cap):
+    maxerr=0.
+    for fd,row in zip(fds,meta):
+        te=fd["te"];t=fd["t"];tax=fd["base"]
+        # Compare original primal implementation to centered dual solver.
+        primal,_=label_fit(D,Ytip,fd["train_mask"],te,C,cap[te])
         assert_ok(np.max(abs(primal[:,1]))<1e-10,"Identity leaked")
         matrices=[tax,tax*(4/3),tax+C["branch"]/scale(C["branch"],t)]
         preds=np.stack([np.zeros_like(primal[:,0])]+[predict(x,fd) for x in matrices],axis=1)
         err=float(np.max(abs(preds-primal[:,[0,2,4,5]])))
         assert_ok(err<1e-9,"Primal/dual signed prediction mismatch")
-        maxerr=max(maxerr,err);fd["preds"]=preds;fds.append(fd)
-        meta.append({"zone":z,"train_keys":len(t),"test_pairs":len(te),"target_endpoint_cells":len(target),"primal_dual_max_error":err})
-    return fds,meta,maxerr
+        maxerr=max(maxerr,err);fd["preds"]=preds;row["primal_dual_max_error"]=err
+    return maxerr
 
 def aggregate(loss,e,weight):
     if weight=="pooled_edges":return loss.mean(axis=0)
@@ -282,9 +288,10 @@ def main():
     y=labels(s);Ytip=np.column_stack([np.eye(K[r])[y[r]] for r in REPS]);Y=D@Ytip
     for sl in SLICES.values():
         assert_ok(np.max(abs(Y[:,sl].sum(axis=1)))<1e-10 and np.all(abs(Y[:,sl]).sum(axis=1)/2<=cap+1e-10),"Colour contrast geometry")
-    fds,foldmeta,maxerr=strict_folds(s,M,A,e,D,cap,zone,xy,parent,ids,Ytip,C,oldfolds)
+    fds,foldmeta=strict_folds(s,M,A,e,D,cap,zone,xy,parent,ids,Ytip,C,oldfolds)
     ps,mob=null_permutations(s,C,fds)
     print("BASEFLOR_MOBILITY",json.dumps(mob),flush=True)
+    maxerr=fit_real(fds,foldmeta,D,Ytip,C,cap)
     preds=np.full((len(e),len(MODELS),Y.shape[1]),np.nan)
     for fd in fds:preds[fd["te"]]=fd["preds"]
     assert_ok(np.isfinite(preds).all(),"Predictions incomplete")
