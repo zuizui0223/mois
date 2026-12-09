@@ -22,3 +22,7 @@ Per-edge mean squared error across signed category components; pooled relative g
 No CHUN molecular source is joined and no turnover BIEN study is reopened. The new code tests a geographic analogue of phylogenetic information retention, not convergence or molecular mechanism.
 
 [Script](../scripts/analysis/mois_signed_lineage_transfer_20261209.py) · [Workflow](../.github/workflows/mois-signed-lineage-transfer-20261209.yml) · [run 48309194604](https://github.com/zuizui0223/mois/actions/runs/48309194604). Results require completed run evidence.
+
+## Completion
+
+Run 48309194604 completed successfully. See [signed lineage transfer results](MOIS_SIGNED_LINEAGE_TRANSFER_RESULTS_20261209.md) and [verified log receipt](../results/source_receipts/mois_signed_lineage_transfer_20261209_log_receipt.json). All fixed support gates and signed/identity checks passed; the strict primary text increment is uncertain while primary photo and both inclusive comparisons improve after prior-variance matching. No design changes after opening outputs.
