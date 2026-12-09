@@ -28,3 +28,7 @@ Use 4,999 crossed endpoint-block multiplier draws, each distinct projected 500-k
 ## Preflight correction before biological analysis
 
 Initial run [48306672003](https://github.com/zuizui0223/mois/actions/runs/48306672003) stopped at the synthetic self-test: pandas attribute `e.T` transposed the whole frame rather than accessing the column named `T`. No source retrieval or biological fitting occurred. Commit 72dcb89297bce133457f6c296a67c3cc79f273e8 uses explicit column indexing `e["T"]`; no biological design, feature definition, threshold, or model tuning changed. Corrected run [48306927393](https://github.com/zuizui0223/mois/actions/runs/48306927393).
+
+## Completion
+
+Corrected run 48306927393 completed successfully. See [full results](MOIS_PHYLOGENETIC_GEOGRAPHIC_TRANSFER_RESULTS_20261209.md) and [log-derived numeric receipt](../results/source_receipts/mois_phylogenetic_geographic_transfer_20261209_log_receipt.json). All 120 prior aggregate values replayed exactly. No thresholds or predictor choices changed after outcome opening.
