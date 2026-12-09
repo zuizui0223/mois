@@ -102,8 +102,8 @@ def self_test():
         for _ in range(10):check_perm(permute(rng,n,bs,ex,mode),g,f)
     D=rng.normal(size=(5,n));D-=D.mean(axis=1,keepdims=True)
     Y=np.column_stack([np.eye(K[r])[rng.integers(K[r],size=n)] for r in REPS])
-    t=np.arange(12,n);test=np.arange(5);mask=np.arange(n)>=12
-    D[:,t]=0;D[:,:12]-=D[:,:12].mean(axis=1,keepdims=True)
+    t=np.r_[6:12,18:24];test=np.arange(5);mask=np.isin(np.arange(n),t)
+    D[:,t]=0;D[:,~mask]-=D[:,~mask].mean(axis=1,keepdims=True)
     A=rng.normal(size=(n,8))
     C={"species":np.eye(n),"genus":(g[:,None]==g).astype(float),
        "family":(f[:,None]==f).astype(float),"branch":A@A.T+.1*np.eye(n)}
@@ -113,7 +113,7 @@ def self_test():
     real=tax+C["branch"]/scale(C["branch"],t)
     d=predict(real,fd)
     assert_ok(np.max(abs(d-ori[:,5]))<1e-10,"Dual replay failed")
-    Y2=Y.copy();Y2[:12]=rng.normal(size=Y2[:12].shape)
+    Y2=Y.copy();Y2[~mask]=rng.normal(size=Y2[~mask].shape)
     f2=prepare_fold(t,Y2,D,test,np.abs(D).sum(axis=1)/2,None)
     assert_ok(np.array_equal(d,predict(real,f2)),"Target labels leaked")
     assert_ok(np.allclose(holm([.01,.04,.02]),[.03,.04,.04]),"Holm test")
