@@ -93,7 +93,7 @@ def feature_matrix(e):
     # Exact geometry T and TV carry distinct richness and shared-key information.
     # Zero T possible for identical memberships; no undefined log transformation.
     st=e.species_tv.to_numpy();lag=np.log(e.lag.to_numpy(float))
-    t=np.log1p(100*e.T.to_numpy())
+    t=np.log1p(100*e["T"].to_numpy())
     base=np.column_stack([st,st**2,t,t**2,lag,lag**2,st*lag,
                     e.mean_log_richness,e.richness_imbalance,e.axis])
     def expansion(v):
