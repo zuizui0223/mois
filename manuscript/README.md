@@ -1,12 +1,12 @@
-# Current MOIS manuscript — 8 December 2026
+# Current MOIS manuscript — 9 December 2026
 
 ## Current version
 
-The current working drafts in [draft PR #206](https://github.com/zuizui0223/mois/pull/206) are **[Research Article v0.14](MOIS_GEB_ALL_COLOUR_RESEARCH_ARTICLE_v014_20261208.md)** and **[Supporting Information v0.14](MOIS_GEB_ALL_COLOUR_SUPPORTING_INFORMATION_v014_20261208.md)**. Their title is *Transferable taxonomic information in geographic floral-colour composition*. The target journal is provisional; the manuscript is not submitted.
+The current working drafts in [draft PR #206](https://github.com/zuizui0223/mois/pull/206) are **[Research Article v0.15](MOIS_GEB_ALL_COLOUR_RESEARCH_ARTICLE_v015_20261209.md)** and **[Supporting Information v0.15](MOIS_GEB_ALL_COLOUR_SUPPORTING_INFORMATION_v015_20261209.md)**. Their title is *Transferable taxonomic information in geographic floral-colour composition*. The target journal is provisional; the manuscript is not submitted.
 
-This revision adds the independently sourced BHL botanical-text comparison to the abstract, Methods 2.6, Results 3.5, discussion, conclusion and references; SI S15 provides the full comparison. Figures 1–4 and S1–S12 and the original photographic numerical analyses are retained. [Figure S13](../figures/mois_independent_bhl_20261206/FigS13_independent_bhl.pdf) adds four panels comparing turnover, conditional contrast growth and genus-informed prediction across label sources. [Its caption](../figures/mois_independent_bhl_20261206/caption.md) defines the estimands and limitations.
+The historical v0.12 revision added the independently sourced BHL botanical-text comparison to the abstract, Methods 2.6, Results 3.5, discussion, conclusion and references; SI S15 provides the full comparison. Figures 1–4 and S1–S12 and the original photographic numerical analyses are retained. [Figure S13](../figures/mois_independent_bhl_20261206/FigS13_independent_bhl.pdf) adds four panels comparing turnover, conditional contrast growth and genus-informed prediction across label sources. [Its caption](../figures/mois_independent_bhl_20261206/caption.md) defines the estimands and limitations.
 
-## Completed in this revision
+## Completed in earlier revisions
 
 1. Recovered the completed [BHL workflow](https://github.com/zuizui0223/mois/actions/runs/47629252207) archive and verified its SHA256, ZIP integrity and all 13 extracted files, including all 12 CSV digests.
 2. Preserved the [original aggregate outputs](../results/mois_independent_bhl_matched_turnover_20261206/) byte for byte and recalculated manuscript summaries from their full numeric precision. [Derived tables](../results/mois_independent_bhl_manuscript_20261206/) and a [reproduction script](../scripts/analysis/mois_bhl_manuscript_summary_20261206.py) accompany the figure.
@@ -20,7 +20,7 @@ Genus information improved primary six-sector prediction in both label sources, 
 
 Broad-class agreement was 729/1,177 (61.94%). In the same matched-name pool, photographs labelled 705 names white (59.90%) and botanical text labelled 394 white (33.47%). These are selected-sample agreement and marginal frequencies, not expert accuracy or global phenotype prevalence. The four-class BHL sector design and the original buffered nine-class photographic design have different populations and withholding rules.
 
-## Remaining work and scope
+## Remaining work and scope (historical gates, updated in S14/S23)
 
 The manuscript integration and accepted-identity audit are complete. Scientific and submission limitations remain documented in SI S14–S16:
 
@@ -44,7 +44,7 @@ The [results report](../docs/MOIS_INDEPENDENT_BHL_MATCHED_TURNOVER_RESULTS_20261
 
 ## 9 December: geographic branch-turnover prediction (turnover bridge)
 
-[Completed geographic prediction](../docs/MOIS_PHYLOGENETIC_GEOGRAPHIC_TRANSFER_RESULTS_20261209.md) · [fixed design](../docs/MOIS_PHYLOGENETIC_GEOGRAPHIC_TRANSFER_DESIGN_20261209.md) · [successful run](https://github.com/zuizui0223/mois/actions/runs/48306927393). Primary 732 tips and 7,574 pairs; inclusive 1,149 tips and 10,700 pairs. With 500-km endpoint guards, branch additions over geometry improve photo4 in both cohorts but text4 only in the inclusive cohort; all four branch-over-genus/family four-colour fixed-loss ranges include zero. Common-anchor comparisons are sparse and less stable. Distinguish contrast-magnitude prediction from earlier genus-prior label transfer. v0.14 remains the main draft; this is an analysis addendum.
+[Completed geographic prediction](../docs/MOIS_PHYLOGENETIC_GEOGRAPHIC_TRANSFER_RESULTS_20261209.md) · [fixed design](../docs/MOIS_PHYLOGENETIC_GEOGRAPHIC_TRANSFER_DESIGN_20261209.md) · [successful run](https://github.com/zuizui0223/mois/actions/runs/48306927393). Primary 732 tips and 7,574 pairs; inclusive 1,149 tips and 10,700 pairs. With 500-km endpoint guards, branch additions over geometry improve photo4 in both cohorts but text4 only in the inclusive cohort; all four branch-over-genus/family four-colour fixed-loss ranges include zero. Common-anchor comparisons are sparse and less stable. Distinguish contrast-magnitude prediction from earlier genus-prior label transfer. At execution this was an analysis addendum to v0.14.
 
 ## 9 December: signed lineage transfer (MOIS × CHUN × turnover)
 
@@ -52,4 +52,8 @@ The [results report](../docs/MOIS_INDEPENDENT_BHL_MATCHED_TURNOVER_RESULTS_20261
 
 ## 9 December: taxonomy-preserving tree-position nulls
 
-[Completed tree-position nulls](../docs/MOIS_TAXONOMY_PRESERVING_TREE_NULL_RESULTS_20261209.md) · [design](../docs/MOIS_TAXONOMY_PRESERVING_TREE_NULL_DESIGN_20261209.md) · [successful corrected run](https://github.com/zuizui0223/mois/actions/runs/48314336383). The strict donor frame is unchanged, and 60 prior model losses replayed. Both botanical-text four-colour all-pair real kernels outperform 199 equal-size genus-block permutations (Holm8 .040 each), while the photo tests fail correction and all within-genus/family tests fail correction. This limits the branch interpretation to conditional, genus-position-associated predictive information; non-rejection within genus is not equivalence. The prior positive branch gains over taxonomy remain distinct from these new randomization comparisons. v0.14 remains the original main draft; analysis addendum only.
+[Completed tree-position nulls](../docs/MOIS_TAXONOMY_PRESERVING_TREE_NULL_RESULTS_20261209.md) · [design](../docs/MOIS_TAXONOMY_PRESERVING_TREE_NULL_DESIGN_20261209.md) · [successful corrected run](https://github.com/zuizui0223/mois/actions/runs/48314336383). The strict donor frame is unchanged, and 60 prior model losses replayed. Both botanical-text four-colour all-pair real kernels outperform 199 equal-size genus-block permutations (Holm8 .040 each), while the photo tests fail correction and all within-genus/family tests fail correction. This limits the branch interpretation to conditional, genus-position-associated predictive information; non-rejection within genus is not equivalence. The prior positive branch gains over taxonomy remain distinct from these new randomization comparisons. At execution this was an analysis addendum to v0.14.
+
+## 9 December: v0.15 integration
+
+The five completed phylogenetic addenda are now integrated in Methods 2.8–2.9, Results 3.7–3.8, Discussion 4.3, main-text Table 2 and SI S18–S23. The title and primary genus-information claim are retained. The real-tree/null distinction, weak absolute primary-text increment, sparse within-genus mobility and incomplete magnitude calibration are explicit. No new fit or phenotype claim. Original v0.14 files and all five original report/receipt packages are preserved. Prior addendum descriptions above document their state at execution. [Integration record](../docs/MOIS_V015_PHYLOGENETIC_INTEGRATION_20261209.md). Next: independent source qualification, not further mining of the matched cohorts.
