@@ -33,3 +33,7 @@ The [results report](../docs/MOIS_INDEPENDENT_BHL_MATCHED_TURNOVER_RESULTS_20261
 ## 8 December: v0.14 matched environmental results
 
 [Results and provenance](../docs/MOIS_BHL_ENVIRONMENT_TRANSFER_RESULTS_20261208.md) · [successful workflow](https://github.com/zuizui0223/mois/actions/runs/48076502680). All 644 ridge fits and original-loss replay succeeded. The primary botanical-text cohort does not reproduce positive modern-climate or vegetation increments from photographs, although both increments are positive in the more inclusive reference. All-environment addition worsens primary prediction in both sources. Preserve genus transfer as the strongest cross-source result; do not infer the absence of environmental selection.
+
+## 9 December: cross-repository phylogenetic bridge
+
+[MOIS × CHUN × turnover design](../docs/MOIS_CHUN_TURNOVER_CROSS_SCALE_BRIDGE_20261209.md) · [completed exact TPL results](../docs/MOIS_CROSSREPO_PHYLOGENETIC_MEMORY_RESULTS_20261209.md) · [workflow](https://github.com/zuizui0223/mois/actions/runs/48281613247). The matched primary family-level signal is positive for both label sources but reproduced by genus-conditioned expectations. Branch composition and colour composition show different descriptive turnover magnitudes; additional phylogenetic prediction over genus is cohort-dependent. This is an analysis addendum to v0.14, not a revised submitted manuscript or a reopening of the frozen CHUN/turnover programmes.
