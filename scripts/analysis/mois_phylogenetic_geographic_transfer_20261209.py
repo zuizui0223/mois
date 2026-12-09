@@ -134,7 +134,6 @@ def intervals(e,loss,tag,design,support):
     # directly than treating pair rows as independent. Within each draw,
     # each unique block receives one Exp(1) weight; same-block pairs use it once.
     # Conditional sensitivity, not an independent region/refit confidence interval.
-    # Also origin-block resample for a second uncertainty reference.
     cols=[("geometry","phylogeny"),("geometry","taxonomy"),("taxonomy","taxonomy_phylogeny"),("phylogeny","taxonomy_phylogeny")]
     rows=[]; rng=np.random.default_rng(SEED)
     x=e[["bi","bj"]].to_numpy(int)
