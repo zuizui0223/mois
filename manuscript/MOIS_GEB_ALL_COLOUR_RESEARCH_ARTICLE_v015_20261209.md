@@ -124,6 +124,8 @@ To test whether a particular tip-to-tree assignment is useful beyond the taxonom
 
 ### 3.1 | Species and colour turnover across lags (Figure 1)
 
+**Table 1. Broad-catalogue turnover across projected lags.** Full9 and fixed7 retain their distinct membership definitions.
+
 | Projected lag (km) | Pairs | Species TV | Full9 colour TV | Observed/strict expected Q (full9) | Observed/strict expected Q (fixed7) |
 |---:|---:|---:|---:|---:|---:|
 |100|6,944|.4673|.0437|1.0161|1.0085|
@@ -172,6 +174,8 @@ The matched native pool contained 1,129 source keys and 175,115 incidences acros
 
 Genus information reduced pooled cell-composition MSE in both sources under every reference/threshold combination:
 
+**Table 2. Genus-informed cell-prediction gains on matched label sources.** Positive values denote pooled MSE reduction relative to the training global prior.
+
 | Text reference | Minimum matched keys per cell | Eligible cells | Photograph gain | Botanical-text gain |
 |---|---:|---:|---:|---:|
 | Explicit petal/corolla | 20 | 2,987 | 13.08% | 15.65% |
@@ -195,7 +199,7 @@ Across 100–2,000 km offsets, primary mean photo TV increased under nested refi
 
 In the strict donor-label task, genus/family-informed signed predictions reduced four-colour MSE relative to zero by 10.58% (photographs) and 10.70% (text) in the primary tree-matched cohort. The combined taxonomy+branch model reduced errors by 12.39% and 11.31%. Direction agreement among nonzero observed components was 60.71% and 61.64%; predicted mean TV reached only 37.52% and 41.70% of observed mean TV. Thus prediction of a spatial direction and magnitude calibration are distinct. The combined model's additional MSE reductions over variance-scaled taxonomy and the actual versus randomized position comparisons are summarized below.
 
-**Table 2. Strict accepted-identity and 500-km guarded four-colour signed prediction.** Gain is relative to variance-scaled taxonomy; brackets are 95% conditional fixed-loss ranges, not independent-region/refit confidence intervals. The block-null mean is a randomized predictor reference, not an interval for the real gain. Both cohorts overlap. P-values are from the eight-test Holm family.
+**Table 3. Strict accepted-identity and 500-km guarded four-colour signed prediction.** Gain is relative to variance-scaled taxonomy; brackets are 95% conditional fixed-loss ranges, not independent-region/refit confidence intervals. The block-null mean is a randomized predictor reference, not an interval for the real gain. Both cohorts overlap. P-values are from the eight-test Holm family.
 
 | Text eligibility | Source | Real gain (%) [range] | Mean equal-size genus-block null gain (%) | Genus-block Holm p | Within-genus Holm p |
 |---|---|---:|---:|---:|---:|
