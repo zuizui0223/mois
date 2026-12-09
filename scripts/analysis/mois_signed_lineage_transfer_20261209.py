@@ -17,7 +17,7 @@ from scipy.linalg import cho_factor,cho_solve,cholesky
 from scipy.spatial import cKDTree
 from scripts.analysis.mois_phylogenetic_geographic_transfer_20261209 import (
     memberships,group_matrix,edge_features,folds,PRIOR,BRANCH,REPS,K,LAGS,
-    read_tree,paths_for,BHL_SHA,PHOTO,source_data,external_sets,digest,assert_ok,
+    read_tree,paths_for,BHL_SHA,PALETTE,PHOTO,source_data,external_sets,digest,assert_ok,
     labels)
 from scripts.analysis.mois_independent_bhl_matched_turnover_20261206 import get_wcvp_source,match_gbif_to_wcvp
 from scripts.analysis.mois_bhl_accepted_identity_guard_20261208 import guard_masks
