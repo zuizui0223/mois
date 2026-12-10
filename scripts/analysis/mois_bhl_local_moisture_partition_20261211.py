@@ -96,6 +96,20 @@ def ranks(obs,draw,mu):
     pjoint=float(np.mean(q>=q[0]-1e-12))
     return pwhite,pjoint,int(np.linalg.matrix_rank(cov,tol=np.max(np.abs(cov))*1e-10)),float(q[0])
 
+def paired_maps(sc,mobile,draws,seed):
+    n=len(sc)
+    rng=np.random.default_rng(seed)
+    identity=np.arange(n,dtype=np.int32)
+    # np.tile repeats the vector along columns; the second repeat must be 1.
+    maps=np.tile(identity,(draws,1))
+    assert_ok(maps.shape==(draws,n),"Permutation shape")
+    for i in range(draws):
+        for ix in mobile:
+            maps[i,ix]=rng.permutation(ix)
+        assert_ok(np.array_equal(sc[maps[i]],sc) and
+                  np.array_equal(np.sort(maps[i]),identity),"Invalid permutation")
+    return maps
+
 def analyze(s,M,coords,parent_n,env,elev,complete,tag,ref):
     n=np.asarray(M.sum(axis=1)).ravel()
     f=np.asarray(M.sum(axis=0)).ravel()
@@ -121,13 +135,8 @@ def analyze(s,M,coords,parent_n,env,elev,complete,tag,ref):
     paired=np.column_stack([Y[nm].argmax(axis=1) for nm in SOURCES])
     idxs=[np.flatnonzero(sc==k) for k in range(int(sc.max())+1)]
     mobile=[ix for ix in idxs if len(ix)>1 and len(np.unique(paired[ix],axis=0))>1]
-    rng=np.random.default_rng(SEED)
     # Synchronous mappings of paired labels preserve both margins and agreement.
-    maps=np.tile(np.arange(len(s),dtype=np.int32),(DRAWS,len(s)))
-    for i in range(DRAWS):
-        for ix in mobile: maps[i,ix]=rng.permutation(ix)
-    for j in (0,DRAWS-1):
-        assert_ok(np.array_equal(sc[maps[j]],sc) and len(np.unique(maps[j]))==len(s),"Invalid permutation")
+    maps=paired_maps(sc,mobile,DRAWS,SEED)
     rows=[];tests=[];meta=[];closure=0.
     for spec in SPECS:
         keep,Z,P,fe,cl,ng,df=design(c,X,spec)
@@ -179,6 +188,10 @@ def self_test():
     assert np.allclose(holm([.01,.03,.2,.9]),[.04,.09,.4,.9])
     obs=np.array([1.,-1,0,0]);d=np.array([obs,-obs])
     assert ranks(obs,d,np.zeros(4))[0]==1
+    mp=paired_maps(c,[np.array([0,1]),np.array([2,3])],31,SEED)
+    assert mp.shape==(31,5) and np.all(mp[:,4]==4)
+    assert np.array_equal(mp,paired_maps(c,[np.array([0,1]),np.array([2,3])],31,SEED))
+    assert len(np.unique(mp,axis=0))>1
     print("LOCAL_MOISTURE_SELF_TEST_PASS",flush=True)
 
 def main():
