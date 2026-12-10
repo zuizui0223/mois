@@ -25,3 +25,7 @@ For each of the four losses report real and null MSE, gain relative to variance-
 ## Execution snapshot
 
 Two fixed cohort jobs succeeded; inclusive BHL not yet complete at this snapshot. See [results](MOIS_TREE_POSITION_ERROR_PARTITION_RESULTS_20261210.md) for all admitted comparisons and provenance. The outcome families, donors and null draws were unchanged. No main merge.
+
+## Final completion
+
+All three fixed jobs in run 48483613860 completed successfully. The previous two-cohort snapshot is superseded by the [complete results](MOIS_TREE_POSITION_ERROR_PARTITION_RESULTS_20261210.md), with 96 tests, 5,994 mappings, 29,970 regional refits, 3,184 archived null-loss replays and 96 real-loss replays. Strict BHL 0, inclusive BHL 2 and northern Baseflor 9 comparisons at or below .05 under their separate Holm32 families (two at .050). No design or outcome selection change.
