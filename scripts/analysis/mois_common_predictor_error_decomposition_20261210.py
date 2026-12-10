@@ -28,7 +28,7 @@ WEIGHTS=("pooled_edges","equal_sector")
 COMPS=(("global","genus"),("global","taxonomy_phylogeny"),("taxonomy_scaled","taxonomy_phylogeny"))
 BOOT=4999
 def verify_archive(path,rec):
-    assert_ok(digest(path)==rec["provenance"]["reported_digest"].split(":")[-1],"Prior result ZIP hash")
+    assert_ok(digest(path)==(rec["provenance"].get("reported_digest") or rec["provenance"]["artifact_reported_digest"]).split(":")[-1],"Prior result ZIP hash")
     with ZipFile(path) as z:
         assert_ok(z.testzip() is None,"Prior archive CRC")
         for name,h in rec["files_sha256"].items():
@@ -324,7 +324,8 @@ def main():
     (a.out/"receipt.json").write_text(json.dumps(report,indent=2,allow_nan=False,default=int)+"\n")
     # Full-precision logs for the main aggregates; sector and score rows
     # separately to keep each log record bounded.
-    print("MOIS_COMMON_PREDICTOR_RESULT",json.dumps({k:v for k,v in report.items() if k not in ("sector","score_validity")},allow_nan=False,default=int),flush=True)
-    print("MOIS_COMMON_PREDICTOR_SECTORS",json.dumps(allrows[3],allow_nan=False,default=int),flush=True)
-    print("MOIS_COMMON_PREDICTOR_VALIDITY",json.dumps(allrows[4],allow_nan=False,default=int),flush=True)
+    print("MOIS_COMMON_PREDICTOR_RESULT",json.dumps({k:v for k,v in report.items() if k not in names[1:]},allow_nan=False,default=int),flush=True)
+    for name,rows in zip(names[1:],allrows[1:]):
+        for tag in ("explicit_perianth","generic_flower","baseflor_north"):
+            print("MOIS_COMMON_"+name.upper(),tag,json.dumps([x for x in rows if x["cohort"]==tag],allow_nan=False,default=int),flush=True)
 if __name__=="__main__":main()
