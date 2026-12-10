@@ -1,0 +1,40 @@
+name: MOIS rainfall archive byte and figure audit
+on:
+  push:
+    branches: [analysis/mois-global-floral-colour-assembly-null-20261118]
+    paths:
+      - scripts/analysis/mois_v019_rainfall_archive_audit_20261211.py
+      - .github/workflows/mois-v019-rainfall-archive-audit-20261211.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Recover two completed rainfall output ZIPs
+        run: |
+          set -euo pipefail
+          mkdir source
+          for item in '16424004417 bhl' '16455954412 baseflor'; do
+            read -r id name <<< "$item"
+            curl --fail --silent --show-error --location --retry 2 --max-time 90 \
+              -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' \
+              "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" -o "source/$name.zip"
+          done
+      - name: Verify archive bytes, numeric outputs and Figure 3 against original CSVs
+        run: python scripts/analysis/mois_v019_rainfall_archive_audit_20261211.py source
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mois-v019-verified-rainfall-aggregate-results
+          path: verified_rainfall/
+          retention-days: 60
+          if-no-files-found: error
