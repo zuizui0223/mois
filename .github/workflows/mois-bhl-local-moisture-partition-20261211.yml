@@ -30,7 +30,7 @@ jobs:
       - name: Install pinned analysis dependencies and test colour-field parser
         run: |
           set -euo pipefail
-          python -m pip install --disable-pip-version-check 'numpy==2.1.3' 'pandas==2.2.3' 'scipy==1.15.3' 'pyarrow==19.0.1' 'pyproj==3.7.1' 'geopandas==1.1.1' 'shapely==2.2.0' 'pyogrio==0.13.0'
+          python -m pip install --disable-pip-version-check 'numpy==2.1.3' 'pandas==2.2.3' 'scipy==1.15.3' 'pyarrow==19.0.1' 'pyproj==3.7.1' 'geopandas==1.1.1' 'shapely==2.2.0' 'pyogrio==0.13.0' 'statsmodels==0.14.4'
           python -m scripts.analysis.mois_bhl_local_moisture_partition_20261211 --self-test
       - name: Recover frozen independent BHL botanical description evidence
         run: |
