@@ -1,8 +1,8 @@
-# Current MOIS manuscript — 9 December 2026
+# Current MOIS manuscript — 10 December 2026
 
 ## Current version
 
-The current working drafts in [draft PR #206](https://github.com/zuizui0223/mois/pull/206) are **[Research Article v0.15](MOIS_GEB_ALL_COLOUR_RESEARCH_ARTICLE_v015_20261209.md)** and **[Supporting Information v0.15](MOIS_GEB_ALL_COLOUR_SUPPORTING_INFORMATION_v015_20261209.md)**. Their title is *Transferable taxonomic information in geographic floral-colour composition*. The target journal is provisional; the manuscript is not submitted.
+The current working drafts in [draft PR #206](https://github.com/zuizui0223/mois/pull/206) are **[Research Article v0.16](MOIS_GEB_ALL_COLOUR_RESEARCH_ARTICLE_v016_20261210.md)** and **[Supporting Information v0.16](MOIS_GEB_ALL_COLOUR_SUPPORTING_INFORMATION_v016_20261210.md)**. Their title is *Phylogenetic information in geographic floral-colour differences*. The target journal is provisional; the manuscript is not submitted.
 
 The historical v0.12 revision added the independently sourced BHL botanical-text comparison to the abstract, Methods 2.6, Results 3.5, discussion, conclusion and references; SI S15 provides the full comparison. Figures 1–4 and S1–S12 and the original photographic numerical analyses are retained. [Figure S13](../figures/mois_independent_bhl_20261206/FigS13_independent_bhl.pdf) adds four panels comparing turnover, conditional contrast growth and genus-informed prediction across label sources. [Its caption](../figures/mois_independent_bhl_20261206/caption.md) defines the estimands and limitations.
 
@@ -15,6 +15,8 @@ The historical v0.12 revision added the independently sourced BHL botanical-text
 5. Completed the accepted-identity audit in v0.13: 46 original sector loss rows reproduced, zero extra training exclusions, 9,999 fixed-loss spatial block resamples. No labels, turnover results or figures changed.
 
 ## Interpretation to preserve
+
+The current central result is conditional transfer of signed colour differences using actual phylogenetic positions, not a universal improvement in absolute composition with genus identity. The northern Baseflor result supports constrained genus-position information for both label sources and weightings, while absolute genus-prior prediction worsens. The original BHL results below are valid only on their own supports. The six-sector global replication remains HOLD.
 
 Genus information improved primary six-sector prediction in both label sources, by 13.08% for photographs and 15.65% for botanical text. The squared-contrast growth ratios differed (1.45 versus approximately 1.00 relative to each source's own global expectation). This does not establish equivalence to the null or a universal geographic trait rule. Categorical aggregation contracts total variation, and the observed attenuation alone does not establish functional equivalence or convergence.
 
@@ -65,3 +67,7 @@ The five completed phylogenetic addenda are now integrated in Methods 2.8–2.9,
 ## Completed northern Baseflor replication after v0.15
 
 [Independent-label results](../docs/MOIS_BASEFLOR_NORTHERN_REPLICATION_RESULTS_20261209.md) · [fixed design](../docs/MOIS_BASEFLOR_NORTHERN_REPLICATION_DESIGN_20261209.md) · [successful run](https://github.com/zuizui0223/mois/actions/runs/48325868908). 686 BHL-disjoint mapped identities, 1,147 cells, 3,948 edges in the three prespecified northern sectors. Original qualification ZIP and its four CSV hashes reverified. The real genus-block positions outperform constrained assignments in both photo and Baseflor four-colour signed prediction under pooled-edge and equal-sector weighting (Holm8 .040 each); the within-genus photo tests also pass, text tests do not. Equal-sector gains over variance-scaled taxonomy are +2.10%/+2.93%, pooled +0.47%/+1.27% with zero-inclusive fixed-loss ranges. **The genus-prior cell-composition gain does not replicate:** pooled -10.40%/-3.26%; equal-sector -25.59%/-1.17%. Revise the interpretation of absolute versus signed composition at the next manuscript integration. Source/target cohorts and distribution data remain selected; no independent occurrence or expert phenotype validation. Global six-sector HOLD and v0.15 preserved.
+
+## 10 December: v0.16 integration and next decisive test
+
+[Integration record](../docs/MOIS_V016_BASEFLOR_INTEGRATION_20261210.md). Methods 2.10, Results 3.9, Table 4 and SI S24–S25 incorporate the completed northern study, with revised title, abstract, discussion and conclusions. Positive BHL absolute gains and negative northern absolute gains are retained. The new signed result is conditional on selected taxa, known memberships and model/reference; no direct identical-model comparison of intrinsic absolute versus relative predictability has been performed. Next: a pre-fixed paired common-predictor error decomposition, not a search for another favourable model. No new fits, new occurrence source, main merge or submission in this revision.
