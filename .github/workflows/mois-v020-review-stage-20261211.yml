@@ -1,0 +1,44 @@
+name: MOIS v0.20 reviewer staging and aggregate verification
+on:
+  push:
+    branches: [analysis/mois-global-floral-colour-assembly-null-20261118]
+    paths:
+      - scripts/analysis/mois_v020_review_stage_20261211.py
+      - scripts/analysis/review_aggregate_verifier.py
+      - .github/workflows/mois-v020-review-stage-20261211.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  stage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      PYTHONUNBUFFERED: '1'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned numerical-kernel test dependencies
+        run: python -m pip install 'numpy==2.1.3' 'pandas==2.2.3' 'scipy==1.15.3'
+      - name: Stage separate review and editor packages, validate aggregates
+        run: python scripts/analysis/mois_v020_review_stage_20261211.py
+      - name: Upload staged review files only
+        uses: actions/upload-artifact@v4
+        with:
+          name: review-stage-files-not-anonymous-hosting
+          path: review_staging/review_stage.zip
+          retention-days: 14
+          if-no-files-found: error
+      - name: Upload author-side template and provenance separately
+        uses: actions/upload-artifact@v4
+        with:
+          name: editor-only-staging-not-for-reviewers
+          path: review_staging/editor_only.zip
+          retention-days: 14
+          if-no-files-found: error
