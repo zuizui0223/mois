@@ -1,0 +1,12 @@
+# MOIS v0.18 — completed four-loss tree-position integration (10 December 2026)
+
+Parent snapshot 2d61a35c215e66a6abbb67b4713a2a08c3ae4753. Preserves v0.17 and the title. No new fit, new data source, hypothesis search or submission. All three matrix jobs in [run 48483613860](https://github.com/zuizui0223/mois/actions/runs/48483613860) succeeded. 96 tests, 5,994 permutations, 29,970 fold refits, 3,184 archived null-loss replays and 96 real-loss replays. The broader Holm32 families are separate per cohort: strict BHL 0/32, inclusive BHL 2/32, Baseflor north 9/32 (two exactly .050). No cross-cohort adjustment or direct test of difference between endpoints. Actual tree positions can predict absolute/mean-bias and centered losses in Baseflor; signed effects persist for inclusive BHL text. The central mean-error decomposition is unchanged. Do not claim exclusive signed advantage, independent geography, petal phenotype truth or causal evolutionary explanation.
+
+- Main: revised abstract/introduction, Methods 2.12, Results 3.11, Discussion 4.3, conclusions and availability. Figures 1–4 and Tables 1–5 preserved, no new main table.
+- SI S28: 5 report tables, 110 data rows, including all 96 tests; S1–S27 retained with updated scope/provenance.
+- Numeric verification: 384 gain/rank/Holm checks from the three exact receipts, maximum absolute discrepancy 0.00000e+0. Final analysis report blob 494e632d7255a3273578e84d6df9f66e1ec788fb. Receipts: explicit_perianth aa756e43883f5b726c6066e58f900f5f18dadb02; generic_flower 016612fb0cda96bb3056a2befe97a92f6d7969ed; baseflor_north 2a23cf4b2b08924659a69dac2d060eaefbd093f4.
+- Previous common-predictor, BHL tree-null and Baseflor archives verified during execution. The three new output ZIPs remain unverified independently. No main merge, CHUN/turnover change or submission.
+
+[Article](../manuscript/MOIS_GEB_ALL_COLOUR_RESEARCH_ARTICLE_v018_20261210.md) · [SI](../manuscript/MOIS_GEB_ALL_COLOUR_SUPPORTING_INFORMATION_v018_20261210.md).
+
+Abstract 233 words; Introduction through Conclusions 7129 whitespace-delimited words including headings/tables. Working draft, not verified journal compliance or layout. Further work should prioritize audit, evidence packaging, final author approval and review of source/phenotype and geographic limitations. No new post-hoc statistical tests are needed to interpret the current four-loss results. An independent occurrence or local phenotype validation remains distinct from this paper's conditional prediction claims.

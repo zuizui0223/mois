@@ -1,0 +1,623 @@
+{
+  "status": "COMPLETE_SOURCE_QUALIFICATION",
+  "archive_git_blob": "4705c6db4f7c61d99dd75ab33f71a2b08673f180",
+  "archive_sha256": "3b9204acecd8b66e1f58dd9ae7165a4b3c43375d8fe2fed5ecf30ea03a55e298",
+  "archive_rows": 13227,
+  "workbook_status": "RECOVERED_EXACT_WORKBOOK",
+  "expected_workbook_sha256": "ffdb16bc5f9ca45b94994ba2205cc8c0661bf1c306bffd71c1c3ff2cff40629b",
+  "prior_BHL_colour_names_excluded": 7966,
+  "prior_BHL_mapped_ids_excluded": 5453,
+  "inventory": [
+    {
+      "provider": "baseflor_2023_10",
+      "frame": "island_incremental_archive",
+      "flower_colour_source_rows": 648,
+      "source_binomials": 648,
+      "single": 472,
+      "multiple": 53,
+      "unresolved": 123,
+      "exact_photo_matches": 180,
+      "common_native_single_keys": 124,
+      "excluded_prior_BHL": 0,
+      "duplicate_accepted_keys": 0,
+      "new_native_keys": 124,
+      "exact_tree_keys": 84,
+      "source_organ_scope": "generic_flower_not_petal_corolla"
+    },
+    {
+      "provider": "florabase_western_australia",
+      "frame": "island_incremental_archive",
+      "flower_colour_source_rows": 694,
+      "source_binomials": 694,
+      "single": 245,
+      "multiple": 165,
+      "unresolved": 284,
+      "exact_photo_matches": 206,
+      "common_native_single_keys": 73,
+      "excluded_prior_BHL": 0,
+      "duplicate_accepted_keys": 0,
+      "new_native_keys": 73,
+      "exact_tree_keys": 25,
+      "source_organ_scope": "generic_flower_not_petal_corolla"
+    },
+    {
+      "provider": "baseflor_2023_10",
+      "frame": "full_exact_workbook",
+      "flower_colour_source_rows": 5287,
+      "source_binomials": 4189,
+      "single": 3138,
+      "multiple": 306,
+      "unresolved": 745,
+      "exact_photo_matches": 2030,
+      "common_native_single_keys": 1511,
+      "excluded_prior_BHL": 588,
+      "duplicate_accepted_keys": 2,
+      "new_native_keys": 923,
+      "exact_tree_keys": 686,
+      "source_organ_scope": "generic_flower_not_petal_corolla"
+    }
+  ],
+  "support": [
+    {
+      "provider": "baseflor_2023_10",
+      "frame": "island_incremental_archive",
+      "exact_tree_keys": 84,
+      "native_incidences": 5424,
+      "families": 26,
+      "eligible_cells": 87,
+      "pairs": 216,
+      "common_anchors": 0,
+      "pairs_by_lag": {
+        "100": 97,
+        "200": 75,
+        "500": 33,
+        "1000": 10,
+        "2000": 1
+      },
+      "class_counts": {
+        "photo": {
+          "white": 45,
+          "yellow_orange": 27,
+          "red_pink": 8,
+          "blue_purple": 4
+        },
+        "external": {
+          "white": 16,
+          "yellow_orange": 33,
+          "red_pink": 21,
+          "blue_purple": 14
+        }
+      },
+      "regions_with_structural_support": 0,
+      "status": "HOLD_INSUFFICIENT_STRUCTURAL_REPLICATION_SUPPORT"
+    },
+    {
+      "provider": "florabase_western_australia",
+      "frame": "island_incremental_archive",
+      "exact_tree_keys": 25,
+      "native_incidences": 1779,
+      "families": 19,
+      "eligible_cells": 0,
+      "pairs": 0,
+      "common_anchors": 0,
+      "pairs_by_lag": {
+        "100": 0,
+        "200": 0,
+        "500": 0,
+        "1000": 0,
+        "2000": 0
+      },
+      "class_counts": {
+        "photo": {
+          "white": 16,
+          "yellow_orange": 5,
+          "red_pink": 0,
+          "blue_purple": 4
+        },
+        "external": {
+          "white": 11,
+          "yellow_orange": 5,
+          "red_pink": 1,
+          "blue_purple": 8
+        }
+      },
+      "regions_with_structural_support": 0,
+      "status": "HOLD_INSUFFICIENT_STRUCTURAL_REPLICATION_SUPPORT"
+    },
+    {
+      "provider": "baseflor_2023_10",
+      "frame": "full_exact_workbook",
+      "exact_tree_keys": 686,
+      "native_incidences": 141155,
+      "families": 64,
+      "eligible_cells": 1147,
+      "pairs": 3948,
+      "common_anchors": 45,
+      "pairs_by_lag": {
+        "100": 1314,
+        "200": 1024,
+        "500": 701,
+        "1000": 581,
+        "2000": 328
+      },
+      "class_counts": {
+        "photo": {
+          "white": 398,
+          "yellow_orange": 195,
+          "red_pink": 45,
+          "blue_purple": 48
+        },
+        "external": {
+          "white": 201,
+          "yellow_orange": 242,
+          "red_pink": 150,
+          "blue_purple": 93
+        }
+      },
+      "regions_with_structural_support": 3,
+      "status": "HOLD_INSUFFICIENT_STRUCTURAL_REPLICATION_SUPPORT"
+    }
+  ],
+  "folds": [
+    {
+      "provider": "baseflor_2023_10",
+      "frame": "island_incremental_archive",
+      "zone": 0,
+      "eligible_cells": 0,
+      "pairs": 0,
+      "target_endpoint_cells": 0,
+      "target_sector_keys": 2,
+      "train_keys": 82,
+      "target_keys_with_training_congener": 1,
+      "photo_train_classes": {
+        "white": 44,
+        "yellow_orange": 26,
+        "red_pink": 8,
+        "blue_purple": 4
+      },
+      "external_train_classes": {
+        "white": 16,
+        "yellow_orange": 32,
+        "red_pink": 20,
+        "blue_purple": 14
+      },
+      "structural_pass": false
+    },
+    {
+      "provider": "baseflor_2023_10",
+      "frame": "island_incremental_archive",
+      "zone": 1,
+      "eligible_cells": 0,
+      "pairs": 0,
+      "target_endpoint_cells": 0,
+      "target_sector_keys": 1,
+      "train_keys": 83,
+      "target_keys_with_training_congener": 0,
+      "photo_train_classes": {
+        "white": 44,
+        "yellow_orange": 27,
+        "red_pink": 8,
+        "blue_purple": 4
+      },
+      "external_train_classes": {
+        "white": 16,
+        "yellow_orange": 33,
+        "red_pink": 20,
+        "blue_purple": 14
+      },
+      "structural_pass": false
+    },
+    {
+      "provider": "baseflor_2023_10",
+      "frame": "island_incremental_archive",
+      "zone": 2,
+      "eligible_cells": 87,
+      "pairs": 216,
+      "target_endpoint_cells": 85,
+      "target_sector_keys": 84,
+      "train_keys": 0,
+      "target_keys_with_training_congener": 0,
+      "photo_train_classes": {
+        "white": 0,
+        "yellow_orange": 0,
+        "red_pink": 0,
+        "blue_purple": 0
+      },
+      "external_train_classes": {
+        "white": 0,
+        "yellow_orange": 0,
+        "red_pink": 0,
+        "blue_purple": 0
+      },
+      "structural_pass": false
+    },
+    {
+      "provider": "baseflor_2023_10",
+      "frame": "island_incremental_archive",
+      "zone": 3,
+      "eligible_cells": 0,
+      "pairs": 0,
+      "target_endpoint_cells": 0,
+      "target_sector_keys": 1,
+      "train_keys": 83,
+      "target_keys_with_training_congener": 0,
+      "photo_train_classes": {
+        "white": 45,
+        "yellow_orange": 26,
+        "red_pink": 8,
+        "blue_purple": 4
+      },
+      "external_train_classes": {
+        "white": 16,
+        "yellow_orange": 32,
+        "red_pink": 21,
+        "blue_purple": 14
+      },
+      "structural_pass": false
+    },
+    {
+      "provider": "baseflor_2023_10",
+      "frame": "island_incremental_archive",
+      "zone": 4,
+      "eligible_cells": 0,
+      "pairs": 0,
+      "target_endpoint_cells": 0,
+      "target_sector_keys": 8,
+      "train_keys": 76,
+      "target_keys_with_training_congener": 3,
+      "photo_train_classes": {
+        "white": 40,
+        "yellow_orange": 24,
+        "red_pink": 8,
+        "blue_purple": 4
+      },
+      "external_train_classes": {
+        "white": 15,
+        "yellow_orange": 29,
+        "red_pink": 18,
+        "blue_purple": 14
+      },
+      "structural_pass": false
+    },
+    {
+      "provider": "baseflor_2023_10",
+      "frame": "island_incremental_archive",
+      "zone": 5,
+      "eligible_cells": 0,
+      "pairs": 0,
+      "target_endpoint_cells": 0,
+      "target_sector_keys": 0,
+      "train_keys": 84,
+      "target_keys_with_training_congener": 0,
+      "photo_train_classes": {
+        "white": 45,
+        "yellow_orange": 27,
+        "red_pink": 8,
+        "blue_purple": 4
+      },
+      "external_train_classes": {
+        "white": 16,
+        "yellow_orange": 33,
+        "red_pink": 21,
+        "blue_purple": 14
+      },
+      "structural_pass": false
+    },
+    {
+      "provider": "florabase_western_australia",
+      "frame": "island_incremental_archive",
+      "zone": 0,
+      "eligible_cells": 0,
+      "pairs": 0,
+      "target_endpoint_cells": 0,
+      "target_sector_keys": 1,
+      "train_keys": 24,
+      "target_keys_with_training_congener": 0,
+      "photo_train_classes": {
+        "white": 15,
+        "yellow_orange": 5,
+        "red_pink": 0,
+        "blue_purple": 4
+      },
+      "external_train_classes": {
+        "white": 10,
+        "yellow_orange": 5,
+        "red_pink": 1,
+        "blue_purple": 8
+      },
+      "structural_pass": false
+    },
+    {
+      "provider": "florabase_western_australia",
+      "frame": "island_incremental_archive",
+      "zone": 1,
+      "eligible_cells": 0,
+      "pairs": 0,
+      "target_endpoint_cells": 0,
+      "target_sector_keys": 1,
+      "train_keys": 24,
+      "target_keys_with_training_congener": 0,
+      "photo_train_classes": {
+        "white": 15,
+        "yellow_orange": 5,
+        "red_pink": 0,
+        "blue_purple": 4
+      },
+      "external_train_classes": {
+        "white": 10,
+        "yellow_orange": 5,
+        "red_pink": 1,
+        "blue_purple": 8
+      },
+      "structural_pass": false
+    },
+    {
+      "provider": "florabase_western_australia",
+      "frame": "island_incremental_archive",
+      "zone": 2,
+      "eligible_cells": 0,
+      "pairs": 0,
+      "target_endpoint_cells": 0,
+      "target_sector_keys": 2,
+      "train_keys": 23,
+      "target_keys_with_training_congener": 0,
+      "photo_train_classes": {
+        "white": 14,
+        "yellow_orange": 5,
+        "red_pink": 0,
+        "blue_purple": 4
+      },
+      "external_train_classes": {
+        "white": 11,
+        "yellow_orange": 5,
+        "red_pink": 1,
+        "blue_purple": 6
+      },
+      "structural_pass": false
+    },
+    {
+      "provider": "florabase_western_australia",
+      "frame": "island_incremental_archive",
+      "zone": 3,
+      "eligible_cells": 0,
+      "pairs": 0,
+      "target_endpoint_cells": 0,
+      "target_sector_keys": 4,
+      "train_keys": 21,
+      "target_keys_with_training_congener": 0,
+      "photo_train_classes": {
+        "white": 14,
+        "yellow_orange": 3,
+        "red_pink": 0,
+        "blue_purple": 4
+      },
+      "external_train_classes": {
+        "white": 10,
+        "yellow_orange": 3,
+        "red_pink": 1,
+        "blue_purple": 7
+      },
+      "structural_pass": false
+    },
+    {
+      "provider": "florabase_western_australia",
+      "frame": "island_incremental_archive",
+      "zone": 4,
+      "eligible_cells": 0,
+      "pairs": 0,
+      "target_endpoint_cells": 0,
+      "target_sector_keys": 1,
+      "train_keys": 24,
+      "target_keys_with_training_congener": 0,
+      "photo_train_classes": {
+        "white": 15,
+        "yellow_orange": 5,
+        "red_pink": 0,
+        "blue_purple": 4
+      },
+      "external_train_classes": {
+        "white": 11,
+        "yellow_orange": 5,
+        "red_pink": 1,
+        "blue_purple": 7
+      },
+      "structural_pass": false
+    },
+    {
+      "provider": "florabase_western_australia",
+      "frame": "island_incremental_archive",
+      "zone": 5,
+      "eligible_cells": 0,
+      "pairs": 0,
+      "target_endpoint_cells": 0,
+      "target_sector_keys": 20,
+      "train_keys": 5,
+      "target_keys_with_training_congener": 0,
+      "photo_train_classes": {
+        "white": 3,
+        "yellow_orange": 2,
+        "red_pink": 0,
+        "blue_purple": 0
+      },
+      "external_train_classes": {
+        "white": 2,
+        "yellow_orange": 2,
+        "red_pink": 0,
+        "blue_purple": 1
+      },
+      "structural_pass": false
+    },
+    {
+      "provider": "baseflor_2023_10",
+      "frame": "full_exact_workbook",
+      "zone": 0,
+      "eligible_cells": 60,
+      "pairs": 80,
+      "target_endpoint_cells": 52,
+      "target_sector_keys": 52,
+      "train_keys": 634,
+      "target_keys_with_training_congener": 19,
+      "photo_train_classes": {
+        "white": 364,
+        "yellow_orange": 180,
+        "red_pink": 44,
+        "blue_purple": 46
+      },
+      "external_train_classes": {
+        "white": 182,
+        "yellow_orange": 224,
+        "red_pink": 142,
+        "blue_purple": 86
+      },
+      "structural_pass": true
+    },
+    {
+      "provider": "baseflor_2023_10",
+      "frame": "full_exact_workbook",
+      "zone": 1,
+      "eligible_cells": 0,
+      "pairs": 0,
+      "target_endpoint_cells": 0,
+      "target_sector_keys": 11,
+      "train_keys": 675,
+      "target_keys_with_training_congener": 4,
+      "photo_train_classes": {
+        "white": 388,
+        "yellow_orange": 194,
+        "red_pink": 45,
+        "blue_purple": 48
+      },
+      "external_train_classes": {
+        "white": 198,
+        "yellow_orange": 239,
+        "red_pink": 147,
+        "blue_purple": 91
+      },
+      "structural_pass": false
+    },
+    {
+      "provider": "baseflor_2023_10",
+      "frame": "full_exact_workbook",
+      "zone": 2,
+      "eligible_cells": 732,
+      "pairs": 3031,
+      "target_endpoint_cells": 728,
+      "target_sector_keys": 662,
+      "train_keys": 24,
+      "target_keys_with_training_congener": 46,
+      "photo_train_classes": {
+        "white": 13,
+        "yellow_orange": 9,
+        "red_pink": 1,
+        "blue_purple": 1
+      },
+      "external_train_classes": {
+        "white": 5,
+        "yellow_orange": 15,
+        "red_pink": 2,
+        "blue_purple": 2
+      },
+      "structural_pass": true
+    },
+    {
+      "provider": "baseflor_2023_10",
+      "frame": "full_exact_workbook",
+      "zone": 3,
+      "eligible_cells": 0,
+      "pairs": 0,
+      "target_endpoint_cells": 0,
+      "target_sector_keys": 26,
+      "train_keys": 660,
+      "target_keys_with_training_congener": 8,
+      "photo_train_classes": {
+        "white": 380,
+        "yellow_orange": 190,
+        "red_pink": 43,
+        "blue_purple": 47
+      },
+      "external_train_classes": {
+        "white": 192,
+        "yellow_orange": 237,
+        "red_pink": 142,
+        "blue_purple": 89
+      },
+      "structural_pass": false
+    },
+    {
+      "provider": "baseflor_2023_10",
+      "frame": "full_exact_workbook",
+      "zone": 4,
+      "eligible_cells": 355,
+      "pairs": 837,
+      "target_endpoint_cells": 342,
+      "target_sector_keys": 237,
+      "train_keys": 432,
+      "target_keys_with_training_congener": 113,
+      "photo_train_classes": {
+        "white": 235,
+        "yellow_orange": 126,
+        "red_pink": 34,
+        "blue_purple": 37
+      },
+      "external_train_classes": {
+        "white": 118,
+        "yellow_orange": 150,
+        "red_pink": 96,
+        "blue_purple": 68
+      },
+      "structural_pass": true
+    },
+    {
+      "provider": "baseflor_2023_10",
+      "frame": "full_exact_workbook",
+      "zone": 5,
+      "eligible_cells": 0,
+      "pairs": 0,
+      "target_endpoint_cells": 0,
+      "target_sector_keys": 6,
+      "train_keys": 680,
+      "target_keys_with_training_congener": 1,
+      "photo_train_classes": {
+        "white": 393,
+        "yellow_orange": 195,
+        "red_pink": 45,
+        "blue_purple": 47
+      },
+      "external_train_classes": {
+        "white": 198,
+        "yellow_orange": 242,
+        "red_pink": 148,
+        "blue_purple": 92
+      },
+      "structural_pass": false
+    }
+  ],
+  "fixed_gates": {
+    "min_donors": 11,
+    "min_edges_per_sector": 11,
+    "required_sectors": 6,
+    "min_exact_tips": 100,
+    "min_count_per_class": 5,
+    "min_keys_per_cell": 20,
+    "min_parent_keys": 100,
+    "guard_cells": 5
+  },
+  "prediction_outcomes_opened": false,
+  "new_occurrence_source": false,
+  "files_sha256": {
+    "folds.csv": "85f5581eafc67887fce6c0a62d5b0d3b2acd89d63f0f1bda17384d7fde8bde70",
+    "inventory.csv": "d77d93a72f554797debadf6469cc67e00edff98b4c4eebf1d4584b99917a0d94",
+    "qualified_tip_identity.csv": "ea00c9d453fc1f7ad8fc974a6476f8066c7bb73b9534f5d6e200a95e85263968",
+    "support.csv": "79a38b14dfca39acec2ece418f2d211b5dfe41dbd0247553d4def0c5ffb10a40"
+  },
+  "provenance": {
+    "workflow_run": 48318775619,
+    "job": 148355276362,
+    "artifact_id": 16293511867,
+    "reported_digest": "sha256:a3737634abcf0e2450418a4a6cf5e4521caad09d47fb4093052a2d0dbdcece4f",
+    "artifact_size": 23090,
+    "artifact_independent_byte_verification": false,
+    "source": "successful job log",
+    "accounting_checks": 64
+  }
+}

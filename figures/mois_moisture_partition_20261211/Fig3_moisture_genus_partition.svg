@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="460" viewBox="0 0 1140 460" role="img" aria-labelledby="title desc">
+<title id="title">Rainfall-associated white-flower composition partition</title>
+<desc id="desc">Four matched cohort-source rows, points and conditional 95% cluster intervals, in percentage points per doubling of one plus annual rainfall. The Baseflor photograph row has zero-inclusive observed and genus intervals.</desc>
+<rect width="1140" height="460" fill="white"/>
+<g font-family="Arial,Helvetica,sans-serif" font-size="16" fill="#242424">
+<text x="16" y="141" font-size="15">BHL — photographs</text>
+<text x="16" y="206" font-size="15">BHL — botanical text</text>
+<text x="16" y="271" font-size="15">Baseflor — photographs</text>
+<text x="16" y="336" font-size="15">Baseflor — botanical text</text>
+<text x="232" y="35" font-weight="bold" font-size="17">a  Observed and genus-composition slopes</text>
+<line x1="232" x2="252" y1="76" y2="76" stroke="#305A88" stroke-width="2"/>
+<circle cx="242" cy="76" r="4.4" fill="#305A88"/>
+<text x="257" y="81" font-size="13">Observed</text>
+<line x1="435.5" x2="455.5" y1="76" y2="76" stroke="#16836A" stroke-width="2"/>
+<rect x="441.5" y="72" width="8" height="8" fill="#16836A"/>
+<text x="460.5" y="81" font-size="13">Genus composition</text>
+<line x1="232" x2="232" y1="103" y2="365" stroke="#E5E7EA" stroke-width="1" />
+<text x="232" y="388" text-anchor="middle" font-size="14">-1</text>
+<line x1="290.1428571428571" x2="290.1428571428571" y1="103" y2="365" stroke="#6C727A" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="290.1428571428571" y="388" text-anchor="middle" font-size="14">0</text>
+<line x1="348.2857142857143" x2="348.2857142857143" y1="103" y2="365" stroke="#E5E7EA" stroke-width="1" />
+<text x="348.2857142857143" y="388" text-anchor="middle" font-size="14">1</text>
+<line x1="406.42857142857144" x2="406.42857142857144" y1="103" y2="365" stroke="#E5E7EA" stroke-width="1" />
+<text x="406.42857142857144" y="388" text-anchor="middle" font-size="14">2</text>
+<line x1="464.57142857142856" x2="464.57142857142856" y1="103" y2="365" stroke="#E5E7EA" stroke-width="1" />
+<text x="464.57142857142856" y="388" text-anchor="middle" font-size="14">3</text>
+<line x1="522.7142857142858" x2="522.7142857142858" y1="103" y2="365" stroke="#E5E7EA" stroke-width="1" />
+<text x="522.7142857142858" y="388" text-anchor="middle" font-size="14">4</text>
+<line x1="580.8571428571429" x2="580.8571428571429" y1="103" y2="365" stroke="#E5E7EA" stroke-width="1" />
+<text x="580.8571428571429" y="388" text-anchor="middle" font-size="14">5</text>
+<line x1="639" x2="639" y1="103" y2="365" stroke="#E5E7EA" stroke-width="1" />
+<text x="639" y="388" text-anchor="middle" font-size="14">6</text>
+<g><title>BHL photo total 2.6522 [1.7981, 3.5062]</title><line x1="394.69239991769666" x2="494.0058751033774" y1="127" y2="127" stroke="#305A88" stroke-width="2.1"/><line x1="394.69239991769666" x2="394.69239991769666" y1="123" y2="131" stroke="#305A88" stroke-width="1.5"/><line x1="494.0058751033774" x2="494.0058751033774" y1="123" y2="131" stroke="#305A88" stroke-width="1.5"/><circle cx="444.349137510537" cy="127" r="4.7" fill="#305A88"/></g>
+<g><title>BHL photo genus_mass 2.3067 [1.5880, 3.0253]</title><line x1="382.4738342843282" x2="466.0440687251329" y1="145" y2="145" stroke="#16836A" stroke-width="2.1"/><line x1="382.4738342843282" x2="382.4738342843282" y1="141" y2="149" stroke="#16836A" stroke-width="1.5"/><line x1="466.0440687251329" x2="466.0440687251329" y1="141" y2="149" stroke="#16836A" stroke-width="1.5"/><rect x="419.8589515047305" y="140.6" width="8.8" height="8.8" fill="#16836A"/></g>
+<g><title>BHL external total 1.8322 [0.7169, 2.9475]</title><line x1="331.82417621136057" x2="461.5165263142129" y1="192" y2="192" stroke="#305A88" stroke-width="2.1"/><line x1="331.82417621136057" x2="331.82417621136057" y1="188" y2="196" stroke="#305A88" stroke-width="1.5"/><line x1="461.5165263142129" x2="461.5165263142129" y1="188" y2="196" stroke="#305A88" stroke-width="1.5"/><circle cx="396.67035126278677" cy="192" r="4.7" fill="#305A88"/></g>
+<g><title>BHL external genus_mass 1.8771 [0.9094, 2.8448]</title><line x1="343.01955137203925" x2="455.54571121362267" y1="210" y2="210" stroke="#16836A" stroke-width="2.1"/><line x1="343.01955137203925" x2="343.01955137203925" y1="206" y2="214" stroke="#16836A" stroke-width="1.5"/><line x1="455.54571121362267" x2="455.54571121362267" y1="206" y2="214" stroke="#16836A" stroke-width="1.5"/><rect x="394.882631292831" y="205.6" width="8.8" height="8.8" fill="#16836A"/></g>
+<line x1="232" x2="639" y1="233.5" y2="233.5" stroke="#CDD2D7"/>
+<g><title>Baseflor photo total 0.8878 [-0.3188, 2.0945]</title><line x1="271.6043624084983" x2="411.9227326062652" y1="257" y2="257" stroke="#305A88" stroke-width="2.1"/><line x1="271.6043624084983" x2="271.6043624084983" y1="253" y2="261" stroke="#305A88" stroke-width="1.5"/><line x1="411.9227326062652" x2="411.9227326062652" y1="253" y2="261" stroke="#305A88" stroke-width="1.5"/><circle cx="341.76354750738176" cy="257" r="4.7" fill="#305A88"/></g>
+<g><title>Baseflor photo genus_mass 1.2029 [-0.1775, 2.5834]</title><line x1="279.820256337612" x2="440.34758629054096" y1="275" y2="275" stroke="#16836A" stroke-width="2.1"/><line x1="279.820256337612" x2="279.820256337612" y1="271" y2="279" stroke="#16836A" stroke-width="1.5"/><line x1="440.34758629054096" x2="440.34758629054096" y1="271" y2="279" stroke="#16836A" stroke-width="1.5"/><rect x="355.68392131407654" y="270.6" width="8.8" height="8.8" fill="#16836A"/></g>
+<g><title>Baseflor external total 3.0400 [0.9717, 5.1084]</title><line x1="346.64173877777614" x2="587.1578253901934" y1="322" y2="322" stroke="#305A88" stroke-width="2.1"/><line x1="346.64173877777614" x2="346.64173877777614" y1="318" y2="326" stroke="#305A88" stroke-width="1.5"/><line x1="587.1578253901934" x2="587.1578253901934" y1="318" y2="326" stroke="#305A88" stroke-width="1.5"/><circle cx="466.89978208398475" cy="322" r="4.7" fill="#305A88"/></g>
+<g><title>Baseflor external genus_mass 2.1605 [0.5238, 3.7973]</title><line x1="320.5959372557584" x2="510.9279796649115" y1="340" y2="340" stroke="#16836A" stroke-width="2.1"/><line x1="320.5959372557584" x2="320.5959372557584" y1="336" y2="344" stroke="#16836A" stroke-width="1.5"/><line x1="510.9279796649115" x2="510.9279796649115" y1="336" y2="344" stroke="#16836A" stroke-width="1.5"/><rect x="411.36195846033496" y="335.6" width="8.8" height="8.8" fill="#16836A"/></g>
+<text x="435.5" y="414" text-anchor="middle" font-size="15">Change in white-species proportion (percentage points)</text>
+<text x="710" y="35" font-weight="bold" font-size="17">b  Within-genus components</text>
+<line x1="710" x2="730" y1="76" y2="76" stroke="#A26C2F" stroke-width="2"/>
+<circle cx="720" cy="76" r="4.4" fill="#A26C2F"/>
+<text x="735" y="81" font-size="13">Range breadth and affinity</text>
+<line x1="910" x2="930" y1="76" y2="76" stroke="#626872" stroke-width="2"/>
+<rect x="916" y="72" width="8" height="8" fill="#626872"/>
+<text x="935" y="81" font-size="13">Strict residual</text>
+<line x1="710" x2="710" y1="103" y2="365" stroke="#E5E7EA" stroke-width="1" />
+<text x="710" y="388" text-anchor="middle" font-size="14">-2</text>
+<line x1="798.8888888888889" x2="798.8888888888889" y1="103" y2="365" stroke="#E5E7EA" stroke-width="1" />
+<text x="798.8888888888889" y="388" text-anchor="middle" font-size="14">-1</text>
+<line x1="887.7777777777778" x2="887.7777777777778" y1="103" y2="365" stroke="#6C727A" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="887.7777777777778" y="388" text-anchor="middle" font-size="14">0</text>
+<line x1="976.6666666666666" x2="976.6666666666666" y1="103" y2="365" stroke="#E5E7EA" stroke-width="1" />
+<text x="976.6666666666666" y="388" text-anchor="middle" font-size="14">1</text>
+<line x1="1065.5555555555557" x2="1065.5555555555557" y1="103" y2="365" stroke="#E5E7EA" stroke-width="1" />
+<text x="1065.5555555555557" y="388" text-anchor="middle" font-size="14">2</text>
+<g><title>BHL photo range_affinity_within_genus 0.5059 [0.1459, 0.8659]</title><line x1="900.7441845497566" x2="964.7498073444967" y1="127" y2="127" stroke="#A26C2F" stroke-width="2.1"/><line x1="900.7441845497566" x2="900.7441845497566" y1="123" y2="131" stroke="#A26C2F" stroke-width="1.5"/><line x1="964.7498073444967" x2="964.7498073444967" y1="123" y2="131" stroke="#A26C2F" stroke-width="1.5"/><circle cx="932.7469959471266" cy="127" r="4.7" fill="#A26C2F"/></g>
+<g><title>BHL photo strict_residual -0.1604 [-0.4862, 0.1654]</title><line x1="844.5618547370148" x2="902.4830786390112" y1="145" y2="145" stroke="#626872" stroke-width="2.1"/><line x1="844.5618547370148" x2="844.5618547370148" y1="141" y2="149" stroke="#626872" stroke-width="1.5"/><line x1="902.4830786390112" x2="902.4830786390112" y1="141" y2="149" stroke="#626872" stroke-width="1.5"/><rect x="869.122466688013" y="140.6" width="8.8" height="8.8" fill="#626872"/></g>
+<g><title>BHL external range_affinity_within_genus -0.0188 [-0.3556, 0.3180]</title><line x1="856.1708209791575" x2="916.0483743386275" y1="192" y2="192" stroke="#A26C2F" stroke-width="2.1"/><line x1="856.1708209791575" x2="856.1708209791575" y1="188" y2="196" stroke="#A26C2F" stroke-width="1.5"/><line x1="916.0483743386275" x2="916.0483743386275" y1="188" y2="196" stroke="#A26C2F" stroke-width="1.5"/><circle cx="886.1095976588924" cy="192" r="4.7" fill="#A26C2F"/></g>
+<g><title>BHL external strict_residual -0.0262 [-0.2296, 0.1773]</title><line x1="867.3693564770039" x2="903.5352439091439" y1="210" y2="210" stroke="#626872" stroke-width="2.1"/><line x1="867.3693564770039" x2="867.3693564770039" y1="206" y2="214" stroke="#626872" stroke-width="1.5"/><line x1="903.5352439091439" x2="903.5352439091439" y1="206" y2="214" stroke="#626872" stroke-width="1.5"/><rect x="881.0523001930738" y="205.6" width="8.8" height="8.8" fill="#626872"/></g>
+<line x1="710" x2="1110" y1="233.5" y2="233.5" stroke="#CDD2D7"/>
+<g><title>Baseflor photo range_affinity_within_genus -0.5655 [-1.1995, 0.0686]</title><line x1="781.157551981317" x2="893.8718769298556" y1="257" y2="257" stroke="#A26C2F" stroke-width="2.1"/><line x1="781.157551981317" x2="781.157551981317" y1="253" y2="261" stroke="#A26C2F" stroke-width="1.5"/><line x1="893.8718769298556" x2="893.8718769298556" y1="253" y2="261" stroke="#A26C2F" stroke-width="1.5"/><circle cx="837.5147144555863" cy="257" r="4.7" fill="#A26C2F"/></g>
+<g><title>Baseflor photo strict_residual 0.2504 [-0.3419, 0.8426]</title><line x1="857.3860560666707" x2="962.679195165487" y1="275" y2="275" stroke="#626872" stroke-width="2.1"/><line x1="857.3860560666707" x2="857.3860560666707" y1="271" y2="279" stroke="#626872" stroke-width="1.5"/><line x1="962.679195165487" x2="962.679195165487" y1="271" y2="279" stroke="#626872" stroke-width="1.5"/><rect x="905.6326256160789" y="270.6" width="8.8" height="8.8" fill="#626872"/></g>
+<g><title>Baseflor external range_affinity_within_genus 0.8762 [0.4811, 1.2713]</title><line x1="930.5458755713936" x2="1000.7803167842183" y1="322" y2="322" stroke="#A26C2F" stroke-width="2.1"/><line x1="930.5458755713936" x2="930.5458755713936" y1="318" y2="326" stroke="#A26C2F" stroke-width="1.5"/><line x1="1000.7803167842183" x2="1000.7803167842183" y1="318" y2="326" stroke="#A26C2F" stroke-width="1.5"/><circle cx="965.663096177806" cy="322" r="4.7" fill="#A26C2F"/></g>
+<g><title>Baseflor external strict_residual 0.0033 [-0.5473, 0.5539]</title><line x1="839.132895405031" x2="937.0111892213059" y1="340" y2="340" stroke="#626872" stroke-width="2.1"/><line x1="839.132895405031" x2="839.132895405031" y1="336" y2="344" stroke="#626872" stroke-width="1.5"/><line x1="937.0111892213059" x2="937.0111892213059" y1="336" y2="344" stroke="#626872" stroke-width="1.5"/><rect x="883.6720423131685" y="335.6" width="8.8" height="8.8" fill="#626872"/></g>
+<text x="910" y="414" text-anchor="middle" font-size="15">Change in white-species proportion (percentage points)</text>
+<text x="232" y="441" font-size="13" fill="#5B6066">Per doubling of (1 + annual precipitation in mm); conditional cluster-robust 95% intervals. Panel scales differ.</text>
+</g></svg>

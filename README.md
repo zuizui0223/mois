@@ -1,6 +1,19 @@
-# MOIS — moisture × global photographed floral colour
+# MOIS — global floral-colour composition
 
-**Active research scope (2026-11-08): worldwide variation in the composition of photographed floral colours along moisture-related environmental gradients.** The scientific focus is water availability (precipitation, atmospheric water vapour, humidity/aridity), including how water-related patterns vary across taxa, space and observation season.
+## Current draft on this analysis branch — 6 December 2026
+
+**[Manuscript v0.12](manuscript/MOIS_GEB_ALL_COLOUR_RESEARCH_ARTICLE_v012_20261206.md) and [Supporting Information v0.12](manuscript/MOIS_GEB_ALL_COLOUR_SUPPORTING_INFORMATION_v012_20261206.md)** are the current drafts in [draft PR #206](https://github.com/zuizui0223/mois/pull/206). They examine geographic floral-colour composition, taxonomic prediction and conditional turnover expectations. The revision integrates the completed botanical-text comparison while retaining the original photographic analyses. It is not submitted.
+
+1. [Current manuscript guide and remaining work](manuscript/README.md).
+2. [Exact BHL comparison results and provenance](docs/MOIS_INDEPENDENT_BHL_MATCHED_TURNOVER_RESULTS_20261206.md), recovered from the completed workflow's verified aggregate CSVs.
+3. [Supplementary Figure S13](figures/mois_independent_bhl_20261206/FigS13_independent_bhl.pdf) and [caption](figures/mois_independent_bhl_20261206/caption.md).
+4. [Integration verification receipt](results/source_receipts/mois_bhl_manuscript_integration_20261206.json).
+
+On the primary matched four-class comparison, genus-informed prediction reduced cell-weighted error by 13.08% for photograph labels and 15.65% for botanical-text labels. Excess squared-contrast growth was source-sensitive: 1.45 times the global expectation for photographs and approximately 1.00 for botanical text. The comparison conditions on known recorded memberships and withholds target-sector source keys; joint withholding of synonymous names sharing an accepted taxon remains unverified. Neither label source provides expert-authenticated floral phenotypes. Full denominators and limits are in the linked manuscript and report.
+
+## Earlier moisture programme — scope recorded 8 November 2026
+
+The previous programme focused on worldwide variation in the composition of photographed floral colours along moisture-related environmental gradients: water availability (precipitation, atmospheric water vapour, humidity/aridity), including how water-related patterns vary across taxa, space and observation season. The dated description and results below are retained as historical context; the current analysis-branch draft is linked above.
 
 ## Main biological question
 
@@ -28,3 +41,4 @@ Historical MOIS releases, earlier workflows, pre-existing geographic comparisons
 ## Important inference boundary
 
 A measurable photographic colour–moisture association does **not** demonstrate pigment-level stress adaptation, evolutionary trade-offs, flower fitness, native wild-flora frequencies, or a causal humidity effect. Technical ROI nonresponse, photography-selection effects and plant identity remain central observation-process considerations.
+

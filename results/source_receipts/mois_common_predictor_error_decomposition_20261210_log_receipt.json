@@ -1,0 +1,120 @@
+{
+  "status": "COMPLETE_COMMON_PREDICTOR_DECOMPOSITION",
+  "cohorts": [
+    {
+      "cohort": "explicit_perianth",
+      "keys": 732,
+      "incidences": 135405,
+      "cells": 2381,
+      "pairs": 7574,
+      "anchors": 76,
+      "replayed": 60,
+      "max_error": 0,
+      "prior_signed_replays": 4,
+      "max_replay_error": 6.5052130349130266e-18,
+      "prior_cell_replays": 0,
+      "max_cell_replay_error": 0
+    },
+    {
+      "cohort": "generic_flower",
+      "keys": 1149,
+      "incidences": 198135,
+      "cells": 3069,
+      "pairs": 10700,
+      "anchors": 135,
+      "replayed": 60,
+      "max_error": 0,
+      "prior_signed_replays": 4,
+      "max_replay_error": 1.2576745200831851e-17,
+      "prior_cell_replays": 0,
+      "max_cell_replay_error": 0
+    },
+    {
+      "cohort": "baseflor_north",
+      "keys": 686,
+      "incidences": 141155,
+      "cells": 1147,
+      "pairs": 3948,
+      "anchors": 45,
+      "prior_signed_replays": 4,
+      "max_replay_error": 5.421010862427522e-18,
+      "prior_cell_replays": 12,
+      "max_cell_replay_error": 3.469446951953614e-18
+    }
+  ],
+  "primary_mode": "simplex",
+  "sensitivity_mode": "affine",
+  "same_fitted_tip_scores_for_level_and_signed": true,
+  "no_edge_clipping_in_new_analysis": true,
+  "old_clipped_losses_replayed": true,
+  "prior_signed_and_baseflor_archives_byte_verified": true,
+  "global_six_sector_baseflor_gate": "HOLD_UNCHANGED",
+  "bootstrap_draws": 4999,
+  "seed": 20261209,
+  "files_sha256": {
+    "anchors.csv": "ba849415093326695199925077afe0b29b4dc3710b11c24ab6704a0d66e8b59e",
+    "cohorts.csv": "ad246409299c1ddd26d70183f0a41f110fc0c0885795df40454f7227f046e369",
+    "contrasts.csv": "19ab0b9179384a394f88b7e8d09373d20da794c25a5c1c75ce1d03ab71b1304b",
+    "folds.csv": "0cb660d4701b4a0ab93b462bc1f5c338b22bdb1f8d0c9ca6c8281ef573572876",
+    "metrics.csv": "0aa6797195208fa34180e6fe31b13f0edfbb072639d4cbae0ae3b3d3d803101a",
+    "score_validity.csv": "0f7a8fe9ba6b70290fe22d075d6f6a1d5cc71a77dc1f93304cbc0cc98590bcf0",
+    "sector.csv": "2e481d03ed8e708a9618a4c4849a9eb65f85baa2d7253c62fd7e95a1877da362"
+  },
+  "provenance": {
+    "workflow_run": 48456345807,
+    "job": 148845274376,
+    "artifact_id": 16357644818,
+    "reported_digest": "sha256:641350b3c26c9197e0bb969acc6abdd40a136c7e5c2d0c44e0097d6b6494971e",
+    "artifact_size": 70219,
+    "artifact_independent_byte_verification": false,
+    "prior_artifacts_byte_verified": [
+      16286463132,
+      16296052415,
+      16293511867
+    ],
+    "numeric_source": "successful structured job logs",
+    "arithmetic_checks": 3240,
+    "max_abs_error": 3.3306690738754696e-16,
+    "projection_affine_max_metric_difference": 3.3306690738754696e-16
+  },
+  "row_counts": {
+    "metrics": 96,
+    "contrasts": 72,
+    "sector": 240,
+    "score_validity": 120,
+    "folds": 15,
+    "anchors": 24
+  },
+  "result_parts": [
+    {
+      "cohort": "explicit_perianth",
+      "kind": "summary",
+      "path": "results/source_receipts/mois_common_predictor_error_decomposition_20261210_explicit_perianth_summary.json"
+    },
+    {
+      "cohort": "explicit_perianth",
+      "kind": "diagnostics",
+      "path": "results/source_receipts/mois_common_predictor_error_decomposition_20261210_explicit_perianth_diagnostics.json"
+    },
+    {
+      "cohort": "generic_flower",
+      "kind": "summary",
+      "path": "results/source_receipts/mois_common_predictor_error_decomposition_20261210_generic_flower_summary.json"
+    },
+    {
+      "cohort": "generic_flower",
+      "kind": "diagnostics",
+      "path": "results/source_receipts/mois_common_predictor_error_decomposition_20261210_generic_flower_diagnostics.json"
+    },
+    {
+      "cohort": "baseflor_north",
+      "kind": "summary",
+      "path": "results/source_receipts/mois_common_predictor_error_decomposition_20261210_baseflor_north_summary.json"
+    },
+    {
+      "cohort": "baseflor_north",
+      "kind": "diagnostics",
+      "path": "results/source_receipts/mois_common_predictor_error_decomposition_20261210_baseflor_north_diagnostics.json"
+    }
+  ]
+}
