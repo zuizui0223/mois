@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="455" viewBox="0 0 1100 455" role="img" aria-labelledby="t d">
+<title id="t">Absolute contrast growth and between-genus share</title><desc id="d">Observed, global, genus and strict fixed-count expected changes in pair-mean squared contrast and between-genus shares, on all-pair and common-anchor supports. Point summaries only.</desc>
+<rect width="1100" height="455" fill="white"/><g font-family="Arial,Helvetica,sans-serif" font-size="15" fill="#23272D">
+<line x1="220" y1="78" x2="242" y2="78" stroke="#305A88" stroke-width="2" />
+<circle cx="231" cy="78" r="4.5" fill="#305A88"/>
+<text x="248" y="83" font-size="13">Observed</text>
+<line x1="331.6" y1="78" x2="353.6" y2="78" stroke="#696D75" stroke-width="2" />
+<rect x="338.6" y="74" width="8" height="8" fill="#696D75"/>
+<text x="359.6" y="83" font-size="13">Global</text>
+<line x1="427.8" y1="78" x2="449.8" y2="78" stroke="#16836A" stroke-width="2" />
+<circle cx="438.8" cy="78" r="4.5" fill="#16836A"/>
+<text x="455.8" y="83" font-size="13">Genus</text>
+<line x1="516.3" y1="78" x2="538.3" y2="78" stroke="#A26C2F" stroke-width="2" />
+<rect x="523.3" y="74" width="8" height="8" fill="#A26C2F"/>
+<text x="544.3" y="83" font-size="13">Strict</text>
+<text x="12" y="132" font-size="14">Full9, all pairs</text>
+<text x="12" y="199" font-size="14">Full9, common anchors</text>
+<text x="12" y="266" font-size="14">Fixed7, all pairs</text>
+<text x="12" y="333" font-size="14">Fixed7, common anchors</text>
+<text x="220" y="34" font-size="17" font-weight="bold">a  Absolute contrast growth</text>
+<line x1="220" y1="100" x2="220" y2="357" stroke="#E0E4E8" stroke-width="1" />
+<text x="220" y="377" font-size="13" text-anchor="middle">0</text>
+<line x1="303.3333333333333" y1="100" x2="303.3333333333333" y2="357" stroke="#E0E4E8" stroke-width="1" />
+<text x="303.3333333333333" y="377" font-size="13" text-anchor="middle">4</text>
+<line x1="386.66666666666663" y1="100" x2="386.66666666666663" y2="357" stroke="#E0E4E8" stroke-width="1" />
+<text x="386.66666666666663" y="377" font-size="13" text-anchor="middle">8</text>
+<line x1="470" y1="100" x2="470" y2="357" stroke="#E0E4E8" stroke-width="1" />
+<text x="470" y="377" font-size="13" text-anchor="middle">12</text>
+<line x1="553.3333333333333" y1="100" x2="553.3333333333333" y2="357" stroke="#E0E4E8" stroke-width="1" />
+<text x="553.3333333333333" y="377" font-size="13" text-anchor="middle">16</text>
+<g><title>Full9, all pairs Observed: 6.034193</title><circle cx="345.71235416666667" cy="110" r="4.5" fill="#305A88"/></g>
+<g><title>Full9, all pairs Global: 2.028802</title><rect x="258.2667083333333" y="118" width="8" height="8" fill="#696D75"/></g>
+<g><title>Full9, all pairs Genus: 4.406694</title><circle cx="311.806125" cy="134" r="4.5" fill="#16836A"/></g>
+<g><title>Full9, all pairs Strict: 5.220185</title><rect x="324.75385416666666" y="142" width="8" height="8" fill="#A26C2F"/></g>
+<g><title>Full9, common anchors Observed: 6.415469</title><circle cx="353.65560416666665" cy="177" r="4.5" fill="#305A88"/></g>
+<g><title>Full9, common anchors Global: 2.091849</title><rect x="259.58018749999997" y="185" width="8" height="8" fill="#696D75"/></g>
+<g><title>Full9, common anchors Genus: 4.662252</title><circle cx="317.13025" cy="201" r="4.5" fill="#16836A"/></g>
+<g><title>Full9, common anchors Strict: 5.577007</title><rect x="332.18764583333336" y="209" width="8" height="8" fill="#A26C2F"/></g>
+<line x1="220" y1="230" x2="595" y2="230" stroke="#C0C5CC" stroke-width="1" />
+<g><title>Fixed7, all pairs Observed: 16.733905</title><circle cx="568.6230208333334" cy="244" r="4.5" fill="#305A88"/></g>
+<g><title>Fixed7, all pairs Global: 8.171033</title><rect x="386.22985416666666" y="252" width="8" height="8" fill="#696D75"/></g>
+<g><title>Fixed7, all pairs Genus: 13.437536</title><circle cx="499.94866666666667" cy="268" r="4.5" fill="#16836A"/></g>
+<g><title>Fixed7, all pairs Strict: 15.230203</title><rect x="533.2958958333334" y="276" width="8" height="8" fill="#A26C2F"/></g>
+<g><title>Fixed7, common anchors Observed: 16.172649</title><circle cx="556.9301875" cy="311" r="4.5" fill="#305A88"/></g>
+<g><title>Fixed7, common anchors Global: 8.879483</title><rect x="400.98922916666663" y="319" width="8" height="8" fill="#696D75"/></g>
+<g><title>Fixed7, common anchors Genus: 12.90377</title><circle cx="488.82854166666664" cy="335" r="4.5" fill="#16836A"/></g>
+<g><title>Fixed7, common anchors Strict: 14.51363</title><rect x="518.3672916666667" y="343" width="8" height="8" fill="#A26C2F"/></g>
+<line x1="220" y1="357" x2="595" y2="357" stroke="#23272D" stroke-width="1" />
+<text x="407.5" y="402" font-size="14" text-anchor="middle">Change in mean Q × 1,000</text>
+<text x="680" y="34" font-size="17" font-weight="bold">b  Between-genus share of growth</text>
+<line x1="680" y1="100" x2="680" y2="357" stroke="#E0E4E8" stroke-width="1" />
+<text x="680" y="377" font-size="13" text-anchor="middle">75</text>
+<line x1="758" y1="100" x2="758" y2="357" stroke="#E0E4E8" stroke-width="1" />
+<text x="758" y="377" font-size="13" text-anchor="middle">80</text>
+<line x1="836" y1="100" x2="836" y2="357" stroke="#E0E4E8" stroke-width="1" />
+<text x="836" y="377" font-size="13" text-anchor="middle">85</text>
+<line x1="914" y1="100" x2="914" y2="357" stroke="#E0E4E8" stroke-width="1" />
+<text x="914" y="377" font-size="13" text-anchor="middle">90</text>
+<line x1="992" y1="100" x2="992" y2="357" stroke="#E0E4E8" stroke-width="1" />
+<text x="992" y="377" font-size="13" text-anchor="middle">95</text>
+<line x1="1070" y1="100" x2="1070" y2="357" stroke="#E0E4E8" stroke-width="1" />
+<text x="1070" y="377" font-size="13" text-anchor="middle">100</text>
+<g><title>Full9, all pairs Observed: 82.9174</title><circle cx="803.51144" cy="110" r="4.5" fill="#305A88"/></g>
+<g><title>Full9, all pairs Global: 82.762</title><rect x="797.0872" y="118" width="8" height="8" fill="#696D75"/></g>
+<g><title>Full9, all pairs Genus: 94.2472</title><circle cx="980.2563200000001" cy="134" r="4.5" fill="#16836A"/></g>
+<g><title>Full9, all pairs Strict: 88.574</title><rect x="887.7543999999999" y="142" width="8" height="8" fill="#A26C2F"/></g>
+<g><title>Full9, common anchors Observed: 84.3044</title><circle cx="825.14864" cy="177" r="4.5" fill="#305A88"/></g>
+<g><title>Full9, common anchors Global: 80.6621</title><rect x="764.3287599999999" y="185" width="8" height="8" fill="#696D75"/></g>
+<g><title>Full9, common anchors Genus: 93.6793</title><circle cx="971.39708" cy="201" r="4.5" fill="#16836A"/></g>
+<g><title>Full9, common anchors Strict: 87.7977</title><rect x="875.6441200000002" y="209" width="8" height="8" fill="#A26C2F"/></g>
+<line x1="680" y1="230" x2="1070" y2="230" stroke="#C0C5CC" stroke-width="1" />
+<g><title>Fixed7, all pairs Observed: 88.0129</title><circle cx="883.00124" cy="244" r="4.5" fill="#305A88"/></g>
+<g><title>Fixed7, all pairs Global: 83.9856</title><rect x="816.1753600000001" y="252" width="8" height="8" fill="#696D75"/></g>
+<g><title>Fixed7, all pairs Genus: 95.4557</title><circle cx="999.1089199999999" cy="268" r="4.5" fill="#16836A"/></g>
+<g><title>Fixed7, all pairs Strict: 93.9309</title><rect x="971.3220399999999" y="276" width="8" height="8" fill="#A26C2F"/></g>
+<g><title>Fixed7, common anchors Observed: 84.3406</title><circle cx="825.71336" cy="311" r="4.5" fill="#305A88"/></g>
+<g><title>Fixed7, common anchors Global: 80.7229</title><rect x="765.2772399999999" y="319" width="8" height="8" fill="#696D75"/></g>
+<g><title>Fixed7, common anchors Genus: 94.3272</title><circle cx="981.50432" cy="335" r="4.5" fill="#16836A"/></g>
+<g><title>Fixed7, common anchors Strict: 92.2597</title><rect x="945.2513199999999" y="343" width="8" height="8" fill="#A26C2F"/></g>
+<line x1="680" y1="357" x2="1070" y2="357" stroke="#23272D" stroke-width="1" />
+<text x="875" y="402" font-size="14" text-anchor="middle">Between-genus share (%)</text>
+<text x="12" y="436" font-size="13" fill="#515963">Point summaries from the archived tables. High between-genus shares also occur under global exchangeability.</text>
+</g></svg>
