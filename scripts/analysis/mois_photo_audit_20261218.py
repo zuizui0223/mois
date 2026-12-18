@@ -8,7 +8,16 @@ from scripts.analysis.mois_independent_bhl_matched_turnover_20261206 import sour
 
 src=Path('source')
 sp,p,_,_=source_data(src)
-print('FIELDS',list(sp.columns))
+print('TOP',sp.mean9_top.value_counts(dropna=False).head(16).to_dict())
+print('WHITE',sp.observed_mean_white.describe().to_dict())
+with ZipFile(src/'GBIF.zip') as z:
+    orig=pd.read_csv(z.open('all_37104_accepted_species_grid_coverage_and_photo9.csv.gz'),compression='gzip',dtype=str)
+    print('ORIG',list(orig.columns),json.loads(z.read('receipt.json'))['source_colxr_accepted_zip_sha256'])
+    if {'key','source_hue9','hue_status'}<=set(orig):
+        cols=['source_hue9','hue_status']
+        assert orig.key.is_unique and len(orig)==37104
+        assert orig.set_index('key')[cols].sort_index().eq(sp.set_index('key')[cols].sort_index()).all().all()
+        print('MATCH 37104')
 for name in ['GBIF','ENV']:
     with ZipFile(src/(name+'.zip')) as z:
         print(name,z.namelist()[:20],list(json.loads(z.read('receipt.json'))))
@@ -36,6 +45,23 @@ for name,d,n,eq in [('BHL',s,1129,700),('Baseflor',b,686,455)]:
     assert d.key.is_unique and d.external.notna().all()
     assert int(d.photo.eq("white").sum()) == (679 if name=="BHL" else 398)
     assert int(d.external.eq("white").sum()) == (383 if name=="BHL" else 201)
+    alt=d.mean9_top.map(PHOTO)
+    t=d[alt.notna()].copy()
+    if len(t):
+        audit(name+'_same_original',t)
+        new=t.assign(photo=alt.loc[t.index])
+        audit(name+'_same_mean',new)
+        before=t.photo.eq(t.external)
+        after=new.photo.eq(t.external)
+        row=[len(d)-len(t),int(t.photo.ne(new.photo).sum()),int((~before&after).sum()),int((before&~after).sum())]
+        print('SWAP',name,row)
+        result[name]['excluded_changed_resolved_introduced']=row
+    for tag,idx in [('photoOnly',d.photo.eq('white')&d.external.ne('white')),('both',d.photo.eq('white')&d.external.eq('white'))]:
+        v=pd.to_numeric(d.loc[idx,'observed_mean_white'],errors='coerce').dropna()
+        if len(v):
+            stat=[len(v),float(v.median()),int(v.ge(.8).sum())]
+            print('WHITELEVEL',name,tag,stat)
+            result[name][tag+'_white_n_median_ge08']=stat
     for c in d.columns:
         if str(d[c].dtype) in ('object','string','category','str') and d[c].eq('provisional_single').any():
             assert d[c].notna().all()
