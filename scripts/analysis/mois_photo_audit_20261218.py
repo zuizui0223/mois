@@ -33,6 +33,9 @@ def audit(tag,d):
 for name,d,n,eq in [('BHL',s,1129,700),('Baseflor',b,686,455)]:
     assert audit(name,d)[:2]==[n,eq]
     print('TABLE',name,pd.crosstab(d.photo,d.external).to_string())
+    assert d.key.is_unique and d.external.notna().all()
+    assert int(d.photo.eq("white").sum()) == (679 if name=="BHL" else 398)
+    assert int(d.external.eq("white").sum()) == (383 if name=="BHL" else 201)
     for c in d.columns:
         if str(d[c].dtype) in ('object','string','category','str') and d[c].eq('provisional_single').any():
             assert d[c].notna().all()
