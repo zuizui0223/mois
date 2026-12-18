@@ -4,7 +4,7 @@ on:
     branches:
       - analysis/mois-global-floral-colour-assembly-null-20261118
     paths:
-      - scripts/analysis/mois_white_contrast_20261218.py
+      - scripts/analysis/mois_white_grid_20261218.py
       - .github/workflows/mois-white-contrast-20261218.yml
   workflow_dispatch:
 permissions:
@@ -80,30 +80,11 @@ jobs:
             'https://raw.githubusercontent.com/tdwg/wgsrpd/52da7828aba9d461dd133c27b3bd7a4407161f54/geojson/level3.geojson' \
             -o source/TDWG3.geojson
           echo 'c172bcf6aba20e19477adc60aebf0023068f0175dca8480f0760b090dcf64840  source/TDWG3.geojson' | sha256sum -c
-      - name: Recover exact archived complete seven-variable environmental cell frame
-        run: |
-          set -euo pipefail
-          curl --fail --silent --show-error --location --retry 2 --max-time 180 \
-            -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' \
-            "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/14397855889/zip" \
-            -o source/ECOLOGY.zip
-          echo '4f5d8fc3a308482fc3645d796a779d1a4725c51ed2afbf6a06e61fd6213f3ee6  source/ECOLOGY.zip' | sha256sum -c
-      - name: Recover signed original 100-km elevation source
-        run: |
-          set -euo pipefail
-          curl --fail --silent --show-error --location --retry 2 --max-time 180 \
-            -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' \
-            "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/14400177816/zip" \
-            -o source/GEO.zip
-          echo 'cbe1eef381e3e1a0062dbf5134b047f947338b7c499d2ecc0cd22ee8855909fd  source/GEO.zip' | sha256sum -c
-      - name: Reconstruct and serialize original derived input frames locally
-        run: |
-          set -euo pipefail
-          python -m scripts.analysis.mois_real_input_replay_20261213 prepare --source source --inputs local_derived_inputs
-      - name: Estimate paired white slopes and test source contrast
-        run: python -m scripts.analysis.mois_white_contrast_20261218
+      - name: Export cell aggregates for local environmental join
+        run: python -m scripts.analysis.mois_white_grid_20261218
       - uses: actions/upload-artifact@v4
         with:
-          name: white-contrast
-          path: white_contrast.csv
+          name: paired-grid
+          path: "*.npz"
+          retention-days: 3
           if-no-files-found: error
