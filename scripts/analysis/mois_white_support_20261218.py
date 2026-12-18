@@ -33,6 +33,13 @@ def export(s,M,coords,parent_n,name):
             cols[tag+"_single"+str(cut)]=mask&~multi&(w>=cut/100)
         cols[tag+"_single"]=mask&~multi
         cols[tag+"_without_two"]=mask&~s.genus.isin(["Stachys","Collinsia"]).to_numpy()
+    if name!="baseflor_north":
+        literal=s.species.map(lambda sp: terms[sp]=={"white"}).to_numpy()
+        assert (literal<=text).all()
+        cols["literal"]=literal
+        cols["qualified"]=text&~literal
+        cols["literal_both"]=literal&photo
+        cols["literal_strict"]=literal&photo&~multi&(w>=.8)
     if "external_set" in s:
         cols["text_multi_white"]=s.external_set.fillna("").str.split("|",regex=False).map(lambda x: "white" in x and len(x)>1).to_numpy()
     labels=np.column_stack(list(cols.values())).astype(float)
@@ -41,6 +48,9 @@ def export(s,M,coords,parent_n,name):
         colnames=np.array(list(cols)),totals=labels.sum(0),size=len(s),outcomes=100*(M[valid]@labels)/n[valid,None])
 
 def main(src):
+    global terms
+    from collections import defaultdict
+    from scripts.analysis.mois_independent_bhl_matched_turnover_20261206 import FIELD
     from scripts.analysis.mois_bhl_local_moisture_partition_20261211 import (
         OLD,RECEIPT_SHA,BHL_SHA,PHOTO,source_data,external_sets,env_grid,
         load_signed,GEO_SHA,GEO_CSV,
@@ -63,6 +73,11 @@ def main(src):
     cohorts={};refs={}
     for name,fields in [("explicit_perianth",{"petal","corolla"}),
                         ("include_generic_flower",{"petal","corolla","flower"})]:
+        terms=defaultdict(set)
+        for rec in e.itertuples(index=False):
+            for organ,val in FIELD.findall(rec.source_excerpt):
+                if organ.lower() in fields:
+                    terms[rec.accepted_species].update(t.strip().lower() for t in val.split(","))
         ext,_=external_sets(e,fields)
         s=unique.merge(ext,on="species",how="inner",validate="one_to_one")
         s=s.loc[s.external_status.eq("single")&s.photo.notna()&s.key.isin(set(p.specieskey))].sort_values("key").reset_index(drop=True)
