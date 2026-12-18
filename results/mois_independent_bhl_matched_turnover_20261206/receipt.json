@@ -1,0 +1,116 @@
+{
+  "analysis": "same-membership four-class comparison, descriptive exact expectations and 6-sector label transfer",
+  "cohorts": {
+    "explicit_perianth": {
+      "reference": {
+        "relevant_rows": 11280,
+        "species_status": {
+          "multiple": 1395,
+          "single": 2345,
+          "unresolved": 861
+        },
+        "unparsed_fields": 1581
+      },
+      "thresholds": {
+        "20": {
+          "common_anchors": 127,
+          "common_native_incidences": 175115,
+          "common_native_keys": 1129,
+          "eligible_parent_cells": 2987,
+          "matched_multi": 916,
+          "matched_names": 2670,
+          "matched_photo_outside_palette": 147,
+          "matched_single": 1256,
+          "matched_unresolved": 498,
+          "minimum_common_keys": 20,
+          "set_compatibility_n": 2042,
+          "set_compatible": 1435,
+          "single_class_agree": 729,
+          "single_class_n": 1177
+        },
+        "50": {
+          "common_anchors": 12,
+          "common_native_incidences": 175115,
+          "common_native_keys": 1129,
+          "eligible_parent_cells": 1044,
+          "matched_multi": 916,
+          "matched_names": 2670,
+          "matched_photo_outside_palette": 147,
+          "matched_single": 1256,
+          "matched_unresolved": 498,
+          "minimum_common_keys": 50,
+          "set_compatibility_n": 2042,
+          "set_compatible": 1435,
+          "single_class_agree": 729,
+          "single_class_n": 1177
+        }
+      }
+    },
+    "include_generic_flower": {
+      "reference": {
+        "relevant_rows": 21325,
+        "species_status": {
+          "multiple": 2129,
+          "single": 3654,
+          "unresolved": 2069
+        },
+        "unparsed_fields": 4012
+      },
+      "thresholds": {
+        "20": {
+          "common_anchors": 191,
+          "common_native_incidences": 252856,
+          "common_native_keys": 1732,
+          "eligible_parent_cells": 3707,
+          "matched_multi": 1409,
+          "matched_names": 4441,
+          "matched_photo_outside_palette": 279,
+          "matched_single": 1921,
+          "matched_unresolved": 1111,
+          "minimum_common_keys": 20,
+          "set_compatibility_n": 3125,
+          "set_compatible": 2250,
+          "single_class_agree": 1149,
+          "single_class_n": 1798
+        },
+        "50": {
+          "common_anchors": 32,
+          "common_native_incidences": 252856,
+          "common_native_keys": 1732,
+          "eligible_parent_cells": 1724,
+          "matched_multi": 1409,
+          "matched_names": 4441,
+          "matched_photo_outside_palette": 279,
+          "matched_single": 1921,
+          "matched_unresolved": 1111,
+          "minimum_common_keys": 50,
+          "set_compatibility_n": 3125,
+          "set_compatible": 2250,
+          "single_class_agree": 1149,
+          "single_class_n": 1798
+        }
+      }
+    }
+  },
+  "external_reference": "NLP-derived BHL description evidence; not expert image truth",
+  "native_parent_incidences": 2271852,
+  "native_parent_keys": 34781,
+  "new_photo_downloads": 0,
+  "original_bhl_colour_rows": 21712,
+  "output_sha256": {
+    "explicit_perianth_20_confusion.csv": "24be85fbe91125f72cb779bcf7c0b0c463cbd81c3d0705e947c5249969a92863",
+    "explicit_perianth_20_transfer.csv": "ad8db40bd9aeff310ec2051d7a58e942485b7bfafd53b539f49fa9c9bcb3ff2f",
+    "explicit_perianth_20_turnover.csv": "3591d00439939a69cd5b2f5464f51a4e2ed3a0ce19a982473896dfec940c6c62",
+    "explicit_perianth_50_confusion.csv": "24be85fbe91125f72cb779bcf7c0b0c463cbd81c3d0705e947c5249969a92863",
+    "explicit_perianth_50_transfer.csv": "396e3b0a74e9bf8e5cccd979dee658ac549f494f2bfc13a3316bb258389b7275",
+    "explicit_perianth_50_turnover.csv": "872f96b526228c3020fb3f26432781187012016ece1414140b8e728877c96809",
+    "include_generic_flower_20_confusion.csv": "be8fe8e7d3027513f4de6f6568583e0a830b17e2d6c738c2459b1badaf03c688",
+    "include_generic_flower_20_transfer.csv": "8f6a87cd9a763cd7877f1075b9b8b4249d955bf0081ea901a267dd616ad6de3f",
+    "include_generic_flower_20_turnover.csv": "9b8e35c39227f6cd3dda512589bbb223e6eb0ad79bbf0ca023880feee2d8220c",
+    "include_generic_flower_50_confusion.csv": "be8fe8e7d3027513f4de6f6568583e0a830b17e2d6c738c2459b1badaf03c688",
+    "include_generic_flower_50_transfer.csv": "f92781864b32fe1111f23f56d34318426a647ef1bfbe3ec37aaba43b5ee9454e",
+    "include_generic_flower_50_turnover.csv": "f8ae740787c25bd24cdf3a3cceba78c11f31506e8ed7dccd3c3e097f0ae47c55"
+  },
+  "source_labels_changed": false,
+  "source_sha256": "e392e51671a11438f054d332616a81741bccd6e61c6b000790efef264d36f39a"
+}

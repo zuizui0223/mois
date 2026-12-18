@@ -1,0 +1,12 @@
+# MOIS v0.17 — common-predictor integration and narrative compression (10 December 2026)
+
+Parent snapshot 9cbfff68b0c6a8d4edc6be04256432d46264d54f; v0.16 preserved. New title: **Regional bias and lineage information in geographic floral-colour prediction**. The completed common-predictor study resolves a specific prediction-error question, not the biological origin of regional bias. The same genus fit gives negative level and positive signed gains on Baseflor (all four point estimates), with larger sector mean-error loss and smaller centered loss. Combined versus global gains favor absolute composition in 11/12 point estimates, so the proposed universal signed advantage is not supported. Actual tree-position evidence remains restricted to signed prediction; no new absolute permutation test. Global six-sector Baseflor HOLD and independent occurrence/phenotype limits remain.
+
+- Methods 2.11, Results 3.10, Table 5, revised abstract/introduction/discussion/conclusions. Preserves all original main figures and captions and Tables 1–4.
+- SI S26 reproduces 5 completed-report tables (43 rows). S27 preserves 9 shortened v0.16 passages (2651 words) verbatim; no historical numeric deletion.
+- 144 numerical identities rechecked from the three summary parts, maximum absolute discrepancy 3.46945e-18. Report blob a76845875681eaf49095396bad695ce0821191b6; receipt blob 54b5919c3c6c3c60ef8cd213dc88af88c1eeeeb3; [successful run](https://github.com/zuizui0223/mois/actions/runs/48456345807). Existing result archive verification reported accurately: prior signed/Basel flora ZIPs and 14 CSVs verified; new output ZIP not independently checked.
+- Abstract 246 words; body 9196 → 6645 words by whitespace count (includes headings/tables). All earlier manuscript versions and evidence unchanged; no new fits, main merge, source acquisition or submission. This is a shorter working draft, not verified journal compliance or typesetting.
+
+[Article](../manuscript/MOIS_GEB_ALL_COLOUR_RESEARCH_ARTICLE_v017_20261210.md) · [Supporting Information](../manuscript/MOIS_GEB_ALL_COLOUR_SUPPORTING_INFORMATION_v017_20261210.md).
+
+Further analysis should be bounded: if necessary, a common-predictor absolute/centered tree-position null to distinguish actual phylogenetic assignment from generic taxonomic smoothing; no claim that it has been run. Reproducibility deposit, upstream label validation, bibliography and reuse terms, author approval and journal formatting remain.

@@ -1,0 +1,3 @@
+reference,matched_names,single_class_n_before_native_filter,single_class_agree,agreement_fraction,set_compatibility_n,set_compatible,set_compatibility_fraction,bhl_white_count,bhl_yellow_orange_count,bhl_red_pink_count,bhl_blue_purple_count,photo_white_count,photo_yellow_orange_count,photo_red_pink_count,photo_blue_purple_count
+explicit_perianth,2670,1177,729,0.6193712829226848,2042,1435,0.7027424094025465,394,331,167,285,705,264,110,98
+include_generic_flower,4441,1798,1149,0.6390433815350389,3125,2250,0.72,606,564,223,405,1067,444,148,139

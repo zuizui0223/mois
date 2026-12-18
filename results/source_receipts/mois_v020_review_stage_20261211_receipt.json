@@ -1,0 +1,57 @@
+{
+  "status": "COMPLETE_REVIEW_STAGING_AGGREGATE_ONLY",
+  "source_commit": "4a46918f16effa1a65b64983c025198b540e9684",
+  "build_commit": "be4f26205a0b2d7d8a5915b46a37550a64d1f020",
+  "workflow_run": 48704845932,
+  "job": 149713302028,
+  "artifacts": {
+    "review": {
+      "id": 16482484852,
+      "size": 202098,
+      "reported_outer_sha256": "37d2081e21f17e98fe4809845ca626fcc53d59f702f580b0d582ab6331a64255"
+    },
+    "editor": {
+      "id": 16483117374,
+      "size": 2877,
+      "reported_outer_sha256": "10c4333fab4e7e0f403f5d3abd4c8df84caea15438ad42a40809ec700f98caa9"
+    }
+  },
+  "verification": {
+    "review_files": 26,
+    "main_figure_byte_replay": 3,
+    "summary": {
+      "slopes": 600,
+      "null_tests": 60,
+      "omission_rows": 30,
+      "closure_checks": 390,
+      "closure_max": 1.4099832412739488e-14,
+      "holm_checks": 60,
+      "holm_max": 0,
+      "null_checks": 90,
+      "null_max": 9.547918011776346e-15,
+      "figure_checks": 96,
+      "figure_max": 4.440892098500626e-16,
+      "omission_checks": 12,
+      "omission_max": 4.440892098500626e-16
+    },
+    "editor_files": 3,
+    "redaction_counts": {
+      "masked_links": 86,
+      "masked_hashes": 86,
+      "masked_filenames": 35,
+      "masked_ids": 10
+    },
+    "zip_sha256": {
+      "review_stage.zip": "307f91e6b9b0bed5310a74ef9970e7268554dea65c651d48b185f83aa3c39f3c",
+      "editor_only.zip": "f4a8ba704fe0e20532620ccfddb79d82506700fbfa25f0d34bf56d1989874b4c"
+    },
+    "deposit_created": false,
+    "anonymous_hosting": false
+  },
+  "retention_days": 14,
+  "source_repository_public": true,
+  "external_deposit_created": false,
+  "original_real_data_refit": false,
+  "word_pdf_visual_check": false,
+  "archive_independently_downloaded": false
+}

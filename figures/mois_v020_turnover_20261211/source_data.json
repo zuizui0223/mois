@@ -1,0 +1,106 @@
+{
+  "provenance": {
+    "commit": "d4129b70ae4e5949677d687ae1c03d97edb2853e",
+    "SI": "manuscript/MOIS_GEB_ALL_COLOUR_SUPPORTING_INFORMATION_v019_20261211.md",
+    "SI_blob": "4f93b5a7f0fdd2b451be30a602762dcbcbc5e128",
+    "fig1": "S3 Original distance-specific results, all-pair point estimates; original rounded table precision",
+    "fig2": "S4.1 archived growth and B-share tables, original rounded table precision"
+  },
+  "turnover": [
+    {
+      "lag": 100,
+      "pairs": 6944,
+      "speciesTV": 0.467331,
+      "colourTV": 0.043699,
+      "fullQ": 1.016077,
+      "maxTp": 0.601,
+      "fixedQ": 1.008512
+    },
+    {
+      "lag": 200,
+      "pairs": 5787,
+      "speciesTV": 0.542389,
+      "colourTV": 0.050189,
+      "fullQ": 1.049926,
+      "maxTp": 0.014,
+      "fixedQ": 1.037088
+    },
+    {
+      "lag": 500,
+      "pairs": 4404,
+      "speciesTV": 0.652056,
+      "colourTV": 0.060035,
+      "fullQ": 1.082119,
+      "maxTp": 0.01,
+      "fixedQ": 1.048382
+    },
+    {
+      "lag": 1000,
+      "pairs": 3338,
+      "speciesTV": 0.744966,
+      "colourTV": 0.072376,
+      "fullQ": 1.128929,
+      "maxTp": 0.001,
+      "fixedQ": 1.05435
+    },
+    {
+      "lag": 2000,
+      "pairs": 1908,
+      "speciesTV": 0.830694,
+      "colourTV": 0.08492,
+      "fullQ": 1.11399,
+      "maxTp": 0.013,
+      "fixedQ": 1.067943
+    }
+  ],
+  "groups": [
+    {
+      "group": "Full9, all pairs",
+      "observed": 6.034193,
+      "global": 2.028802,
+      "genus": 4.406694,
+      "strict": 5.220185,
+      "obsGlobalRatio": 2.9743,
+      "B_observed": 82.9174,
+      "B_global": 82.762,
+      "B_genus": 94.2472,
+      "B_strict": 88.574
+    },
+    {
+      "group": "Full9, common anchors",
+      "observed": 6.415469,
+      "global": 2.091849,
+      "genus": 4.662252,
+      "strict": 5.577007,
+      "obsGlobalRatio": 3.0669,
+      "B_observed": 84.3044,
+      "B_global": 80.6621,
+      "B_genus": 93.6793,
+      "B_strict": 87.7977
+    },
+    {
+      "group": "Fixed7, all pairs",
+      "observed": 16.733905,
+      "global": 8.171033,
+      "genus": 13.437536,
+      "strict": 15.230203,
+      "obsGlobalRatio": 2.048,
+      "B_observed": 88.0129,
+      "B_global": 83.9856,
+      "B_genus": 95.4557,
+      "B_strict": 93.9309
+    },
+    {
+      "group": "Fixed7, common anchors",
+      "observed": 16.172649,
+      "global": 8.879483,
+      "genus": 12.90377,
+      "strict": 14.51363,
+      "obsGlobalRatio": 1.8214,
+      "B_observed": 84.3406,
+      "B_global": 80.7229,
+      "B_genus": 94.3272,
+      "B_strict": 92.2597
+    }
+  ]
+}

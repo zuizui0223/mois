@@ -1,0 +1,31 @@
+# Actual tree positions in regional mean bias and spatial contrast — fixed extension (10 December 2026)
+
+## Question and fixed inputs
+
+The [common-predictor study](MOIS_COMMON_PREDICTOR_ERROR_DECOMPOSITION_RESULTS_20261210.md) established the Baseflor-specific genus-prior dissociation between absolute and signed losses, but not a universal signed advantage of lineage information. The [v0.17 integration](MOIS_V017_COMMON_PREDICTOR_INTEGRATION_20261210.md) explicitly retained the remaining question: whether actual tree assignments supply predictive information for sector mean error, centered within-sector variation or signed differences. This is a retrospective extension, not a new independent validation. Prior signed-null outcomes are known, but the new endpoint results have not been read at design creation.
+
+Fix the three existing exact-tip cohorts: BHL explicit perianth 732 tips, 7,574 edges, six sectors; BHL inclusive generic flower 1,149 tips, 10,700 edges, six sectors; northern Baseflor 686 tips, 3,948 edges, three sectors. No new grafts, taxa, label decisions, distribution data, or folds. Reuse full parent accepted-ID exclusion and five-cell projected square endpoint guard. Baseflor global six-sector gate remains HOLD. Both BHL cohorts overlap, and all cohorts share the photo catalogue and distribution/phylogeny source. Baseflor's mapped identities are disjoint from BHL, not an independent occurrence sample.
+
+Reverify ZIP SHA256, CRC and every output CSV digest of the previous common-predictor archive 16357644818, BHL tree-null archive 16291682885 and Baseflor archive 16296052415. Reconstruct the same support and all 15 donor folds. Verify 32 real-model common-predictor loss identities per cohort before interpreting new null results. Reproduce the archived first 199 clipped signed null losses for both labels and both nulls (BHL pooled only; Baseflor both weightings). Thus require 3,184 individual historical null loss replays; old clipping is used only for this check.
+
+## Same-predictor loss partition
+
+Train the fixed .01 ridge with training-normalized identity/genus/family and shared-path branch kernels. Compare variance-scaled taxonomy with taxonomy+branch. Restore the training-only intercept; project each predicted four-class tip score to the simplex *before* incidence aggregation. For each edge the same predicted cells supply both absolute and signed errors, with no per-edge correction in the new comparison. Every randomized predictor follows the same projection even if invalid raw scores occur; record their frequency.
+
+Let e_i,e_j be endpoint errors. Norms are averaged over four colour components. Define L=(||e_i||²+||e_j||²)/2, Q=||e_i−e_j||², and within each sector mu=mean[(e_i+e_j)/2] under the same edge weighting. The four loss endpoints are L (level), Q (signed), ||mu||² (sector mean-bias squared), and L−||mu||² (centered level). The last is a diagnostic based on observed evaluation error means, not calibrated prediction. Squared sector mean error is not simply the difference in observed regional means, and it does not diagnose a causal environmental or historical process. Pooled and equal-sector losses aggregate the sector-specific losses before ratios, not mean gain or a pooled error vector before squaring.
+
+## Fixed tree-position references
+
+Use exactly the previous two permutation generators, seeds 20261209 and 20261210: within genus × family reassignment, and equal-size whole genus-block exchange within families with within-block tip exchanges. Preserve labels, distributions, original taxonomic kernels, unlabeled tree geometry and partition. No target labels enter fitting. For each null and cohort extend the first 199 mappings to **999** uniform draws without tuning or deleting mappings. Use each mapping in every fold and both sources. This requires 5,994 tree mappings and 29,970 regional refits across the three cohorts. Run three jobs separately for efficiency, but no selection of completed cohorts by performance. Record uniqueness, mobility, covariance change and invalid raw target scores. The nulls have unequal perturbation scales and do not identify evolutionary rates.
+
+For each of the four losses report real and null MSE, gain relative to variance-scaled taxonomy, null mean and central 95% randomized gain range, and real minus null-mean gain. Lower-loss one-sided rank uses +1 correction and ties within 1e-14. Holm across **32 tests within each fixed cohort** (4 losses × 2 sources × 2 weightings × 2 nulls). This new correction family is distinct from earlier signed-only families. No pooled cross-cohort inference or independence claim; no adjustment across the three separately reported cohort families. No formal test comparing the ranks or effect sizes of loss endpoints; a rejection for one and non-rejection for another does not prove a difference. Sector summaries are descriptive. No new fixed-loss interval, no causal allocation of evolutionary information, no test of universal signed superiority. Do not add further predictors or vary penalty/guards.
+
+[Code](../scripts/analysis/mois_tree_position_error_partition_20261210.py) committed 938af09a4cebaa68bae0dfdfd996d38c5053cb27; [workflow](../.github/workflows/mois-tree-position-error-partition-20261210.yml) committed 507d89e47ec7897289fe9069e0effd3498da24ef; [run](https://github.com/zuizui0223/mois/actions/runs/48483613860). MOIS v0.17 and CHUN/turnover originals unchanged. Only successful results satisfying archive and replay gates may enter the report.
+
+## Execution snapshot
+
+Two fixed cohort jobs succeeded; inclusive BHL not yet complete at this snapshot. See [results](MOIS_TREE_POSITION_ERROR_PARTITION_RESULTS_20261210.md) for all admitted comparisons and provenance. The outcome families, donors and null draws were unchanged. No main merge.
+
+## Final completion
+
+All three fixed jobs in run 48483613860 completed successfully. The previous two-cohort snapshot is superseded by the [complete results](MOIS_TREE_POSITION_ERROR_PARTITION_RESULTS_20261210.md), with 96 tests, 5,994 mappings, 29,970 regional refits, 3,184 archived null-loss replays and 96 real-loss replays. Strict BHL 0, inclusive BHL 2 and northern Baseflor 9 comparisons at or below .05 under their separate Holm32 families (two at .050). No design or outcome selection change.

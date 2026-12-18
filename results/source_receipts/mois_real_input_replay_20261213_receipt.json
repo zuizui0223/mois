@@ -1,0 +1,414 @@
+{
+  "status": "VERIFIED_REAL_INPUT_REPLAY_LOG",
+  "run": 49059032287,
+  "job": 150905977139,
+  "build_commit": "1e7cfabf3b3b7e5ff0852970f158e47538908b3b",
+  "artifact": {
+    "id": 16652818234,
+    "size": 34315,
+    "sha256": "34067f9ff93c8cb601253c0cc2c88c7bb7299ae619bccb9dd6307615512abebb"
+  },
+  "source": "Successful job log; new output ZIP not independently downloaded. Both prepare and replay manifests agree.",
+  "comparison_fields": 2820,
+  "max_abs_error": 2.020605904817785e-14,
+  "replay": {
+    "status": "COMPLETE_SERIALIZED_INPUT_REAL_DATA_REPLAY",
+    "input_manifest": {
+      "status": "DERIVED_INPUTS_RECONSTRUCTED",
+      "grid_cells": 18577,
+      "complete_environment_cells": 12295,
+      "native_parent_keys": 34781,
+      "native_parent_incidences": 2271852,
+      "cohorts": {
+        "explicit_perianth": {
+          "keys": 1129,
+          "incidences": 175115,
+          "matrix_shape": [
+            18577,
+            1129
+          ],
+          "genera": 635,
+          "key_order_sha256": "293f6b9e68ae39ad8e59c87180ce75c0f34a0b795fa00ee753d83e65e1cde4d7",
+          "nonempty_cells": 7985,
+          "paired_agreement": 700,
+          "margins": {
+            "photo": {
+              "white": 679,
+              "yellow_orange": 254,
+              "red_pink": 104,
+              "blue_purple": 92
+            },
+            "external": {
+              "white": 383,
+              "yellow_orange": 318,
+              "red_pink": 158,
+              "blue_purple": 270
+            }
+          }
+        },
+        "include_generic_flower": {
+          "keys": 1732,
+          "incidences": 252856,
+          "matrix_shape": [
+            18577,
+            1732
+          ],
+          "genera": 950,
+          "key_order_sha256": "38feef581e5c501d62da298aac9bf1cafa2dd10719ac05549bf109d0274c3edb",
+          "nonempty_cells": 8184,
+          "paired_agreement": 1106,
+          "margins": {
+            "photo": {
+              "white": 1036,
+              "yellow_orange": 426,
+              "red_pink": 140,
+              "blue_purple": 130
+            },
+            "external": {
+              "white": 591,
+              "yellow_orange": 541,
+              "red_pink": 214,
+              "blue_purple": 386
+            }
+          }
+        },
+        "baseflor_north": {
+          "keys": 686,
+          "incidences": 141155,
+          "matrix_shape": [
+            18577,
+            686
+          ],
+          "genera": 341,
+          "key_order_sha256": "58382c3c18df58c0fad02d1f204240f9a342c706d2233febea4538c8ef3bca2d",
+          "nonempty_cells": 6088,
+          "paired_agreement": 455,
+          "margins": {
+            "photo": {
+              "white": 398,
+              "yellow_orange": 195,
+              "red_pink": 45,
+              "blue_purple": 48
+            },
+            "external": {
+              "white": 201,
+              "yellow_orange": 242,
+              "red_pink": 150,
+              "blue_purple": 93
+            }
+          }
+        }
+      },
+      "refs": {
+        "explicit_perianth_20": {
+          "common_native_keys": 1129,
+          "common_native_incidences": 175115,
+          "eligible_parent_cells": 2987
+        },
+        "explicit_perianth_50": {
+          "common_native_keys": 1129,
+          "common_native_incidences": 175115,
+          "eligible_parent_cells": 1044
+        },
+        "include_generic_flower_20": {
+          "common_native_keys": 1732,
+          "common_native_incidences": 252856,
+          "eligible_parent_cells": 3707
+        },
+        "include_generic_flower_50": {
+          "common_native_keys": 1732,
+          "common_native_incidences": 252856,
+          "eligible_parent_cells": 1724
+        },
+        "baseflor_north_20": {
+          "common_native_keys": 686,
+          "common_native_incidences": 141155,
+          "eligible_parent_cells": 1147
+        }
+      },
+      "source_sha256": {
+        "GBIF.zip": "422f6d6489e61c6e57c5d51db614e47f613039781a901e3fd3481c13b2b085c2",
+        "ENV.zip": "d8b97528188d9f8d63cb802d5b3f6e8f7f251937fd30af42aeae47e43ebad1fc",
+        "ECOLOGY.zip": "4f5d8fc3a308482fc3645d796a779d1a4725c51ed2afbf6a06e61fd6213f3ee6",
+        "GEO.zip": "cbe1eef381e3e1a0062dbf5134b047f947338b7c499d2ecc0cd22ee8855909fd",
+        "BHL.csv.gz": "e392e51671a11438f054d332616a81741bccd6e61c6b000790efef264d36f39a",
+        "TDWG3.geojson": "c172bcf6aba20e19477adc60aebf0023068f0175dca8480f0760b090dcf64840",
+        "baseflor.xlsx": "ffdb16bc5f9ca45b94994ba2205cc8c0661bf1c306bffd71c1c3ff2cff40629b",
+        "qualification.zip": "a3737634abcf0e2450418a4a6cf5e4521caad09d47fb4093052a2d0dbdcece4f",
+        "WCVP/mois350399_wcvp_TDWG3_source_only_taxon_native_receipt.json": "a3af69d99e389c20eac4d8bc2c5ab4a586a58c401d65743d9dbac1189baaaf9c",
+        "WCVP/mois350399_wcvp_accepted_native_distribution_TDWG3.csv.gz": "9cd6aa7ca29f00c64283bcc08dcb778e212b644b837e64070051339b11d8b7b3",
+        "WCVP/mois350399_wcvp_source_taxon_exact_name_resolution.csv.gz": "dc5bb0e3686fde0cfd327e4336245d0ceae3c7657b3bd12841bb814cc94d1eb2"
+      },
+      "source_code_sha256": {
+        "mois_bhl_local_moisture_partition_20261211.py": "4478c96fb418ffa567c701d52ef36d5f3cf0953cdfb4039009f0d5aac789498e",
+        "mois_baseflor_local_moisture_partition_20261211.py": "da3d5113ce49de0ba4c7cc483fab77e18be81a155c0442894b4b706711faf048"
+      },
+      "file_sha256": {
+        "baseflor_north_labels.npz": "815661b4e968a66d7d00c1c691aa85721bd3b9f56368ebe5656cc4fd0690cad0",
+        "baseflor_north_membership.npz": "9cf8f2f97467ab95bda7d3a9044c0d0c6b14d8101290ad3cb4166a425b39b068",
+        "explicit_perianth_labels.npz": "c7bc1b95a05747212e4ba9482389e2ba4e70505cee941f78fc31fd3972ed846a",
+        "explicit_perianth_membership.npz": "af161810893d35dc689569d392dacce787886eeaef39ac0f7cc157cdeced83e8",
+        "grid_environment.npz": "53a7fba3056b2e4ffcc69ff93d5e4368c96790775257c931f3fe6d89cf181897",
+        "include_generic_flower_labels.npz": "b26998eeb3f64a1f63b1d3c4a4f5ca530a55d28870d9a31cff30a6979445d5da",
+        "include_generic_flower_membership.npz": "bb4bfaa30785d2468a6fed75a2d76043a5948c5dd8de7f79d23bf0ecc71de373",
+        "rainfall_kernel.py": "b2e7fe631d924ad56c20520bef1a7b73700c04b193ce0da977dc619fd0ed1357"
+      },
+      "input_schema": {
+        "grid_environment.npz": [
+          "grid(int64; x,y,zone)",
+          "parent_n",
+          "env(float64; seven columns)",
+          "elev",
+          "complete"
+        ],
+        "membership.npz": "scipy CSR cell-by-species presence; full grid and full native footprints",
+        "labels.npz": "Unicode genus, photo, external; original key order; no species names or keys",
+        "rainfall_kernel.py": "original analyze(), paired permutations, regression, omission()"
+      },
+      "original_inputs_published": false
+    },
+    "fits": [
+      {
+        "cohort": "explicit_perianth_20",
+        "keys": 1129,
+        "incidences": 175115,
+        "original_cells": 2987,
+        "environment_cells": 2987,
+        "rain_sd": 0.6161450475699105,
+        "mobile_keys": 164,
+        "mobile_strata": 65,
+        "closure": 8.826273045769994e-15,
+        "specs": [
+          {
+            "spec": "within500",
+            "cells": 2903,
+            "clusters1000": 148,
+            "FE_groups": 375
+          },
+          {
+            "spec": "within1000",
+            "cells": 2966,
+            "clusters1000": 151,
+            "FE_groups": 151
+          },
+          {
+            "spec": "pooled",
+            "cells": 2987,
+            "clusters1000": 172,
+            "FE_groups": 0
+          }
+        ]
+      },
+      {
+        "cohort": "explicit_perianth_50",
+        "keys": 1129,
+        "incidences": 175115,
+        "original_cells": 1044,
+        "environment_cells": 1044,
+        "rain_sd": 0.505601007313763,
+        "mobile_keys": 164,
+        "mobile_strata": 65,
+        "closure": 1.021405182655144e-14,
+        "specs": [
+          {
+            "spec": "within500",
+            "cells": 988,
+            "clusters1000": 70,
+            "FE_groups": 147
+          },
+          {
+            "spec": "within1000",
+            "cells": 1032,
+            "clusters1000": 75,
+            "FE_groups": 75
+          },
+          {
+            "spec": "pooled",
+            "cells": 1044,
+            "clusters1000": 87,
+            "FE_groups": 0
+          }
+        ]
+      },
+      {
+        "cohort": "include_generic_flower_20",
+        "keys": 1732,
+        "incidences": 252856,
+        "original_cells": 3707,
+        "environment_cells": 3707,
+        "rain_sd": 0.6331729980773364,
+        "mobile_keys": 264,
+        "mobile_strata": 101,
+        "closure": 8.631984016460592e-15,
+        "specs": [
+          {
+            "spec": "within500",
+            "cells": 3625,
+            "clusters1000": 173,
+            "FE_groups": 444
+          },
+          {
+            "spec": "within1000",
+            "cells": 3690,
+            "clusters1000": 176,
+            "FE_groups": 176
+          },
+          {
+            "spec": "pooled",
+            "cells": 3707,
+            "clusters1000": 193,
+            "FE_groups": 0
+          }
+        ]
+      },
+      {
+        "cohort": "include_generic_flower_50",
+        "keys": 1732,
+        "incidences": 252856,
+        "original_cells": 1724,
+        "environment_cells": 1724,
+        "rain_sd": 0.5276223431901169,
+        "mobile_keys": 264,
+        "mobile_strata": 101,
+        "closure": 7.271960811294775e-15,
+        "specs": [
+          {
+            "spec": "within500",
+            "cells": 1650,
+            "clusters1000": 105,
+            "FE_groups": 241
+          },
+          {
+            "spec": "within1000",
+            "cells": 1708,
+            "clusters1000": 110,
+            "FE_groups": 110
+          },
+          {
+            "spec": "pooled",
+            "cells": 1724,
+            "clusters1000": 126,
+            "FE_groups": 0
+          }
+        ]
+      },
+      {
+        "cohort": "baseflor_north_20",
+        "keys": 686,
+        "incidences": 141155,
+        "original_cells": 1147,
+        "environment_cells": 1147,
+        "rain_sd": 0.3965028423583348,
+        "mobile_keys": 173,
+        "mobile_strata": 51,
+        "closure": 4.884981308350689e-15,
+        "specs": [
+          {
+            "spec": "within500",
+            "cells": 1109,
+            "clusters1000": 56,
+            "FE_groups": 146
+          },
+          {
+            "spec": "within1000",
+            "cells": 1139,
+            "clusters1000": 60,
+            "FE_groups": 60
+          },
+          {
+            "spec": "pooled",
+            "cells": 1147,
+            "clusters1000": 68,
+            "FE_groups": 0
+          }
+        ]
+      }
+    ],
+    "comparison": {
+      "bhl": {
+        "slopes": {
+          "rows": 480,
+          "fields_checked": 1920,
+          "max_abs_error": 0,
+          "exact_fields": []
+        },
+        "tests": {
+          "rows": 48,
+          "fields_checked": 240,
+          "max_abs_error": 0,
+          "exact_fields": [
+            "p",
+            "holm4",
+            "rank"
+          ]
+        },
+        "slopes_byte_identical": true,
+        "tests_byte_identical": true
+      },
+      "baseflor": {
+        "slopes": {
+          "rows": 120,
+          "fields_checked": 480,
+          "max_abs_error": 5.773159728050814e-15,
+          "exact_fields": []
+        },
+        "tests": {
+          "rows": 12,
+          "fields_checked": 60,
+          "max_abs_error": 2.020605904817785e-14,
+          "exact_fields": [
+            "p",
+            "holm4",
+            "rank"
+          ]
+        },
+        "slopes_byte_identical": false,
+        "tests_byte_identical": false
+      }
+    },
+    "omission": {
+      "rows": 30,
+      "fields_checked": 120,
+      "max_abs_error": 1.3322676295501878e-15,
+      "exact_fields": []
+    },
+    "omission_support": [
+      {
+        "omitted_zone": 0,
+        "status": "COMPLETE",
+        "available_cells": 1087,
+        "fit_cells": 1055,
+        "FE_groups": 133,
+        "clusters1000": 49
+      },
+      {
+        "omitted_zone": 2,
+        "status": "COMPLETE",
+        "available_cells": 415,
+        "fit_cells": 388,
+        "FE_groups": 75,
+        "clusters1000": 32
+      },
+      {
+        "omitted_zone": 4,
+        "status": "COMPLETE",
+        "available_cells": 792,
+        "fit_cells": 775,
+        "FE_groups": 84,
+        "clusters1000": 31
+      }
+    ],
+    "omission_byte_identical": false,
+    "output_sha256": {
+      "baseflor_null_tests.csv": "6306912f4ccdbdf35a82f9659890c85e246e1459f0a2dd9c884f41daa52874dd",
+      "baseflor_omission_white.csv": "3e9843b97d4f4000f8423ecba879e23cb430b829942a2ece3f13e3d5c166da94",
+      "baseflor_slopes.csv": "ca7549ba27cbde33c3d7fe25e261bc04aba06834d4ebbb91373ab3a383a215c8",
+      "bhl_null_tests.csv": "dd93391c5e0d9c3d17aa54cfbd75c93d75289e07fe8e51d84975ef1cc8ef6bb1",
+      "bhl_slopes.csv": "3099cba9980efbfaa83e141a2d599adbef09567445db477032bde0a66f84cb5b"
+    },
+    "scope": "same fixed sources and kernel; fresh real-data regression and all permutation ranks, not independent geography",
+    "source_loader_used_in_replay": false,
+    "derived_inputs_uploaded": false,
+    "external_deposit_created": false
+  }
+}

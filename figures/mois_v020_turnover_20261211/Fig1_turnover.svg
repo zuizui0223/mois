@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="455" viewBox="0 0 1100 455" role="img" aria-labelledby="t d">
+<title id="t">Species replacement and colour contrast</title><desc id="d">Two panels show recorded full9 species and colour total variation, and full9/fixed7 squared contrast ratios relative to the strict expected value, for five projected lags. All-pair point estimates; no uncertainty bars.</desc>
+<rect width="1100" height="455" fill="white"/><g font-family="Arial,Helvetica,sans-serif" font-size="15" fill="#23272D">
+<text x="80" y="34" font-size="17" font-weight="bold">a  Species and colour turnover</text>
+<text x="80" y="58" font-size="13">Mean total variation</text>
+<line x1="80" y1="86" x2="102" y2="86" stroke="#305A88" stroke-width="2" />
+<circle cx="91" cy="86" r="4.5" fill="#305A88"/>
+<text x="108" y="91" font-size="13">Species</text>
+<line x1="183.9" y1="86" x2="205.9" y2="86" stroke="#16836A" stroke-width="2" />
+<rect x="190.9" y="82" width="8" height="8" fill="#16836A"/>
+<text x="211.9" y="91" font-size="13">Full9 colour</text>
+<line x1="80" y1="350" x2="515" y2="350" stroke="#E0E4E8" stroke-width="1" />
+<text x="70" y="355" text-anchor="end" font-size="13">0.0</text>
+<line x1="80" y1="303" x2="515" y2="303" stroke="#E0E4E8" stroke-width="1" />
+<text x="70" y="308" text-anchor="end" font-size="13">0.2</text>
+<line x1="80" y1="256" x2="515" y2="256" stroke="#E0E4E8" stroke-width="1" />
+<text x="70" y="261" text-anchor="end" font-size="13">0.4</text>
+<line x1="80" y1="209" x2="515" y2="209" stroke="#E0E4E8" stroke-width="1" />
+<text x="70" y="214" text-anchor="end" font-size="13">0.6</text>
+<line x1="80" y1="162" x2="515" y2="162" stroke="#E0E4E8" stroke-width="1" />
+<text x="70" y="167" text-anchor="end" font-size="13">0.8</text>
+<line x1="80" y1="115" x2="515" y2="115" stroke="#E0E4E8" stroke-width="1" />
+<text x="70" y="120" text-anchor="end" font-size="13">1.0</text>
+<line x1="80" y1="115" x2="80" y2="350" stroke="#23272D" stroke-width="1" />
+<line x1="80" y1="350" x2="515" y2="350" stroke="#23272D" stroke-width="1" />
+<line x1="80" y1="350" x2="80" y2="356" stroke="#23272D" stroke-width="1" />
+<text x="80" y="374" font-size="13" text-anchor="middle">100</text>
+<line x1="180.64952272449523" y1="350" x2="180.64952272449523" y2="356" stroke="#23272D" stroke-width="1" />
+<text x="180.64952272449523" y="374" font-size="13" text-anchor="middle">200</text>
+<line x1="313.70095455100954" y1="350" x2="313.70095455100954" y2="356" stroke="#23272D" stroke-width="1" />
+<text x="313.70095455100954" y="374" font-size="13" text-anchor="middle">500</text>
+<line x1="414.35047727550483" y1="350" x2="414.35047727550483" y2="356" stroke="#23272D" stroke-width="1" />
+<text x="414.35047727550483" y="374" font-size="13" text-anchor="middle">1000</text>
+<line x1="515" y1="350" x2="515" y2="356" stroke="#23272D" stroke-width="1" />
+<text x="515" y="374" font-size="13" text-anchor="middle">2000</text>
+<polyline points="80,240.177215 180.64952272449523,222.538585 313.70095455100954,196.76684 414.35047727550483,174.93299 515,154.78690999999998" fill="none" stroke="#305A88" stroke-width="2.2" />
+<circle cx="80" cy="240.177215" r="4.5" fill="#305A88"/>
+<circle cx="180.64952272449523" cy="222.538585" r="4.5" fill="#305A88"/>
+<circle cx="313.70095455100954" cy="196.76684" r="4.5" fill="#305A88"/>
+<circle cx="414.35047727550483" cy="174.93299" r="4.5" fill="#305A88"/>
+<circle cx="515" cy="154.78690999999998" r="4.5" fill="#305A88"/>
+<polyline points="80,339.730735 180.64952272449523,338.205585 313.70095455100954,335.891775 414.35047727550483,332.99164 515,330.0438" fill="none" stroke="#16836A" stroke-width="2.2" stroke-dasharray="7 4"/>
+<rect x="76" y="335.730735" width="8" height="8" fill="#16836A"/>
+<rect x="176.64952272449523" y="334.205585" width="8" height="8" fill="#16836A"/>
+<rect x="309.70095455100954" y="331.891775" width="8" height="8" fill="#16836A"/>
+<rect x="410.35047727550483" y="328.99164" width="8" height="8" fill="#16836A"/>
+<rect x="511" y="326.0438" width="8" height="8" fill="#16836A"/>
+<text x="297.5" y="400" text-anchor="middle" font-size="14">Projected lag (km, log scale)</text>
+<text x="640" y="34" font-size="17" font-weight="bold">b  Contrast relative to strict expectation</text>
+<text x="640" y="58" font-size="13">Observed / strict expected Q</text>
+<line x1="640" y1="86" x2="662" y2="86" stroke="#305A88" stroke-width="2" />
+<circle cx="651" cy="86" r="4.5" fill="#305A88"/>
+<text x="668" y="91" font-size="13">Full9</text>
+<line x1="728.5" y1="86" x2="750.5" y2="86" stroke="#A26C2F" stroke-width="2" />
+<rect x="735.5" y="82" width="8" height="8" fill="#A26C2F"/>
+<text x="756.5" y="91" font-size="13">Fixed7</text>
+<line x1="640" y1="323.88888888888886" x2="1070" y2="323.88888888888886" stroke="#696D75" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="630" y="328.88888888888886" text-anchor="end" font-size="13">1.00</text>
+<line x1="640" y1="271.6666666666666" x2="1070" y2="271.6666666666666" stroke="#E0E4E8" stroke-width="1" />
+<text x="630" y="276.6666666666666" text-anchor="end" font-size="13">1.04</text>
+<line x1="640" y1="219.4444444444443" x2="1070" y2="219.4444444444443" stroke="#E0E4E8" stroke-width="1" />
+<text x="630" y="224.4444444444443" text-anchor="end" font-size="13">1.08</text>
+<line x1="640" y1="167.22222222222197" x2="1070" y2="167.22222222222197" stroke="#E0E4E8" stroke-width="1" />
+<text x="630" y="172.22222222222197" text-anchor="end" font-size="13">1.12</text>
+<line x1="640" y1="115" x2="1070" y2="115" stroke="#E0E4E8" stroke-width="1" />
+<text x="630" y="120" text-anchor="end" font-size="13">1.16</text>
+<line x1="640" y1="115" x2="640" y2="350" stroke="#23272D" stroke-width="1" />
+<line x1="640" y1="350" x2="1070" y2="350" stroke="#23272D" stroke-width="1" />
+<line x1="640" y1="350" x2="640" y2="356" stroke="#23272D" stroke-width="1" />
+<text x="640" y="374" font-size="13" text-anchor="middle">100</text>
+<line x1="739.4926316586965" y1="350" x2="739.4926316586965" y2="356" stroke="#23272D" stroke-width="1" />
+<text x="739.4926316586965" y="374" font-size="13" text-anchor="middle">200</text>
+<line x1="871.0147366826071" y1="350" x2="871.0147366826071" y2="356" stroke="#23272D" stroke-width="1" />
+<text x="871.0147366826071" y="374" font-size="13" text-anchor="middle">500</text>
+<line x1="970.5073683413036" y1="350" x2="970.5073683413036" y2="356" stroke="#23272D" stroke-width="1" />
+<text x="970.5073683413036" y="374" font-size="13" text-anchor="middle">1000</text>
+<line x1="1070" y1="350" x2="1070" y2="356" stroke="#23272D" stroke-width="1" />
+<text x="1070" y="374" font-size="13" text-anchor="middle">2000</text>
+<polyline points="640,302.8994722222223 739.4926316586965,258.7077222222223 871.0147366826071,216.67797222222208 970.5073683413036,155.56491666666648 1070,175.06861111111098" fill="none" stroke="#305A88" stroke-width="2.2" />
+<circle cx="640" cy="302.8994722222223" r="4.5" fill="#305A88"/>
+<circle cx="739.4926316586965" cy="258.7077222222223" r="4.5" fill="#305A88"/>
+<circle cx="871.0147366826071" cy="216.67797222222208" r="4.5" fill="#305A88"/>
+<circle cx="970.5073683413036" cy="155.56491666666648" r="4.5" fill="#305A88"/>
+<circle cx="1070" cy="175.06861111111098" r="4.5" fill="#305A88"/>
+<polyline points="640,312.77599999999984 739.4926316586965,275.4684444444444 871.0147366826071,260.72350000000006 970.5073683413036,252.93194444444453 1070,235.18552777777762" fill="none" stroke="#A26C2F" stroke-width="2.2" stroke-dasharray="7 4"/>
+<rect x="636" y="308.77599999999984" width="8" height="8" fill="#A26C2F"/>
+<rect x="735.4926316586965" y="271.4684444444444" width="8" height="8" fill="#A26C2F"/>
+<rect x="867.0147366826071" y="256.72350000000006" width="8" height="8" fill="#A26C2F"/>
+<rect x="966.5073683413036" y="248.93194444444453" width="8" height="8" fill="#A26C2F"/>
+<rect x="1066" y="231.18552777777762" width="8" height="8" fill="#A26C2F"/>
+<text x="855" y="400" text-anchor="middle" font-size="14">Projected lag (km, log scale)</text>
+<text x="80" y="436" font-size="13" fill="#515963">All-pair point estimates at archived table precision. Pair support varies with lag; no uncertainty bands reconstructed.</text>
+</g></svg>

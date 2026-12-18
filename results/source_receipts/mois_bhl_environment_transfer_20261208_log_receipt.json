@@ -1,0 +1,3184 @@
+{
+  "provenance": "Reconstructed from successful job log; new artifact ZIP not independently downloaded",
+  "workflow_run": 48076502680,
+  "job_id": 147512789940,
+  "artifact_id": 16174957106,
+  "artifact_reported_digest": "sha256:63d28dd4a664055e117910e50ebb89cc50ffcd0dde2d1b8493502680ae338b29",
+  "artifact_size": 73861,
+  "artifact_independently_downloaded": false,
+  "log_summary_verification": {
+    "checks": 232,
+    "max_abs_error": 1.7763568394002505e-15
+  },
+  "result": {
+    "block_mask_bits": [
+      "genus",
+      "modern_climate",
+      "vegetation",
+      "historical_climate"
+    ],
+    "bootstrap": {
+      "block_km": 500,
+      "draws": 9999,
+      "fixed_loss": true,
+      "refits": false,
+      "seed": 20261208,
+      "within_sector": true
+    },
+    "cohorts": [
+      {
+        "blocks": 459,
+        "cells": 2987,
+        "cohort": "explicit_perianth_20",
+        "incidences": 175115,
+        "keys_with_environment": 1129,
+        "matched_keys": 1129,
+        "max_gradient": 3.1453170866988824e-7,
+        "max_replay_error": 9.540979117872439e-17,
+        "median_complete_fraction": 1,
+        "replayed_loss_values": 24,
+        "ridge_fits": 168
+      },
+      {
+        "blocks": 203,
+        "cells": 1044,
+        "cohort": "explicit_perianth_50",
+        "incidences": 175115,
+        "keys_with_environment": 1129,
+        "matched_keys": 1129,
+        "max_gradient": 3.1453170866988824e-7,
+        "max_replay_error": 1.491862189340054e-16,
+        "median_complete_fraction": 1,
+        "replayed_loss_values": 20,
+        "ridge_fits": 140
+      },
+      {
+        "blocks": 526,
+        "cells": 3707,
+        "cohort": "include_generic_flower_20",
+        "incidences": 252856,
+        "keys_with_environment": 1732,
+        "matched_keys": 1732,
+        "max_gradient": 2.4007996972190936e-7,
+        "max_replay_error": 9.71445146547012e-17,
+        "median_complete_fraction": 1,
+        "replayed_loss_values": 24,
+        "ridge_fits": 168
+      },
+      {
+        "blocks": 315,
+        "cells": 1724,
+        "cohort": "include_generic_flower_50",
+        "incidences": 252856,
+        "keys_with_environment": 1732,
+        "matched_keys": 1732,
+        "max_gradient": 2.4007996972190936e-7,
+        "max_replay_error": 9.497611030973019e-17,
+        "median_complete_fraction": 1,
+        "replayed_loss_values": 24,
+        "ridge_fits": 168
+      }
+    ],
+    "complete_grid_cells": 12295,
+    "contrasts": [
+      {
+        "base_mask": 0,
+        "cohort": "explicit_perianth_20",
+        "eligible_sectors": 6,
+        "fixed_loss_range": [
+          0.10658666750347942,
+          0.15534016395006742
+        ],
+        "gain": 0.13080007821046202,
+        "improved_sectors": 6,
+        "label_source": "photo",
+        "metric": "genus",
+        "model_mask": 1
+      },
+      {
+        "base_mask": 1,
+        "cohort": "explicit_perianth_20",
+        "eligible_sectors": 6,
+        "fixed_loss_range": [
+          0.04311119174697412,
+          0.0960797179593246
+        ],
+        "gain": 0.07016169053820187,
+        "improved_sectors": 5,
+        "label_source": "photo",
+        "metric": "modern_add",
+        "model_mask": 3
+      },
+      {
+        "base_mask": 1,
+        "cohort": "explicit_perianth_20",
+        "eligible_sectors": 6,
+        "fixed_loss_range": [
+          0.11014794264944343,
+          0.16218223050069164
+        ],
+        "gain": 0.13686271083592183,
+        "improved_sectors": 5,
+        "label_source": "photo",
+        "metric": "vegetation_add",
+        "model_mask": 5
+      },
+      {
+        "base_mask": 1,
+        "cohort": "explicit_perianth_20",
+        "eligible_sectors": 6,
+        "fixed_loss_range": [
+          -0.23277032579748058,
+          -0.15174021867942472
+        ],
+        "gain": -0.19114603293455423,
+        "improved_sectors": 1,
+        "label_source": "photo",
+        "metric": "LGM_add",
+        "model_mask": 9
+      },
+      {
+        "base_mask": 1,
+        "cohort": "explicit_perianth_20",
+        "eligible_sectors": 6,
+        "fixed_loss_range": [
+          -0.27415005089364997,
+          -0.04495736191545086
+        ],
+        "gain": -0.15550525187406827,
+        "improved_sectors": 4,
+        "label_source": "photo",
+        "metric": "all_environment_add",
+        "model_mask": 15
+      },
+      {
+        "base_mask": 13,
+        "cohort": "explicit_perianth_20",
+        "eligible_sectors": 6,
+        "fixed_loss_range": [
+          -0.3545381466083207,
+          -0.1065232159371629
+        ],
+        "gain": -0.22536694939923363,
+        "improved_sectors": 2,
+        "label_source": "photo",
+        "metric": "modern_last",
+        "model_mask": 15
+      },
+      {
+        "base_mask": 11,
+        "cohort": "explicit_perianth_20",
+        "eligible_sectors": 6,
+        "fixed_loss_range": [
+          -0.12616732792516971,
+          -0.01698504726237685
+        ],
+        "gain": -0.07114436640015964,
+        "improved_sectors": 4,
+        "label_source": "photo",
+        "metric": "vegetation_last",
+        "model_mask": 15
+      },
+      {
+        "base_mask": 7,
+        "cohort": "explicit_perianth_20",
+        "eligible_sectors": 6,
+        "fixed_loss_range": [
+          -0.43391135438408446,
+          -0.1977360158973936
+        ],
+        "gain": -0.31087219010599143,
+        "improved_sectors": 4,
+        "label_source": "photo",
+        "metric": "LGM_last",
+        "model_mask": 15
+      },
+      {
+        "base_mask": 0,
+        "cohort": "explicit_perianth_20",
+        "eligible_sectors": 6,
+        "fixed_loss_range": [
+          -0.8837748997689177,
+          -0.45707041141691257
+        ],
+        "gain": -0.661019187481495,
+        "improved_sectors": 3,
+        "label_source": "photo",
+        "metric": "environment_only",
+        "model_mask": 14
+      },
+      {
+        "base_mask": 0,
+        "cohort": "explicit_perianth_20",
+        "eligible_sectors": 6,
+        "fixed_loss_range": [
+          -0.11456385506175013,
+          0.09682537123146354
+        ],
+        "gain": -0.004365074556340387,
+        "improved_sectors": 4,
+        "label_source": "photo",
+        "metric": "full_vs_global",
+        "model_mask": 15
+      },
+      {
+        "base_mask": 1,
+        "cohort": "explicit_perianth_20",
+        "fixed_loss_range": [
+          -0.6063783608430935,
+          -0.2658723010875293
+        ],
+        "gain": -0.43002688019864466,
+        "label_source": "photo",
+        "metric": "white_component_all_environment_add",
+        "model_mask": 15
+      },
+      {
+        "base_mask": 1,
+        "cohort": "explicit_perianth_20",
+        "fixed_loss_range": [
+          -0.07788245339090287,
+          0.1122351232282647
+        ],
+        "gain": 0.02086548207993766,
+        "label_source": "photo",
+        "metric": "chromatic_components_all_environment_add",
+        "model_mask": 15
+      },
+      {
+        "base_mask": 0,
+        "cohort": "explicit_perianth_20",
+        "eligible_sectors": 6,
+        "fixed_loss_range": [
+          0.1338774152026441,
+          0.18013095045341226
+        ],
+        "gain": 0.15654035699041047,
+        "improved_sectors": 6,
+        "label_source": "external",
+        "metric": "genus",
+        "model_mask": 1
+      },
+      {
+        "base_mask": 1,
+        "cohort": "explicit_perianth_20",
+        "eligible_sectors": 6,
+        "fixed_loss_range": [
+          -0.2692004812027432,
+          -0.1569462048588665
+        ],
+        "gain": -0.21113379472629434,
+        "improved_sectors": 3,
+        "label_source": "external",
+        "metric": "modern_add",
+        "model_mask": 3
+      },
+      {
+        "base_mask": 1,
+        "cohort": "explicit_perianth_20",
+        "eligible_sectors": 6,
+        "fixed_loss_range": [
+          -0.15014894787795724,
+          -0.04919079411730919
+        ],
+        "gain": -0.09951467848073237,
+        "improved_sectors": 3,
+        "label_source": "external",
+        "metric": "vegetation_add",
+        "model_mask": 5
+      },
+      {
+        "base_mask": 1,
+        "cohort": "explicit_perianth_20",
+        "eligible_sectors": 6,
+        "fixed_loss_range": [
+          -0.5795759689329271,
+          -0.379323407289845
+        ],
+        "gain": -0.47655776048531884,
+        "improved_sectors": 2,
+        "label_source": "external",
+        "metric": "LGM_add",
+        "model_mask": 9
+      },
+      {
+        "base_mask": 1,
+        "cohort": "explicit_perianth_20",
+        "eligible_sectors": 6,
+        "fixed_loss_range": [
+          -0.2944091724749015,
+          -0.17843018838242808
+        ],
+        "gain": -0.2353393652429161,
+        "improved_sectors": 1,
+        "label_source": "external",
+        "metric": "all_environment_add",
+        "model_mask": 15
+      },
+      {
+        "base_mask": 13,
+        "cohort": "explicit_perianth_20",
+        "eligible_sectors": 6,
+        "fixed_loss_range": [
+          0.0350398362333106,
+          0.1241392893371221
+        ],
+        "gain": 0.08184885151701737,
+        "improved_sectors": 1,
+        "label_source": "external",
+        "metric": "modern_last",
+        "model_mask": 15
+      },
+      {
+        "base_mask": 11,
+        "cohort": "explicit_perianth_20",
+        "eligible_sectors": 6,
+        "fixed_loss_range": [
+          -0.09240264714906224,
+          -0.03206039092389792
+        ],
+        "gain": -0.06170104176464086,
+        "improved_sectors": 1,
+        "label_source": "external",
+        "metric": "vegetation_last",
+        "model_mask": 15
+      },
+      {
+        "base_mask": 7,
+        "cohort": "explicit_perianth_20",
+        "eligible_sectors": 6,
+        "fixed_loss_range": [
+          0.04396297591425892,
+          0.08243448263668736
+        ],
+        "gain": 0.06336738392020536,
+        "improved_sectors": 2,
+        "label_source": "external",
+        "metric": "LGM_last",
+        "model_mask": 15
+      },
+      {
+        "base_mask": 0,
+        "cohort": "explicit_perianth_20",
+        "eligible_sectors": 6,
+        "fixed_loss_range": [
+          -0.5437284857379331,
+          -0.37298397591654275
+        ],
+        "gain": -0.45653460196554896,
+        "improved_sectors": 1,
+        "label_source": "external",
+        "metric": "environment_only",
+        "model_mask": 14
+      },
+      {
+        "base_mask": 0,
+        "cohort": "explicit_perianth_20",
+        "eligible_sectors": 6,
+        "fixed_loss_range": [
+          -0.08916435554926402,
+          0.004063882529673188
+        ],
+        "gain": -0.04195890000348301,
+        "improved_sectors": 4,
+        "label_source": "external",
+        "metric": "full_vs_global",
+        "model_mask": 15
+      },
+      {
+        "base_mask": 1,
+        "cohort": "explicit_perianth_20",
+        "fixed_loss_range": [
+          -0.27484787437135405,
+          -0.050793225187358494
+        ],
+        "gain": -0.16042006772533002,
+        "label_source": "external",
+        "metric": "white_component_all_environment_add",
+        "model_mask": 15
+      },
+      {
+        "base_mask": 1,
+        "cohort": "explicit_perianth_20",
+        "fixed_loss_range": [
+          -0.32641634742356446,
+          -0.21668167144126102
+        ],
+        "gain": -0.2692718234460256,
+        "label_source": "external",
+        "metric": "chromatic_components_all_environment_add",
+        "model_mask": 15
+      },
+      {
+        "base_mask": 0,
+        "cohort": "explicit_perianth_50",
+        "eligible_sectors": 5,
+        "fixed_loss_range": [
+          0.046070140665698554,
+          0.10782323843141911
+        ],
+        "gain": 0.07725404136458014,
+        "improved_sectors": 4,
+        "label_source": "photo",
+        "metric": "genus",
+        "model_mask": 1
+      },
+      {
+        "base_mask": 1,
+        "cohort": "explicit_perianth_50",
+        "eligible_sectors": 5,
+        "fixed_loss_range": [
+          0.08310642811853601,
+          0.1548614497751786
+        ],
+        "gain": 0.1192557403550093,
+        "improved_sectors": 2,
+        "label_source": "photo",
+        "metric": "modern_add",
+        "model_mask": 3
+      },
+      {
+        "base_mask": 1,
+        "cohort": "explicit_perianth_50",
+        "eligible_sectors": 5,
+        "fixed_loss_range": [
+          0.09303944355636576,
+          0.1671425561716015
+        ],
+        "gain": 0.12958310918531002,
+        "improved_sectors": 4,
+        "label_source": "photo",
+        "metric": "vegetation_add",
+        "model_mask": 5
+      },
+      {
+        "base_mask": 1,
+        "cohort": "explicit_perianth_50",
+        "eligible_sectors": 5,
+        "fixed_loss_range": [
+          -0.1174700424294294,
+          0.008495880541788984
+        ],
+        "gain": -0.055780698885803615,
+        "improved_sectors": 2,
+        "label_source": "photo",
+        "metric": "LGM_add",
+        "model_mask": 9
+      },
+      {
+        "base_mask": 1,
+        "cohort": "explicit_perianth_50",
+        "eligible_sectors": 5,
+        "fixed_loss_range": [
+          -0.6445279666638732,
+          -0.1887844926484638
+        ],
+        "gain": -0.4152690563889234,
+        "improved_sectors": 3,
+        "label_source": "photo",
+        "metric": "all_environment_add",
+        "model_mask": 15
+      },
+      {
+        "base_mask": 13,
+        "cohort": "explicit_perianth_50",
+        "eligible_sectors": 5,
+        "fixed_loss_range": [
+          -1.174977746002099,
+          -0.3978982343838525
+        ],
+        "gain": -0.7602863096227266,
+        "improved_sectors": 2,
+        "label_source": "photo",
+        "metric": "modern_last",
+        "model_mask": 15
+      },
+      {
+        "base_mask": 11,
+        "cohort": "explicit_perianth_50",
+        "eligible_sectors": 5,
+        "fixed_loss_range": [
+          -0.46930659170496325,
+          -0.19613520892757735
+        ],
+        "gain": -0.33773613232797417,
+        "improved_sectors": 4,
+        "label_source": "photo",
+        "metric": "vegetation_last",
+        "model_mask": 15
+      },
+      {
+        "base_mask": 7,
+        "cohort": "explicit_perianth_50",
+        "eligible_sectors": 5,
+        "fixed_loss_range": [
+          -0.8424322576413007,
+          -0.3502241803264047
+        ],
+        "gain": -0.5968779645779629,
+        "improved_sectors": 4,
+        "label_source": "photo",
+        "metric": "LGM_last",
+        "model_mask": 15
+      },
+      {
+        "base_mask": 0,
+        "cohort": "explicit_perianth_50",
+        "eligible_sectors": 5,
+        "fixed_loss_range": [
+          -1.5072079320692358,
+          -0.7405353967017179
+        ],
+        "gain": -1.119120886830466,
+        "improved_sectors": 3,
+        "label_source": "photo",
+        "metric": "environment_only",
+        "model_mask": 14
+      },
+      {
+        "base_mask": 0,
+        "cohort": "explicit_perianth_50",
+        "eligible_sectors": 5,
+        "fixed_loss_range": [
+          -0.5283222678562698,
+          -0.08916601102874917
+        ],
+        "gain": -0.30593380216464316,
+        "improved_sectors": 4,
+        "label_source": "photo",
+        "metric": "full_vs_global",
+        "model_mask": 15
+      },
+      {
+        "base_mask": 1,
+        "cohort": "explicit_perianth_50",
+        "fixed_loss_range": [
+          -1.2147499691375,
+          -0.6004221950117005
+        ],
+        "gain": -0.9165818047326957,
+        "label_source": "photo",
+        "metric": "white_component_all_environment_add",
+        "model_mask": 15
+      },
+      {
+        "base_mask": 1,
+        "cohort": "explicit_perianth_50",
+        "fixed_loss_range": [
+          -0.30219991455469913,
+          0.052685624865443974
+        ],
+        "gain": -0.1125866075403692,
+        "label_source": "photo",
+        "metric": "chromatic_components_all_environment_add",
+        "model_mask": 15
+      },
+      {
+        "base_mask": 0,
+        "cohort": "explicit_perianth_50",
+        "eligible_sectors": 5,
+        "fixed_loss_range": [
+          0.11131899416072427,
+          0.17224489316331507
+        ],
+        "gain": 0.14242694731962557,
+        "improved_sectors": 5,
+        "label_source": "external",
+        "metric": "genus",
+        "model_mask": 1
+      },
+      {
+        "base_mask": 1,
+        "cohort": "explicit_perianth_50",
+        "eligible_sectors": 5,
+        "fixed_loss_range": [
+          -0.45888839730500053,
+          -0.23525895305324712
+        ],
+        "gain": -0.3464534928443457,
+        "improved_sectors": 0,
+        "label_source": "external",
+        "metric": "modern_add",
+        "model_mask": 3
+      },
+      {
+        "base_mask": 1,
+        "cohort": "explicit_perianth_50",
+        "eligible_sectors": 5,
+        "fixed_loss_range": [
+          -0.37719256909655147,
+          -0.20837497444750008
+        ],
+        "gain": -0.2915883318274224,
+        "improved_sectors": 1,
+        "label_source": "external",
+        "metric": "vegetation_add",
+        "model_mask": 5
+      },
+      {
+        "base_mask": 1,
+        "cohort": "explicit_perianth_50",
+        "eligible_sectors": 5,
+        "fixed_loss_range": [
+          -1.2717937083482906,
+          -0.7502522924967782
+        ],
+        "gain": -1.0049987500556528,
+        "improved_sectors": 1,
+        "label_source": "external",
+        "metric": "LGM_add",
+        "model_mask": 9
+      },
+      {
+        "base_mask": 1,
+        "cohort": "explicit_perianth_50",
+        "eligible_sectors": 5,
+        "fixed_loss_range": [
+          -0.5321994294305065,
+          -0.3432320023399634
+        ],
+        "gain": -0.4381466863304819,
+        "improved_sectors": 0,
+        "label_source": "external",
+        "metric": "all_environment_add",
+        "model_mask": 15
+      },
+      {
+        "base_mask": 13,
+        "cohort": "explicit_perianth_50",
+        "eligible_sectors": 5,
+        "fixed_loss_range": [
+          0.1255265506971763,
+          0.2632313360088663
+        ],
+        "gain": 0.19964522401156615,
+        "improved_sectors": 1,
+        "label_source": "external",
+        "metric": "modern_last",
+        "model_mask": 15
+      },
+      {
+        "base_mask": 11,
+        "cohort": "explicit_perianth_50",
+        "eligible_sectors": 5,
+        "fixed_loss_range": [
+          -0.2765170695045614,
+          -0.17046882403747177
+        ],
+        "gain": -0.2222109656235871,
+        "improved_sectors": 0,
+        "label_source": "external",
+        "metric": "vegetation_last",
+        "model_mask": 15
+      },
+      {
+        "base_mask": 7,
+        "cohort": "explicit_perianth_50",
+        "eligible_sectors": 5,
+        "fixed_loss_range": [
+          0.08959585754607233,
+          0.14487594916930513
+        ],
+        "gain": 0.11782544910598891,
+        "improved_sectors": 1,
+        "label_source": "external",
+        "metric": "LGM_last",
+        "model_mask": 15
+      },
+      {
+        "base_mask": 0,
+        "cohort": "explicit_perianth_50",
+        "eligible_sectors": 5,
+        "fixed_loss_range": [
+          -0.94506496571929,
+          -0.6233558849897897
+        ],
+        "gain": -0.7831461094180181,
+        "improved_sectors": 0,
+        "label_source": "external",
+        "metric": "environment_only",
+        "model_mask": 14
+      },
+      {
+        "base_mask": 0,
+        "cohort": "explicit_perianth_50",
+        "eligible_sectors": 5,
+        "fixed_loss_range": [
+          -0.30713044691395797,
+          -0.16039192621807646
+        ],
+        "gain": -0.23331584399859628,
+        "improved_sectors": 1,
+        "label_source": "external",
+        "metric": "full_vs_global",
+        "model_mask": 15
+      },
+      {
+        "base_mask": 1,
+        "cohort": "explicit_perianth_50",
+        "fixed_loss_range": [
+          -0.3517029732055816,
+          0.03573175449639345
+        ],
+        "gain": -0.14698652051665206,
+        "label_source": "external",
+        "metric": "white_component_all_environment_add",
+        "model_mask": 15
+      },
+      {
+        "base_mask": 1,
+        "cohort": "explicit_perianth_50",
+        "fixed_loss_range": [
+          -0.6785929379276431,
+          -0.45853588869596734
+        ],
+        "gain": -0.566650854063353,
+        "label_source": "external",
+        "metric": "chromatic_components_all_environment_add",
+        "model_mask": 15
+      },
+      {
+        "base_mask": 0,
+        "cohort": "include_generic_flower_20",
+        "eligible_sectors": 6,
+        "fixed_loss_range": [
+          0.08126580405990258,
+          0.11794477861272362
+        ],
+        "gain": 0.09959238203314436,
+        "improved_sectors": 6,
+        "label_source": "photo",
+        "metric": "genus",
+        "model_mask": 1
+      },
+      {
+        "base_mask": 1,
+        "cohort": "include_generic_flower_20",
+        "eligible_sectors": 6,
+        "fixed_loss_range": [
+          0.27252759934901194,
+          0.3116826379122737
+        ],
+        "gain": 0.292336692767038,
+        "improved_sectors": 5,
+        "label_source": "photo",
+        "metric": "modern_add",
+        "model_mask": 3
+      },
+      {
+        "base_mask": 1,
+        "cohort": "include_generic_flower_20",
+        "eligible_sectors": 6,
+        "fixed_loss_range": [
+          0.23882298947477146,
+          0.2870321081311603
+        ],
+        "gain": 0.2629929611353663,
+        "improved_sectors": 5,
+        "label_source": "photo",
+        "metric": "vegetation_add",
+        "model_mask": 5
+      },
+      {
+        "base_mask": 1,
+        "cohort": "include_generic_flower_20",
+        "eligible_sectors": 6,
+        "fixed_loss_range": [
+          -0.12624552930068086,
+          -0.01852356744624909
+        ],
+        "gain": -0.07143797917113193,
+        "improved_sectors": 2,
+        "label_source": "photo",
+        "metric": "LGM_add",
+        "model_mask": 9
+      },
+      {
+        "base_mask": 1,
+        "cohort": "include_generic_flower_20",
+        "eligible_sectors": 6,
+        "fixed_loss_range": [
+          0.23237430967911638,
+          0.3015335448956018
+        ],
+        "gain": 0.26719952450312734,
+        "improved_sectors": 5,
+        "label_source": "photo",
+        "metric": "all_environment_add",
+        "model_mask": 15
+      },
+      {
+        "base_mask": 13,
+        "cohort": "include_generic_flower_20",
+        "eligible_sectors": 6,
+        "fixed_loss_range": [
+          0.14188620518135475,
+          0.18417049672155375
+        ],
+        "gain": 0.1635399119764196,
+        "improved_sectors": 4,
+        "label_source": "photo",
+        "metric": "modern_last",
+        "model_mask": 15
+      },
+      {
+        "base_mask": 11,
+        "cohort": "include_generic_flower_20",
+        "eligible_sectors": 6,
+        "fixed_loss_range": [
+          0.004607457756293032,
+          0.030981731593907217
+        ],
+        "gain": 0.017889138435428276,
+        "improved_sectors": 3,
+        "label_source": "photo",
+        "metric": "vegetation_last",
+        "model_mask": 15
+      },
+      {
+        "base_mask": 7,
+        "cohort": "include_generic_flower_20",
+        "eligible_sectors": 6,
+        "fixed_loss_range": [
+          -0.14916235712785025,
+          -0.07205430296267262
+        ],
+        "gain": -0.11028481000419155,
+        "improved_sectors": 1,
+        "label_source": "photo",
+        "metric": "LGM_last",
+        "model_mask": 15
+      },
+      {
+        "base_mask": 0,
+        "cohort": "include_generic_flower_20",
+        "eligible_sectors": 6,
+        "fixed_loss_range": [
+          0.1263337386317643,
+          0.23059073172134095
+        ],
+        "gain": 0.18060420307703184,
+        "improved_sectors": 5,
+        "label_source": "photo",
+        "metric": "environment_only",
+        "model_mask": 14
+      },
+      {
+        "base_mask": 0,
+        "cohort": "include_generic_flower_20",
+        "eligible_sectors": 6,
+        "fixed_loss_range": [
+          0.30738655690331357,
+          0.3717576637614198
+        ],
+        "gain": 0.3401808694128817,
+        "improved_sectors": 5,
+        "label_source": "photo",
+        "metric": "full_vs_global",
+        "model_mask": 15
+      },
+      {
+        "base_mask": 1,
+        "cohort": "include_generic_flower_20",
+        "fixed_loss_range": [
+          0.15831578297581128,
+          0.260625646166944
+        ],
+        "gain": 0.21151667882523217,
+        "label_source": "photo",
+        "metric": "white_component_all_environment_add",
+        "model_mask": 15
+      },
+      {
+        "base_mask": 1,
+        "cohort": "include_generic_flower_20",
+        "fixed_loss_range": [
+          0.2613732271477607,
+          0.338528456635909
+        ],
+        "gain": 0.3001550214218519,
+        "label_source": "photo",
+        "metric": "chromatic_components_all_environment_add",
+        "model_mask": 15
+      },
+      {
+        "base_mask": 0,
+        "cohort": "include_generic_flower_20",
+        "eligible_sectors": 6,
+        "fixed_loss_range": [
+          0.10738982959783254,
+          0.14531254800639629
+        ],
+        "gain": 0.12603862193565152,
+        "improved_sectors": 6,
+        "label_source": "external",
+        "metric": "genus",
+        "model_mask": 1
+      },
+      {
+        "base_mask": 1,
+        "cohort": "include_generic_flower_20",
+        "eligible_sectors": 6,
+        "fixed_loss_range": [
+          0.09295931803245142,
+          0.17087051031835537
+        ],
+        "gain": 0.1330862036129732,
+        "improved_sectors": 4,
+        "label_source": "external",
+        "metric": "modern_add",
+        "model_mask": 3
+      },
+      {
+        "base_mask": 1,
+        "cohort": "include_generic_flower_20",
+        "eligible_sectors": 6,
+        "fixed_loss_range": [
+          0.08772288257105136,
+          0.15891499101191042
+        ],
+        "gain": 0.12455415049046958,
+        "improved_sectors": 5,
+        "label_source": "external",
+        "metric": "vegetation_add",
+        "model_mask": 5
+      },
+      {
+        "base_mask": 1,
+        "cohort": "include_generic_flower_20",
+        "eligible_sectors": 6,
+        "fixed_loss_range": [
+          -0.7064091975329314,
+          -0.45225835038520634
+        ],
+        "gain": -0.5752905722198531,
+        "improved_sectors": 2,
+        "label_source": "external",
+        "metric": "LGM_add",
+        "model_mask": 9
+      },
+      {
+        "base_mask": 1,
+        "cohort": "include_generic_flower_20",
+        "eligible_sectors": 6,
+        "fixed_loss_range": [
+          -0.45969741202989056,
+          -0.2393512773055431
+        ],
+        "gain": -0.34616922320140264,
+        "improved_sectors": 2,
+        "label_source": "external",
+        "metric": "all_environment_add",
+        "model_mask": 15
+      },
+      {
+        "base_mask": 13,
+        "cohort": "include_generic_flower_20",
+        "eligible_sectors": 6,
+        "fixed_loss_range": [
+          0.1081077479555066,
+          0.1631096249416483
+        ],
+        "gain": 0.13735399589243902,
+        "improved_sectors": 3,
+        "label_source": "external",
+        "metric": "modern_last",
+        "model_mask": 15
+      },
+      {
+        "base_mask": 11,
+        "cohort": "include_generic_flower_20",
+        "eligible_sectors": 6,
+        "fixed_loss_range": [
+          -0.12058373976374576,
+          -0.06398685105237155
+        ],
+        "gain": -0.09154447972411828,
+        "improved_sectors": 2,
+        "label_source": "external",
+        "metric": "vegetation_last",
+        "model_mask": 15
+      },
+      {
+        "base_mask": 7,
+        "cohort": "include_generic_flower_20",
+        "eligible_sectors": 6,
+        "fixed_loss_range": [
+          -0.6020409892782755,
+          -0.45259247731666424
+        ],
+        "gain": -0.5271278577022269,
+        "improved_sectors": 0,
+        "label_source": "external",
+        "metric": "LGM_last",
+        "model_mask": 15
+      },
+      {
+        "base_mask": 0,
+        "cohort": "include_generic_flower_20",
+        "eligible_sectors": 6,
+        "fixed_loss_range": [
+          -0.5682052525113414,
+          -0.30270235630373665
+        ],
+        "gain": -0.4318648570762693,
+        "improved_sectors": 2,
+        "label_source": "external",
+        "metric": "environment_only",
+        "model_mask": 14
+      },
+      {
+        "base_mask": 0,
+        "cohort": "include_generic_flower_20",
+        "eligible_sectors": 6,
+        "fixed_loss_range": [
+          -0.2799339207716662,
+          -0.0781150665683679
+        ],
+        "gain": -0.1764999094169113,
+        "improved_sectors": 3,
+        "label_source": "external",
+        "metric": "full_vs_global",
+        "model_mask": 15
+      },
+      {
+        "base_mask": 1,
+        "cohort": "include_generic_flower_20",
+        "fixed_loss_range": [
+          -1.0772956501768796,
+          -0.5930875514608857
+        ],
+        "gain": -0.8218703043057451,
+        "label_source": "external",
+        "metric": "white_component_all_environment_add",
+        "model_mask": 15
+      },
+      {
+        "base_mask": 1,
+        "cohort": "include_generic_flower_20",
+        "fixed_loss_range": [
+          -0.17615789538520482,
+          -0.0530858844779369
+        ],
+        "gain": -0.11356242145052153,
+        "label_source": "external",
+        "metric": "chromatic_components_all_environment_add",
+        "model_mask": 15
+      },
+      {
+        "base_mask": 0,
+        "cohort": "include_generic_flower_50",
+        "eligible_sectors": 6,
+        "fixed_loss_range": [
+          0.05941363560610439,
+          0.09701140759638255
+        ],
+        "gain": 0.07863128718482393,
+        "improved_sectors": 5,
+        "label_source": "photo",
+        "metric": "genus",
+        "model_mask": 1
+      },
+      {
+        "base_mask": 1,
+        "cohort": "include_generic_flower_50",
+        "eligible_sectors": 6,
+        "fixed_loss_range": [
+          0.3416558700863552,
+          0.3915606254637064
+        ],
+        "gain": 0.3669210251367546,
+        "improved_sectors": 4,
+        "label_source": "photo",
+        "metric": "modern_add",
+        "model_mask": 3
+      },
+      {
+        "base_mask": 1,
+        "cohort": "include_generic_flower_50",
+        "eligible_sectors": 6,
+        "fixed_loss_range": [
+          0.26674723484342083,
+          0.3330218569666129
+        ],
+        "gain": 0.2998740486434951,
+        "improved_sectors": 5,
+        "label_source": "photo",
+        "metric": "vegetation_add",
+        "model_mask": 5
+      },
+      {
+        "base_mask": 1,
+        "cohort": "include_generic_flower_50",
+        "eligible_sectors": 6,
+        "fixed_loss_range": [
+          -0.18067322726514676,
+          0.004241560636168201
+        ],
+        "gain": -0.0863816390926122,
+        "improved_sectors": 0,
+        "label_source": "photo",
+        "metric": "LGM_add",
+        "model_mask": 9
+      },
+      {
+        "base_mask": 1,
+        "cohort": "include_generic_flower_50",
+        "eligible_sectors": 6,
+        "fixed_loss_range": [
+          0.32304356559820585,
+          0.416972079801176
+        ],
+        "gain": 0.3714372627615913,
+        "improved_sectors": 4,
+        "label_source": "photo",
+        "metric": "all_environment_add",
+        "model_mask": 15
+      },
+      {
+        "base_mask": 13,
+        "cohort": "include_generic_flower_50",
+        "eligible_sectors": 6,
+        "fixed_loss_range": [
+          0.25963917756288946,
+          0.3061732897340081
+        ],
+        "gain": 0.2842027516326484,
+        "improved_sectors": 4,
+        "label_source": "photo",
+        "metric": "modern_last",
+        "model_mask": 15
+      },
+      {
+        "base_mask": 11,
+        "cohort": "include_generic_flower_50",
+        "eligible_sectors": 6,
+        "fixed_loss_range": [
+          -0.0017795307737790032,
+          0.05147570084087847
+        ],
+        "gain": 0.024991997361281104,
+        "improved_sectors": 5,
+        "label_source": "photo",
+        "metric": "vegetation_last",
+        "model_mask": 15
+      },
+      {
+        "base_mask": 7,
+        "cohort": "include_generic_flower_50",
+        "eligible_sectors": 6,
+        "fixed_loss_range": [
+          -0.1855677506524348,
+          -0.06588022582042248
+        ],
+        "gain": -0.12448684603010185,
+        "improved_sectors": 0,
+        "label_source": "photo",
+        "metric": "LGM_last",
+        "model_mask": 15
+      },
+      {
+        "base_mask": 0,
+        "cohort": "include_generic_flower_50",
+        "eligible_sectors": 6,
+        "fixed_loss_range": [
+          0.04537874685520486,
+          0.27415427948910104
+        ],
+        "gain": 0.16324839275074965,
+        "improved_sectors": 3,
+        "label_source": "photo",
+        "metric": "environment_only",
+        "model_mask": 14
+      },
+      {
+        "base_mask": 0,
+        "cohort": "include_generic_flower_50",
+        "eligible_sectors": 6,
+        "fixed_loss_range": [
+          0.3735261377408838,
+          0.46569279614518383
+        ],
+        "gain": 0.42086195986706365,
+        "improved_sectors": 5,
+        "label_source": "photo",
+        "metric": "full_vs_global",
+        "model_mask": 15
+      },
+      {
+        "base_mask": 1,
+        "cohort": "include_generic_flower_50",
+        "fixed_loss_range": [
+          0.15835131452908818,
+          0.35864775540960747
+        ],
+        "gain": 0.2647921639319568,
+        "label_source": "photo",
+        "metric": "white_component_all_environment_add",
+        "model_mask": 15
+      },
+      {
+        "base_mask": 1,
+        "cohort": "include_generic_flower_50",
+        "fixed_loss_range": [
+          0.379881375493325,
+          0.4728933061362536
+        ],
+        "gain": 0.42889506110676845,
+        "label_source": "photo",
+        "metric": "chromatic_components_all_environment_add",
+        "model_mask": 15
+      },
+      {
+        "base_mask": 0,
+        "cohort": "include_generic_flower_50",
+        "eligible_sectors": 6,
+        "fixed_loss_range": [
+          0.0988177520514099,
+          0.13312739029023585
+        ],
+        "gain": 0.11616733241964639,
+        "improved_sectors": 4,
+        "label_source": "external",
+        "metric": "genus",
+        "model_mask": 1
+      },
+      {
+        "base_mask": 1,
+        "cohort": "include_generic_flower_50",
+        "eligible_sectors": 6,
+        "fixed_loss_range": [
+          0.14759579651410054,
+          0.25312472797972785
+        ],
+        "gain": 0.2009198739029151,
+        "improved_sectors": 4,
+        "label_source": "external",
+        "metric": "modern_add",
+        "model_mask": 3
+      },
+      {
+        "base_mask": 1,
+        "cohort": "include_generic_flower_50",
+        "eligible_sectors": 6,
+        "fixed_loss_range": [
+          0.06029319664570395,
+          0.15496804533861808
+        ],
+        "gain": 0.10953429056609332,
+        "improved_sectors": 3,
+        "label_source": "external",
+        "metric": "vegetation_add",
+        "model_mask": 5
+      },
+      {
+        "base_mask": 1,
+        "cohort": "include_generic_flower_50",
+        "eligible_sectors": 6,
+        "fixed_loss_range": [
+          -0.9429435591086546,
+          -0.5466137327813354
+        ],
+        "gain": -0.7397827535341834,
+        "improved_sectors": 1,
+        "label_source": "external",
+        "metric": "LGM_add",
+        "model_mask": 9
+      },
+      {
+        "base_mask": 1,
+        "cohort": "include_generic_flower_50",
+        "eligible_sectors": 6,
+        "fixed_loss_range": [
+          -0.44906064845824795,
+          -0.1320558536375927
+        ],
+        "gain": -0.28695802221942435,
+        "improved_sectors": 4,
+        "label_source": "external",
+        "metric": "all_environment_add",
+        "model_mask": 15
+      },
+      {
+        "base_mask": 13,
+        "cohort": "include_generic_flower_50",
+        "eligible_sectors": 6,
+        "fixed_loss_range": [
+          0.24914870210586593,
+          0.30110907951487415
+        ],
+        "gain": 0.2764290077612013,
+        "improved_sectors": 4,
+        "label_source": "external",
+        "metric": "modern_last",
+        "model_mask": 15
+      },
+      {
+        "base_mask": 11,
+        "cohort": "include_generic_flower_50",
+        "eligible_sectors": 6,
+        "fixed_loss_range": [
+          -0.18789054593716245,
+          -0.10109822641192599
+        ],
+        "gain": -0.1455057416085681,
+        "improved_sectors": 3,
+        "label_source": "external",
+        "metric": "vegetation_last",
+        "model_mask": 15
+      },
+      {
+        "base_mask": 7,
+        "cohort": "include_generic_flower_50",
+        "eligible_sectors": 6,
+        "fixed_loss_range": [
+          -0.7185305303737269,
+          -0.48057125304985004
+        ],
+        "gain": -0.5999765168225204,
+        "improved_sectors": 2,
+        "label_source": "external",
+        "metric": "LGM_last",
+        "model_mask": 15
+      },
+      {
+        "base_mask": 0,
+        "cohort": "include_generic_flower_50",
+        "eligible_sectors": 6,
+        "fixed_loss_range": [
+          -0.6125701364785688,
+          -0.22773576745123297
+        ],
+        "gain": -0.41370291495146794,
+        "improved_sectors": 2,
+        "label_source": "external",
+        "metric": "environment_only",
+        "model_mask": 14
+      },
+      {
+        "base_mask": 0,
+        "cohort": "include_generic_flower_50",
+        "eligible_sectors": 6,
+        "fixed_loss_range": [
+          -0.28691954941538816,
+          0.0035878591368687434
+        ],
+        "gain": -0.1374555418421297,
+        "improved_sectors": 4,
+        "label_source": "external",
+        "metric": "full_vs_global",
+        "model_mask": 15
+      },
+      {
+        "base_mask": 1,
+        "cohort": "include_generic_flower_50",
+        "fixed_loss_range": [
+          -1.0468358200246388,
+          -0.3320634763891199
+        ],
+        "gain": -0.6655000595620586,
+        "label_source": "external",
+        "metric": "white_component_all_environment_add",
+        "model_mask": 15
+      },
+      {
+        "base_mask": 1,
+        "cohort": "include_generic_flower_50",
+        "fixed_loss_range": [
+          -0.19410980293136318,
+          -0.02038946197929106
+        ],
+        "gain": -0.10578998243889282,
+        "label_source": "external",
+        "metric": "chromatic_components_all_environment_add",
+        "model_mask": 15
+      }
+    ],
+    "environment_sha256": "4f5d8fc3a308482fc3645d796a779d1a4725c51ed2afbf6a06e61fd6213f3ee6",
+    "files_sha256": {
+      "cohorts.csv": "ad05bcc569ec9d506866055d63398d20f333260bd6cc2808d8ddbf1d95f585ed",
+      "contrasts.csv": "964e0dac5a15ee5f1c8f7fba28fde410c4c782b47183d5a6536c24f7cd95b4bf",
+      "pooled.csv": "3def8b70eade6f684a5664fb157ae8c23425f9067af2a2e0155ae676c11c76be",
+      "sector.csv": "f1a9a5fd64a6ee3c6a5045127666d43f0bb59330c272c7a07f86fa8bdcd0a518",
+      "shapley.csv": "2458238e80f0956e76a75f8b915e0b083647b65c3462777758ac5769ede82802"
+    },
+    "fit_intercept": false,
+    "predictors": [
+      "temperature",
+      "log_precip",
+      "NPP",
+      "NDVI",
+      "log_AGB",
+      "LGM_temp",
+      "LGM_log_rain"
+    ],
+    "ridge": 0.01,
+    "same_target_memberships": true,
+    "shapley": [
+      {
+        "absolute_MSE_gain": 0.002047198977562996,
+        "block": "genus",
+        "cohort": "explicit_perianth_20",
+        "fixed_loss_range_relative_global": [
+          0.3067344887023546,
+          0.4230697730627708
+        ],
+        "gain_relative_global": 0.36349170388793284,
+        "label_source": "photo"
+      },
+      {
+        "absolute_MSE_gain": -0.0003517926602326198,
+        "block": "modern_climate",
+        "cohort": "explicit_perianth_20",
+        "fixed_loss_range_relative_global": [
+          -0.11022930054024499,
+          -0.017056937696601018
+        ],
+        "gain_relative_global": -0.062462767363945064,
+        "label_source": "photo"
+      },
+      {
+        "absolute_MSE_gain": 0.00032438807716289223,
+        "block": "vegetation",
+        "cohort": "explicit_perianth_20",
+        "fixed_loss_range_relative_global": [
+          0.030066957931072356,
+          0.08452266496675136
+        ],
+        "gain_relative_global": 0.05759692935624357,
+        "label_source": "photo"
+      },
+      {
+        "absolute_MSE_gain": -0.0020443786589294144,
+        "block": "historical_climate",
+        "cohort": "explicit_perianth_20",
+        "fixed_loss_range_relative_global": [
+          -0.46231200902294184,
+          -0.27333802422004394
+        ],
+        "gain_relative_global": -0.3629909404365717,
+        "label_source": "photo"
+      },
+      {
+        "absolute_MSE_gain": 0.0017770098744488386,
+        "block": "genus",
+        "cohort": "explicit_perianth_20",
+        "fixed_loss_range_relative_global": [
+          0.26826007985397604,
+          0.3513072987468029
+        ],
+        "gain_relative_global": 0.3091096888048081,
+        "label_source": "external"
+      },
+      {
+        "absolute_MSE_gain": -0.00008784644736636692,
+        "block": "modern_climate",
+        "cohort": "explicit_perianth_20",
+        "fixed_loss_range_relative_global": [
+          -0.05652812900869466,
+          0.02364084925146468
+        ],
+        "gain_relative_global": -0.015280831242678285,
+        "label_source": "external"
+      },
+      {
+        "absolute_MSE_gain": -0.0003625310755954952,
+        "block": "vegetation",
+        "cohort": "explicit_perianth_20",
+        "fixed_loss_range_relative_global": [
+          -0.09028360649059702,
+          -0.03522700671313096
+        ],
+        "gain_relative_global": -0.0630620400993288,
+        "label_source": "external"
+      },
+      {
+        "absolute_MSE_gain": -0.001567845688783186,
+        "block": "historical_climate",
+        "cohort": "explicit_perianth_20",
+        "fixed_loss_range_relative_global": [
+          -0.33356112544342115,
+          -0.21674834782095798
+        ],
+        "gain_relative_global": -0.27272571746628393,
+        "label_source": "external"
+      },
+      {
+        "absolute_MSE_gain": 0.0014380988081347525,
+        "block": "genus",
+        "cohort": "explicit_perianth_50",
+        "fixed_loss_range_relative_global": [
+          0.3005511514499129,
+          0.46111848988761456
+        ],
+        "gain_relative_global": 0.3810131912956676,
+        "label_source": "photo"
+      },
+      {
+        "absolute_MSE_gain": -0.0008080223069299607,
+        "block": "modern_climate",
+        "cohort": "explicit_perianth_50",
+        "fixed_loss_range_relative_global": [
+          -0.32308484401815724,
+          -0.10723537366480997
+        ],
+        "gain_relative_global": -0.21407928026919273,
+        "label_source": "photo"
+      },
+      {
+        "absolute_MSE_gain": -0.0002102445827224317,
+        "block": "vegetation",
+        "cohort": "explicit_perianth_50",
+        "fixed_loss_range_relative_global": [
+          -0.11807628177018241,
+          0.009838747680302322
+        ],
+        "gain_relative_global": -0.05570268118057824,
+        "label_source": "photo"
+      },
+      {
+        "absolute_MSE_gain": -0.0015745505642199924,
+        "block": "historical_climate",
+        "cohort": "explicit_perianth_50",
+        "fixed_loss_range_relative_global": [
+          -0.5563943163774091,
+          -0.2863320055096517
+        ],
+        "gain_relative_global": -0.41716503201053984,
+        "label_source": "photo"
+      },
+      {
+        "absolute_MSE_gain": 0.0011649380840734844,
+        "block": "genus",
+        "cohort": "explicit_perianth_50",
+        "fixed_loss_range_relative_global": [
+          0.32504464340275524,
+          0.49449669614917857
+        ],
+        "gain_relative_global": 0.40965201056857964,
+        "label_source": "external"
+      },
+      {
+        "absolute_MSE_gain": 0.0003789365886124084,
+        "block": "modern_climate",
+        "cohort": "explicit_perianth_50",
+        "fixed_loss_range_relative_global": [
+          0.055350234305139634,
+          0.21600614490055162
+        ],
+        "gain_relative_global": 0.13325355014600052,
+        "label_source": "external"
+      },
+      {
+        "absolute_MSE_gain": -0.0006216474282747615,
+        "block": "vegetation",
+        "cohort": "explicit_perianth_50",
+        "fixed_loss_range_relative_global": [
+          -0.26929398848851305,
+          -0.16685447644460397
+        ],
+        "gain_relative_global": -0.2186031363719061,
+        "label_source": "external"
+      },
+      {
+        "absolute_MSE_gain": -0.0015857135822774288,
+        "block": "historical_climate",
+        "cohort": "explicit_perianth_50",
+        "fixed_loss_range_relative_global": [
+          -0.7203476673549741,
+          -0.40744483066885095
+        ],
+        "gain_relative_global": -0.5576182683412703,
+        "label_source": "external"
+      },
+      {
+        "absolute_MSE_gain": 0.00061642705331137,
+        "block": "genus",
+        "cohort": "include_generic_flower_20",
+        "fixed_loss_range_relative_global": [
+          0.08564390535657723,
+          0.12880788040742422
+        ],
+        "gain_relative_global": 0.10667456858410171,
+        "label_source": "photo"
+      },
+      {
+        "absolute_MSE_gain": 0.0011790490178931311,
+        "block": "modern_climate",
+        "cohort": "include_generic_flower_20",
+        "fixed_loss_range_relative_global": [
+          0.18957805095090602,
+          0.2185236101013763
+        ],
+        "gain_relative_global": 0.20403800360093421,
+        "label_source": "photo"
+      },
+      {
+        "absolute_MSE_gain": 0.0007336377920181628,
+        "block": "vegetation",
+        "cohort": "include_generic_flower_20",
+        "fixed_loss_range_relative_global": [
+          0.11428906141911883,
+          0.13955153946232488
+        ],
+        "gain_relative_global": 0.1269582419203128,
+        "label_source": "photo"
+      },
+      {
+        "absolute_MSE_gain": -0.0005633530102996096,
+        "block": "historical_climate",
+        "cohort": "include_generic_flower_20",
+        "fixed_loss_range_relative_global": [
+          -0.13412062506482936,
+          -0.06238343520005455
+        ],
+        "gain_relative_global": -0.097489944692467,
+        "label_source": "photo"
+      },
+      {
+        "absolute_MSE_gain": 0.0013124404161775167,
+        "block": "genus",
+        "cohort": "include_generic_flower_20",
+        "fixed_loss_range_relative_global": [
+          0.17680316636732127,
+          0.22285434745769347
+        ],
+        "gain_relative_global": 0.19960815079887076,
+        "label_source": "external"
+      },
+      {
+        "absolute_MSE_gain": 0.0011277045618306514,
+        "block": "modern_climate",
+        "cohort": "include_generic_flower_20",
+        "fixed_loss_range_relative_global": [
+          0.14313505597648002,
+          0.20012448024433527
+        ],
+        "gain_relative_global": 0.17151180309584504,
+        "label_source": "external"
+      },
+      {
+        "absolute_MSE_gain": -0.000058338513142107754,
+        "block": "vegetation",
+        "cohort": "include_generic_flower_20",
+        "fixed_loss_range_relative_global": [
+          -0.0354690690187663,
+          0.017375009430348948
+        ],
+        "gain_relative_global": -0.008872663920673336,
+        "label_source": "external"
+      },
+      {
+        "absolute_MSE_gain": -0.0035423082461978057,
+        "block": "historical_climate",
+        "cohort": "include_generic_flower_20",
+        "fixed_loss_range_relative_global": [
+          -0.6476246655949635,
+          -0.43732481485236735
+        ],
+        "gain_relative_global": -0.5387471993909538,
+        "label_source": "external"
+      },
+      {
+        "absolute_MSE_gain": 0.00048177857055122544,
+        "block": "genus",
+        "cohort": "include_generic_flower_50",
+        "fixed_loss_range_relative_global": [
+          0.09222961573694219,
+          0.16424897904382404
+        ],
+        "gain_relative_global": 0.12798105490070802,
+        "label_source": "photo"
+      },
+      {
+        "absolute_MSE_gain": 0.001058405176144275,
+        "block": "modern_climate",
+        "cohort": "include_generic_flower_50",
+        "fixed_loss_range_relative_global": [
+          0.2630549658607216,
+          0.2993893923384162
+        ],
+        "gain_relative_global": 0.2811578165469931,
+        "label_source": "photo"
+      },
+      {
+        "absolute_MSE_gain": 0.0005260061037957428,
+        "block": "vegetation",
+        "cohort": "include_generic_flower_50",
+        "fixed_loss_range_relative_global": [
+          0.12221990967675984,
+          0.15776755028628783
+        ],
+        "gain_relative_global": 0.13972978493204435,
+        "label_source": "photo"
+      },
+      {
+        "absolute_MSE_gain": -0.0004818750971752084,
+        "block": "historical_climate",
+        "cohort": "include_generic_flower_50",
+        "fixed_loss_range_relative_global": [
+          -0.19970734145004,
+          -0.06039066248995232
+        ],
+        "gain_relative_global": -0.1280066965126818,
+        "label_source": "photo"
+      },
+      {
+        "absolute_MSE_gain": 0.00103354604753636,
+        "block": "genus",
+        "cohort": "include_generic_flower_50",
+        "fixed_loss_range_relative_global": [
+          0.19408724152017978,
+          0.2597689754429978
+        ],
+        "gain_relative_global": 0.22630581528811122,
+        "label_source": "external"
+      },
+      {
+        "absolute_MSE_gain": 0.0016011666086384452,
+        "block": "modern_climate",
+        "cohort": "include_generic_flower_50",
+        "fixed_loss_range_relative_global": [
+          0.30540680691703,
+          0.3960695126138071
+        ],
+        "gain_relative_global": 0.35059232788297795,
+        "label_source": "external"
+      },
+      {
+        "absolute_MSE_gain": -0.0002274572461270453,
+        "block": "vegetation",
+        "cohort": "include_generic_flower_50",
+        "fixed_loss_range_relative_global": [
+          -0.09309883347417222,
+          -0.007207595733621882
+        ],
+        "gain_relative_global": -0.04980416465301095,
+        "label_source": "external"
+      },
+      {
+        "absolute_MSE_gain": -0.0030350193577043253,
+        "block": "historical_climate",
+        "cohort": "include_generic_flower_50",
+        "fixed_loss_range_relative_global": [
+          -0.8320228857489267,
+          -0.5088272723728556
+        ],
+        "gain_relative_global": -0.6645495203602082,
+        "label_source": "external"
+      }
+    ],
+    "source_labels_changed": false,
+    "status": "COMPLETE_BHL_ENVIRONMENT_TRANSFER",
+    "pooled": [
+      {
+        "cell_mse": 0.005632037693476934,
+        "centered_mse": 0.003449416331069264,
+        "chromatic_mse": 0.004921936280066876,
+        "cohort": "explicit_perianth_20",
+        "label_source": "photo",
+        "mask": 0,
+        "mean_error_mse": 0.0021826213624076703,
+        "species_logloss": 1.061941238384339,
+        "white_mse": 0.00776234193370711
+      },
+      {
+        "cell_mse": 0.004895366722685884,
+        "centered_mse": 0.0032642437634705043,
+        "chromatic_mse": 0.003973998102093553,
+        "cohort": "explicit_perianth_20",
+        "label_source": "photo",
+        "mask": 1,
+        "mean_error_mse": 0.001631122959215379,
+        "species_logloss": 0.9741713745379953,
+        "white_mse": 0.007659472584462879
+      },
+      {
+        "cell_mse": 0.005521642076958233,
+        "centered_mse": 0.003168474891085069,
+        "chromatic_mse": 0.004902253190629262,
+        "cohort": "explicit_perianth_20",
+        "label_source": "photo",
+        "mask": 2,
+        "mean_error_mse": 0.0023531671858731617,
+        "species_logloss": 1.0579664336742076,
+        "white_mse": 0.007379808735945148
+      },
+      {
+        "cell_mse": 0.004551899517617789,
+        "centered_mse": 0.0029592809763576643,
+        "chromatic_mse": 0.0037368760916048284,
+        "cohort": "explicit_perianth_20",
+        "label_source": "photo",
+        "mask": 3,
+        "mean_error_mse": 0.0015926185412601219,
+        "species_logloss": 0.9691896817237127,
+        "white_mse": 0.006996969795656667
+      },
+      {
+        "cell_mse": 0.004842167594668607,
+        "centered_mse": 0.00300773436830455,
+        "chromatic_mse": 0.004200186569146977,
+        "cohort": "explicit_perianth_20",
+        "label_source": "photo",
+        "mask": 4,
+        "mean_error_mse": 0.0018344332263640578,
+        "species_logloss": 1.0576451218026859,
+        "white_mse": 0.006768110671233498
+      },
+      {
+        "cell_mse": 0.004225373562483129,
+        "centered_mse": 0.0028554564852807498,
+        "chromatic_mse": 0.0033597308763726776,
+        "cohort": "explicit_perianth_20",
+        "label_source": "photo",
+        "mask": 5,
+        "mean_error_mse": 0.0013699170772023795,
+        "species_logloss": 0.9707092964705536,
+        "white_mse": 0.006822301620814482
+      },
+      {
+        "cell_mse": 0.005366243865045723,
+        "centered_mse": 0.003114442613540651,
+        "chromatic_mse": 0.004717949708082766,
+        "cohort": "explicit_perianth_20",
+        "label_source": "photo",
+        "mask": 6,
+        "mean_error_mse": 0.002251801251505072,
+        "species_logloss": 1.0606493645914215,
+        "white_mse": 0.007311126335934595
+      },
+      {
+        "cell_mse": 0.004315159022067371,
+        "centered_mse": 0.0028382158476289677,
+        "chromatic_mse": 0.003497794484152558,
+        "cohort": "explicit_perianth_20",
+        "label_source": "photo",
+        "mask": 7,
+        "mean_error_mse": 0.0014769431744384041,
+        "species_logloss": 0.9721255241555155,
+        "white_mse": 0.006767252635811812
+      },
+      {
+        "cell_mse": 0.008685814748131647,
+        "centered_mse": 0.004491938092645381,
+        "chromatic_mse": 0.008075636372483748,
+        "cohort": "explicit_perianth_20",
+        "label_source": "photo",
+        "mask": 8,
+        "mean_error_mse": 0.004193876655486264,
+        "species_logloss": 1.085430597222323,
+        "white_mse": 0.010516349875075338
+      },
+      {
+        "cell_mse": 0.005831096651487124,
+        "centered_mse": 0.003590506760324986,
+        "chromatic_mse": 0.004848300872550331,
+        "cohort": "explicit_perianth_20",
+        "label_source": "photo",
+        "mask": 9,
+        "mean_error_mse": 0.0022405898911621353,
+        "species_logloss": 0.986539629405292,
+        "white_mse": 0.0087794839882975
+      },
+      {
+        "cell_mse": 0.008354315665045976,
+        "centered_mse": 0.004471615761651541,
+        "chromatic_mse": 0.006852581184915809,
+        "cohort": "explicit_perianth_20",
+        "label_source": "photo",
+        "mask": 10,
+        "mean_error_mse": 0.0038826999033944425,
+        "species_logloss": 1.0826997070940667,
+        "white_mse": 0.012859519105436474
+      },
+      {
+        "cell_mse": 0.005280914632379141,
+        "centered_mse": 0.0034149603080269207,
+        "chromatic_mse": 0.0038868571944747823,
+        "cohort": "explicit_perianth_20",
+        "label_source": "photo",
+        "mask": 11,
+        "mean_error_mse": 0.0018659543243522189,
+        "species_logloss": 0.9801286108252529,
+        "white_mse": 0.009463086946092217
+      },
+      {
+        "cell_mse": 0.007311999880284204,
+        "centered_mse": 0.004010394391321278,
+        "chromatic_mse": 0.006893842266663107,
+        "cohort": "explicit_perianth_20",
+        "label_source": "photo",
+        "mask": 12,
+        "mean_error_mse": 0.003301605488962926,
+        "species_logloss": 1.0744150586179742,
+        "white_mse": 0.008566472721147493
+      },
+      {
+        "cell_mse": 0.004616267772430443,
+        "centered_mse": 0.0030523317032714087,
+        "chromatic_mse": 0.003842736394764606,
+        "cohort": "explicit_perianth_20",
+        "label_source": "photo",
+        "mask": 13,
+        "mean_error_mse": 0.0015639360691590343,
+        "species_logloss": 0.9766461342206276,
+        "white_mse": 0.006936861905427952
+      },
+      {
+        "cell_mse": 0.009354922673484216,
+        "centered_mse": 0.005031443694201649,
+        "chromatic_mse": 0.007049577016187579,
+        "cohort": "explicit_perianth_20",
+        "label_source": "photo",
+        "mask": 14,
+        "mean_error_mse": 0.00432347897928257,
+        "species_logloss": 1.0863010778698998,
+        "white_mse": 0.016270959645374127
+      },
+      {
+        "cell_mse": 0.0056566219579130845,
+        "centered_mse": 0.003616262794749022,
+        "chromatic_mse": 0.0038910787159086146,
+        "cohort": "explicit_perianth_20",
+        "label_source": "photo",
+        "mask": 15,
+        "mean_error_mse": 0.0020403591631640624,
+        "species_logloss": 0.982716556266146,
+        "white_mse": 0.010953251683926498
+      },
+      {
+        "cell_mse": 0.0057488003087828084,
+        "centered_mse": 0.004274269048468337,
+        "chromatic_mse": 0.005326204091574598,
+        "cohort": "explicit_perianth_20",
+        "label_source": "external",
+        "mask": 0,
+        "mean_error_mse": 0.0014745312603144701,
+        "species_logloss": 1.342518049673186,
+        "white_mse": 0.007016588960407437
+      },
+      {
+        "cell_mse": 0.004848881056179369,
+        "centered_mse": 0.0038639607473196537,
+        "chromatic_mse": 0.004449779856651056,
+        "cohort": "explicit_perianth_20",
+        "label_source": "external",
+        "mask": 1,
+        "mean_error_mse": 0.0009849203088597158,
+        "species_logloss": 1.2128130231982377,
+        "white_mse": 0.00604618465476431
+      },
+      {
+        "cell_mse": 0.007342034571767876,
+        "centered_mse": 0.004618375003865185,
+        "chromatic_mse": 0.007307966346784073,
+        "cohort": "explicit_perianth_20",
+        "label_source": "external",
+        "mask": 2,
+        "mean_error_mse": 0.0027236595679026926,
+        "species_logloss": 1.343688132841081,
+        "white_mse": 0.007444239246719285
+      },
+      {
+        "cell_mse": 0.00587264371374696,
+        "centered_mse": 0.003933306061470353,
+        "chromatic_mse": 0.005799073297814551,
+        "cohort": "explicit_perianth_20",
+        "label_source": "external",
+        "mask": 3,
+        "mean_error_mse": 0.0019393376522766068,
+        "species_logloss": 1.2116517582478272,
+        "white_mse": 0.006093354961544185
+      },
+      {
+        "cell_mse": 0.0061482362756458365,
+        "centered_mse": 0.004323268316908786,
+        "chromatic_mse": 0.005530966443228053,
+        "cohort": "explicit_perianth_20",
+        "label_source": "external",
+        "mask": 4,
+        "mean_error_mse": 0.0018249679587370518,
+        "species_logloss": 1.346272641031542,
+        "white_mse": 0.008000045772899183
+      },
+      {
+        "cell_mse": 0.005331415895476373,
+        "centered_mse": 0.003890314693751031,
+        "chromatic_mse": 0.004832167192371715,
+        "cohort": "explicit_perianth_20",
+        "label_source": "external",
+        "mask": 5,
+        "mean_error_mse": 0.0014411012017253395,
+        "species_logloss": 1.2173720172694251,
+        "white_mse": 0.006829162004790342
+      },
+      {
+        "cell_mse": 0.007770419238783313,
+        "centered_mse": 0.004946305944072592,
+        "chromatic_mse": 0.007366163708644804,
+        "cohort": "explicit_perianth_20",
+        "label_source": "external",
+        "mask": 6,
+        "mean_error_mse": 0.002824113294710722,
+        "species_logloss": 1.353696886620176,
+        "white_mse": 0.008983185829198841
+      },
+      {
+        "cell_mse": 0.006395264849039502,
+        "centered_mse": 0.004246947731379881,
+        "chromatic_mse": 0.006027487297920474,
+        "cohort": "explicit_perianth_20",
+        "label_source": "external",
+        "mask": 7,
+        "mean_error_mse": 0.0021483171176596206,
+        "species_logloss": 1.2229956238323456,
+        "white_mse": 0.007498597502396584
+      },
+      {
+        "cell_mse": 0.009876224821535915,
+        "centered_mse": 0.0052449736737695376,
+        "chromatic_mse": 0.008568371493565312,
+        "cohort": "explicit_perianth_20",
+        "label_source": "external",
+        "mask": 8,
+        "mean_error_mse": 0.0046312511477663715,
+        "species_logloss": 1.3530900790804978,
+        "white_mse": 0.013799784805447725
+      },
+      {
+        "cell_mse": 0.00715965295317189,
+        "centered_mse": 0.004434990283406014,
+        "chromatic_mse": 0.006146756352067557,
+        "cohort": "explicit_perianth_20",
+        "label_source": "external",
+        "mask": 9,
+        "mean_error_mse": 0.0027246626697658783,
+        "species_logloss": 1.2183171004056736,
+        "white_mse": 0.010198342756484884
+      },
+      {
+        "cell_mse": 0.007224817684475292,
+        "centered_mse": 0.00502936114049725,
+        "chromatic_mse": 0.006377907002226143,
+        "cohort": "explicit_perianth_20",
+        "label_source": "external",
+        "mask": 10,
+        "mean_error_mse": 0.0021954565439780468,
+        "species_logloss": 1.3474221030753513,
+        "white_mse": 0.00976554973122274
+      },
+      {
+        "cell_mse": 0.005641902391018744,
+        "centered_mse": 0.004190810299010165,
+        "chromatic_mse": 0.005186314607927609,
+        "cohort": "explicit_perianth_20",
+        "label_source": "external",
+        "mask": 11,
+        "mean_error_mse": 0.0014510920920085804,
+        "species_logloss": 1.214003941788161,
+        "white_mse": 0.007008665740292152
+      },
+      {
+        "cell_mse": 0.010037564332441302,
+        "centered_mse": 0.0054718111190929794,
+        "chromatic_mse": 0.009520737566319722,
+        "cohort": "explicit_perianth_20",
+        "label_source": "external",
+        "mask": 12,
+        "mean_error_mse": 0.004565753213348328,
+        "species_logloss": 1.3558480241119648,
+        "white_mse": 0.011588044630806043
+      },
+      {
+        "cell_mse": 0.006523995156980455,
+        "centered_mse": 0.004255722517169773,
+        "chromatic_mse": 0.00626292047122968,
+        "cohort": "explicit_perianth_20",
+        "label_source": "external",
+        "mask": 13,
+        "mean_error_mse": 0.002268272639810682,
+        "species_logloss": 1.2191408832680635,
+        "white_mse": 0.0073072192142327845
+      },
+      {
+        "cell_mse": 0.00837332656953239,
+        "centered_mse": 0.005437541816203055,
+        "chromatic_mse": 0.007488571242262579,
+        "cohort": "explicit_perianth_20",
+        "label_source": "external",
+        "mask": 14,
+        "mean_error_mse": 0.0029357847533293298,
+        "species_logloss": 1.3579719495073967,
+        "white_mse": 0.011027592551341819
+      },
+      {
+        "cell_mse": 0.005990013646079021,
+        "centered_mse": 0.004269833098347803,
+        "chromatic_mse": 0.00564798019258488,
+        "cohort": "explicit_perianth_20",
+        "label_source": "external",
+        "mask": 15,
+        "mean_error_mse": 0.0017201805477312171,
+        "species_logloss": 1.2225059837046166,
+        "white_mse": 0.007016114006561442
+      },
+      {
+        "cell_mse": 0.003774406873537306,
+        "centered_mse": 0.001795813173560113,
+        "chromatic_mse": 0.0034809649733283515,
+        "cohort": "explicit_perianth_50",
+        "label_source": "photo",
+        "mask": 0,
+        "mean_error_mse": 0.0019785936999771945,
+        "species_logloss": 1.0651981414909657,
+        "white_mse": 0.004654732574164171
+      },
+      {
+        "cell_mse": 0.0034828186888023007,
+        "centered_mse": 0.001799897557500119,
+        "chromatic_mse": 0.002895508853724116,
+        "cohort": "explicit_perianth_50",
+        "label_source": "photo",
+        "mask": 1,
+        "mean_error_mse": 0.001682921131302182,
+        "species_logloss": 0.9750223501558019,
+        "white_mse": 0.005244748194036853
+      },
+      {
+        "cell_mse": 0.0035665520824322097,
+        "centered_mse": 0.0014626538144311063,
+        "chromatic_mse": 0.003487628174857725,
+        "cohort": "explicit_perianth_50",
+        "label_source": "photo",
+        "mask": 2,
+        "mean_error_mse": 0.0021038982680011034,
+        "species_logloss": 1.0597199757043527,
+        "white_mse": 0.0038033238051556617
+      },
+      {
+        "cell_mse": 0.00306747256754692,
+        "centered_mse": 0.0014717669975938762,
+        "chromatic_mse": 0.002709502455897074,
+        "cohort": "explicit_perianth_50",
+        "label_source": "photo",
+        "mask": 3,
+        "mean_error_mse": 0.0015957055699530427,
+        "species_logloss": 0.9680913290602307,
+        "white_mse": 0.004141382902496457
+      },
+      {
+        "cell_mse": 0.0033903490156428607,
+        "centered_mse": 0.00156009481455052,
+        "chromatic_mse": 0.00319762743780797,
+        "cohort": "explicit_perianth_50",
+        "label_source": "photo",
+        "mask": 4,
+        "mean_error_mse": 0.0018302542010923415,
+        "species_logloss": 1.0579198775059506,
+        "white_mse": 0.003968513749147532
+      },
+      {
+        "cell_mse": 0.003031504214378594,
+        "centered_mse": 0.0015481363794447225,
+        "chromatic_mse": 0.002561420642567995,
+        "cohort": "explicit_perianth_50",
+        "label_source": "photo",
+        "mask": 5,
+        "mean_error_mse": 0.001483367834933872,
+        "species_logloss": 0.968038570393694,
+        "white_mse": 0.00444175492981039
+      },
+      {
+        "cell_mse": 0.0036799700752648554,
+        "centered_mse": 0.001519697327144558,
+        "chromatic_mse": 0.003557288115737882,
+        "cohort": "explicit_perianth_50",
+        "label_source": "photo",
+        "mask": 6,
+        "mean_error_mse": 0.0021602727481202975,
+        "species_logloss": 1.0615661118694302,
+        "white_mse": 0.004048015953845775
+      },
+      {
+        "cell_mse": 0.0030867264929525496,
+        "centered_mse": 0.0014974344329562886,
+        "chromatic_mse": 0.0026794016464376964,
+        "cohort": "explicit_perianth_50",
+        "label_source": "photo",
+        "mask": 7,
+        "mean_error_mse": 0.0015892920599962616,
+        "species_logloss": 0.9698455167317395,
+        "white_mse": 0.004308701032497109
+      },
+      {
+        "cell_mse": 0.005431804321053555,
+        "centered_mse": 0.0023196325503884395,
+        "chromatic_mse": 0.005265757950619171,
+        "cohort": "explicit_perianth_50",
+        "label_source": "photo",
+        "mask": 8,
+        "mean_error_mse": 0.003112171770665119,
+        "species_logloss": 1.0897451176670625,
+        "white_mse": 0.00592994343235671
+      },
+      {
+        "cell_mse": 0.0036770927493562323,
+        "centered_mse": 0.001855163462128921,
+        "chromatic_mse": 0.0032455343804063353,
+        "cohort": "explicit_perianth_50",
+        "label_source": "photo",
+        "mask": 9,
+        "mean_error_mse": 0.0018219292872273126,
+        "species_logloss": 0.9873153727738888,
+        "white_mse": 0.004971767856205923
+      },
+      {
+        "cell_mse": 0.005941405863535226,
+        "centered_mse": 0.0027314593578680276,
+        "chromatic_mse": 0.004490690311507966,
+        "cohort": "explicit_perianth_50",
+        "label_source": "photo",
+        "mask": 10,
+        "mean_error_mse": 0.0032099465056672004,
+        "species_logloss": 1.0857898674844373,
+        "white_mse": 0.010293552519617007
+      },
+      {
+        "cell_mse": 0.003684676970410529,
+        "centered_mse": 0.001987871767980029,
+        "chromatic_mse": 0.0026183168187380148,
+        "cohort": "explicit_perianth_50",
+        "label_source": "photo",
+        "mask": 11,
+        "mean_error_mse": 0.0016968052024305003,
+        "species_logloss": 0.9794009953552807,
+        "white_mse": 0.006883757425428071
+      },
+      {
+        "cell_mse": 0.0045120999917025685,
+        "centered_mse": 0.0020815475491017693,
+        "chromatic_mse": 0.004613362235573044,
+        "cohort": "explicit_perianth_50",
+        "label_source": "photo",
+        "mask": 12,
+        "mean_error_mse": 0.002430552442600798,
+        "species_logloss": 1.0757851963326708,
+        "white_mse": 0.004208313260091143
+      },
+      {
+        "cell_mse": 0.002800183977077782,
+        "centered_mse": 0.0014992838949354236,
+        "chromatic_mse": 0.0026339351017198843,
+        "cohort": "explicit_perianth_50",
+        "label_source": "photo",
+        "mask": 13,
+        "mean_error_mse": 0.0013009000821423567,
+        "species_logloss": 0.9741830358712775,
+        "white_mse": 0.0032989306031514743
+      },
+      {
+        "cell_mse": 0.007998424441109386,
+        "centered_mse": 0.003888608330760288,
+        "chromatic_mse": 0.005388218873418876,
+        "cohort": "explicit_perianth_50",
+        "label_source": "photo",
+        "mask": 14,
+        "mean_error_mse": 0.0041098161103490976,
+        "species_logloss": 1.0888484126001914,
+        "white_mse": 0.01582904114418091
+      },
+      {
+        "cell_mse": 0.00492912551927494,
+        "centered_mse": 0.00272557212930512,
+        "chromatic_mse": 0.003221504372668019,
+        "cohort": "explicit_perianth_50",
+        "label_source": "photo",
+        "mask": 15,
+        "mean_error_mse": 0.002203553389969822,
+        "species_logloss": 0.9809938808988953,
+        "white_mse": 0.010051988959095707
+      },
+      {
+        "cell_mse": 0.0028437260260400026,
+        "centered_mse": 0.0017075875838077894,
+        "chromatic_mse": 0.0026117200251956855,
+        "cohort": "explicit_perianth_50",
+        "label_source": "external",
+        "mask": 0,
+        "mean_error_mse": 0.0011361384422322132,
+        "species_logloss": 1.3428251770506305,
+        "white_mse": 0.0035397440285729535
+      },
+      {
+        "cell_mse": 0.0024387028091377556,
+        "centered_mse": 0.0015937406186614866,
+        "chromatic_mse": 0.0022559398310179417,
+        "cohort": "explicit_perianth_50",
+        "label_source": "external",
+        "mask": 1,
+        "mean_error_mse": 0.0008449621904762691,
+        "species_logloss": 1.2136785630949793,
+        "white_mse": 0.0029869917434971974
+      },
+      {
+        "cell_mse": 0.003980754812414293,
+        "centered_mse": 0.0020974225953811453,
+        "chromatic_mse": 0.004177042843275799,
+        "cohort": "explicit_perianth_50",
+        "label_source": "external",
+        "mask": 2,
+        "mean_error_mse": 0.0018833322170331488,
+        "species_logloss": 1.3426430695871139,
+        "white_mse": 0.0033918907198297785
+      },
+      {
+        "cell_mse": 0.003283599915372849,
+        "centered_mse": 0.0017061015496639437,
+        "chromatic_mse": 0.0034848868952118144,
+        "cohort": "explicit_perianth_50",
+        "label_source": "external",
+        "mask": 3,
+        "mean_error_mse": 0.0015774983657089053,
+        "species_logloss": 1.2112079878556508,
+        "white_mse": 0.002679738975855954
+      },
+      {
+        "cell_mse": 0.0036540218068377827,
+        "centered_mse": 0.002141578795844366,
+        "chromatic_mse": 0.0033210593382554288,
+        "cohort": "explicit_perianth_50",
+        "label_source": "external",
+        "mask": 4,
+        "mean_error_mse": 0.0015124430109934165,
+        "species_logloss": 1.345236763077901,
+        "white_mse": 0.004652909212584844
+      },
+      {
+        "cell_mse": 0.0031498000930770824,
+        "centered_mse": 0.00186617713515173,
+        "chromatic_mse": 0.0029663076998302654,
+        "cohort": "explicit_perianth_50",
+        "label_source": "external",
+        "mask": 5,
+        "mean_error_mse": 0.001283622957925353,
+        "species_logloss": 1.216950322967021,
+        "white_mse": 0.003700277272817534
+      },
+      {
+        "cell_mse": 0.004536729677062057,
+        "centered_mse": 0.0025121077169378567,
+        "chromatic_mse": 0.0044451609518877805,
+        "cohort": "explicit_perianth_50",
+        "label_source": "external",
+        "mask": 6,
+        "mean_error_mse": 0.0020246219601242,
+        "species_logloss": 1.3527483688290634,
+        "white_mse": 0.004811435852584891
+      },
+      {
+        "cell_mse": 0.003975644457609926,
+        "centered_mse": 0.002120757466208791,
+        "chromatic_mse": 0.003954863040988923,
+        "cohort": "explicit_perianth_50",
+        "label_source": "external",
+        "mask": 7,
+        "mean_error_mse": 0.001854886991401132,
+        "species_logloss": 1.2227098743076452,
+        "white_mse": 0.0040379887074729354
+      },
+      {
+        "cell_mse": 0.0071721888813275686,
+        "centered_mse": 0.0029885344433547793,
+        "chromatic_mse": 0.006061229234593714,
+        "cohort": "explicit_perianth_50",
+        "label_source": "external",
+        "mask": 8,
+        "mean_error_mse": 0.004183654437972789,
+        "species_logloss": 1.354035946809454,
+        "white_mse": 0.01050506782152913
+      },
+      {
+        "cell_mse": 0.004889596084078409,
+        "centered_mse": 0.0021992911598284963,
+        "chromatic_mse": 0.004127462984217431,
+        "cohort": "explicit_perianth_50",
+        "label_source": "external",
+        "mask": 9,
+        "mean_error_mse": 0.0026903049242499137,
+        "species_logloss": 1.2191567076723295,
+        "white_mse": 0.007175995383661342
+      },
+      {
+        "cell_mse": 0.0037571577419697293,
+        "centered_mse": 0.0024947305916040016,
+        "chromatic_mse": 0.003400051376599879,
+        "cohort": "explicit_perianth_50",
+        "label_source": "external",
+        "mask": 10,
+        "mean_error_mse": 0.0012624271503657262,
+        "species_logloss": 1.3468615408735043,
+        "white_mse": 0.004828476838079278
+      },
+      {
+        "cell_mse": 0.0028695638171736403,
+        "centered_mse": 0.0018366408941182777,
+        "chromatic_mse": 0.0028664338268910875,
+        "cohort": "explicit_perianth_50",
+        "label_source": "external",
+        "mask": 11,
+        "mean_error_mse": 0.0010329229230553623,
+        "species_logloss": 1.213732772254215,
+        "white_mse": 0.0028789537880212976
+      },
+      {
+        "cell_mse": 0.00752291103625792,
+        "centered_mse": 0.0035274250116959947,
+        "chromatic_mse": 0.007395096491406609,
+        "cohort": "explicit_perianth_50",
+        "label_source": "external",
+        "mask": 12,
+        "mean_error_mse": 0.003995486024561926,
+        "species_logloss": 1.3552804376628458,
+        "white_mse": 0.007906354670811853
+      },
+      {
+        "cell_mse": 0.004382072137415451,
+        "centered_mse": 0.0022101724878477967,
+        "chromatic_mse": 0.004515618518427173,
+        "cohort": "explicit_perianth_50",
+        "label_source": "external",
+        "mask": 13,
+        "mean_error_mse": 0.002171899649567655,
+        "species_logloss": 1.218512711869127,
+        "white_mse": 0.00398143299438029
+      },
+      {
+        "cell_mse": 0.0050707789995839934,
+        "centered_mse": 0.003195074685509684,
+        "chromatic_mse": 0.004580201406737274,
+        "cohort": "explicit_perianth_50",
+        "label_source": "external",
+        "mask": 14,
+        "mean_error_mse": 0.0018757043140743108,
+        "species_logloss": 1.3574088264078643,
+        "white_mse": 0.006542511778124153
+      },
+      {
+        "cell_mse": 0.0035072123639063022,
+        "centered_mse": 0.0021177527747716102,
+        "chromatic_mse": 0.0035342700629797962,
+        "cohort": "explicit_perianth_50",
+        "label_source": "external",
+        "mask": 15,
+        "mean_error_mse": 0.001389459589134691,
+        "species_logloss": 1.2221483284018602,
+        "white_mse": 0.0034260392666858185
+      },
+      {
+        "cell_mse": 0.005778575545167375,
+        "centered_mse": 0.0037156058301081544,
+        "chromatic_mse": 0.004981455353829325,
+        "cohort": "include_generic_flower_20",
+        "label_source": "photo",
+        "mask": 0,
+        "mean_error_mse": 0.002062969715059219,
+        "species_logloss": 1.045524171469565,
+        "white_mse": 0.008169936119181525
+      },
+      {
+        "cell_mse": 0.005203073441865681,
+        "centered_mse": 0.003436273649332833,
+        "chromatic_mse": 0.004358113009590652,
+        "cohort": "include_generic_flower_20",
+        "label_source": "photo",
+        "mask": 1,
+        "mean_error_mse": 0.0017667997925328483,
+        "species_logloss": 0.9692051563070919,
+        "white_mse": 0.00773795473869077
+      },
+      {
+        "cell_mse": 0.003956238204980323,
+        "centered_mse": 0.002722166207783932,
+        "chromatic_mse": 0.0035345865439965797,
+        "cohort": "include_generic_flower_20",
+        "label_source": "photo",
+        "mask": 2,
+        "mean_error_mse": 0.001234071997196392,
+        "species_logloss": 1.039868436279321,
+        "white_mse": 0.005221193187931552
+      },
+      {
+        "cell_mse": 0.0036820241596466573,
+        "centered_mse": 0.0026356044294470462,
+        "chromatic_mse": 0.0031032712831600725,
+        "cohort": "include_generic_flower_20",
+        "label_source": "photo",
+        "mask": 3,
+        "mean_error_mse": 0.0010464197301996107,
+        "species_logloss": 0.9633159749712329,
+        "white_mse": 0.00541828278910641
+      },
+      {
+        "cell_mse": 0.00417068074562234,
+        "centered_mse": 0.0029185018572147627,
+        "chromatic_mse": 0.0035444731201903384,
+        "cohort": "include_generic_flower_20",
+        "label_source": "photo",
+        "mask": 4,
+        "mean_error_mse": 0.0012521788884075763,
+        "species_logloss": 1.0390077873403316,
+        "white_mse": 0.006049303621918346
+      },
+      {
+        "cell_mse": 0.003834701750384642,
+        "centered_mse": 0.0027529226462443914,
+        "chromatic_mse": 0.003146438507736303,
+        "cohort": "include_generic_flower_20",
+        "label_source": "photo",
+        "mask": 5,
+        "mean_error_mse": 0.0010817791041402506,
+        "species_logloss": 0.9638472874625869,
+        "white_mse": 0.005899491478329657
+      },
+      {
+        "cell_mse": 0.00370775585341,
+        "centered_mse": 0.002667517838589671,
+        "chromatic_mse": 0.0032430974420104286,
+        "cohort": "include_generic_flower_20",
+        "label_source": "photo",
+        "mask": 6,
+        "mean_error_mse": 0.0010402380148203287,
+        "species_logloss": 1.0402526291077099,
+        "white_mse": 0.005101731087608716
+      },
+      {
+        "cell_mse": 0.0034340870539604396,
+        "centered_mse": 0.002572677790542792,
+        "chromatic_mse": 0.0028550620604019744,
+        "cohort": "include_generic_flower_20",
+        "label_source": "photo",
+        "mask": 7,
+        "mean_error_mse": 0.0008614092634176479,
+        "species_logloss": 0.9638387947179445,
+        "white_mse": 0.005171162034635834
+      },
+      {
+        "cell_mse": 0.006364157163896425,
+        "centered_mse": 0.004280312193682532,
+        "chromatic_mse": 0.004886528863430493,
+        "cohort": "include_generic_flower_20",
+        "label_source": "photo",
+        "mask": 8,
+        "mean_error_mse": 0.0020838449702138915,
+        "species_logloss": 1.054783197121984,
+        "white_mse": 0.010797042065294216
+      },
+      {
+        "cell_mse": 0.005574770494031551,
+        "centered_mse": 0.0037115301827790464,
+        "chromatic_mse": 0.004196414575409063,
+        "cohort": "include_generic_flower_20",
+        "label_source": "photo",
+        "mask": 9,
+        "mean_error_mse": 0.0018632403112525012,
+        "species_logloss": 0.9753464839031382,
+        "white_mse": 0.009709838249899011
+      },
+      {
+        "cell_mse": 0.004466323056010607,
+        "centered_mse": 0.003266481433516741,
+        "chromatic_mse": 0.0036940932001255974,
+        "cohort": "include_generic_flower_20",
+        "label_source": "photo",
+        "mask": 10,
+        "mean_error_mse": 0.0011998416224938669,
+        "species_logloss": 1.0473500929903619,
+        "white_mse": 0.006783012623665637
+      },
+      {
+        "cell_mse": 0.0038822650695159206,
+        "centered_mse": 0.0028427247128018575,
+        "chromatic_mse": 0.003175935038111918,
+        "cohort": "include_generic_flower_20",
+        "label_source": "photo",
+        "mask": 11,
+        "mean_error_mse": 0.0010395403567140633,
+        "species_logloss": 0.9677126825283189,
+        "white_mse": 0.006001255163727925
+      },
+      {
+        "cell_mse": 0.005205208871721978,
+        "centered_mse": 0.003620033711530866,
+        "chromatic_mse": 0.004010258285788612,
+        "cohort": "include_generic_flower_20",
+        "label_source": "photo",
+        "mask": 12,
+        "mean_error_mse": 0.0015851751601911118,
+        "species_logloss": 1.0494070492279786,
+        "white_mse": 0.00879006062952208
+      },
+      {
+        "cell_mse": 0.004558274503274131,
+        "centered_mse": 0.0031834352988349673,
+        "chromatic_mse": 0.0034520154657961257,
+        "cohort": "include_generic_flower_20",
+        "label_source": "photo",
+        "mask": 13,
+        "mean_error_mse": 0.0013748392044391625,
+        "species_logloss": 0.9711135925275809,
+        "white_mse": 0.007877051615708145
+      },
+      {
+        "cell_mse": 0.004734940513911995,
+        "centered_mse": 0.0034039866967453254,
+        "chromatic_mse": 0.003698931610702913,
+        "cohort": "include_generic_flower_20",
+        "label_source": "photo",
+        "mask": 14,
+        "mean_error_mse": 0.0013309538171666707,
+        "species_logloss": 1.049967182528837,
+        "white_mse": 0.00784296722353924
+      },
+      {
+        "cell_mse": 0.003812814692244319,
+        "centered_mse": 0.0028004975122844725,
+        "chromatic_mse": 0.0030500035058381157,
+        "cohort": "include_generic_flower_20",
+        "label_source": "photo",
+        "mask": 15,
+        "mean_error_mse": 0.001012317179959847,
+        "species_logloss": 0.9688162503212844,
+        "white_mse": 0.006101248251462927
+      },
+      {
+        "cell_mse": 0.006575084288516646,
+        "centered_mse": 0.0043987239730260775,
+        "chromatic_mse": 0.006017746888406619,
+        "cohort": "include_generic_flower_20",
+        "label_source": "external",
+        "mask": 0,
+        "mean_error_mse": 0.0021763603154905694,
+        "species_logloss": 1.3230647839456096,
+        "white_mse": 0.008247096488846728
+      },
+      {
+        "cell_mse": 0.005746369725681259,
+        "centered_mse": 0.00385588176797541,
+        "chromatic_mse": 0.005145698844806959,
+        "cohort": "include_generic_flower_20",
+        "label_source": "external",
+        "mask": 1,
+        "mean_error_mse": 0.001890487957705849,
+        "species_logloss": 1.1899060629918334,
+        "white_mse": 0.00754838236830416
+      },
+      {
+        "cell_mse": 0.00587238469941789,
+        "centered_mse": 0.004206256300870503,
+        "chromatic_mse": 0.005290564681569836,
+        "cohort": "include_generic_flower_20",
+        "label_source": "external",
+        "mask": 2,
+        "mean_error_mse": 0.001666128398547388,
+        "species_logloss": 1.3179342088252222,
+        "white_mse": 0.007617844752962054
+      },
+      {
+        "cell_mse": 0.004981607194333818,
+        "centered_mse": 0.0035822450634779295,
+        "chromatic_mse": 0.00430992823097826,
+        "cohort": "include_generic_flower_20",
+        "label_source": "external",
+        "mask": 3,
+        "mean_error_mse": 0.00139936213085589,
+        "species_logloss": 1.1843074036137395,
+        "white_mse": 0.006996644084400492
+      },
+      {
+        "cell_mse": 0.005751496109044668,
+        "centered_mse": 0.004162479345879908,
+        "chromatic_mse": 0.004865640716749412,
+        "cohort": "include_generic_flower_20",
+        "label_source": "external",
+        "mask": 4,
+        "mean_error_mse": 0.0015890167631647603,
+        "species_logloss": 1.3195524292971137,
+        "white_mse": 0.008409062285930437
+      },
+      {
+        "cell_mse": 0.005030635526094873,
+        "centered_mse": 0.0036381734580010964,
+        "chromatic_mse": 0.004188403587738977,
+        "cohort": "include_generic_flower_20",
+        "label_source": "external",
+        "mask": 5,
+        "mean_error_mse": 0.0013924620680937766,
+        "species_logloss": 1.1873567045676643,
+        "white_mse": 0.007557331341162561
+      },
+      {
+        "cell_mse": 0.005986801355224764,
+        "centered_mse": 0.004292305205083802,
+        "chromatic_mse": 0.005217757751669989,
+        "cohort": "include_generic_flower_20",
+        "label_source": "external",
+        "mask": 6,
+        "mean_error_mse": 0.0016944961501409617,
+        "species_logloss": 1.3216885088796526,
+        "white_mse": 0.00829393216588909
+      },
+      {
+        "cell_mse": 0.0050654475529558094,
+        "centered_mse": 0.0036782575097968092,
+        "chromatic_mse": 0.004246400637673057,
+        "cohort": "include_generic_flower_20",
+        "label_source": "external",
+        "mask": 7,
+        "mean_error_mse": 0.0013871900431589976,
+        "species_logloss": 1.188524157019133,
+        "white_mse": 0.007522588298804067
+      },
+      {
+        "cell_mse": 0.011135787989245612,
+        "centered_mse": 0.005831981015098993,
+        "chromatic_mse": 0.007608341725063593,
+        "cohort": "include_generic_flower_20",
+        "label_source": "external",
+        "mask": 8,
+        "mean_error_mse": 0.005303806974146622,
+        "species_logloss": 1.3467661700645912,
+        "white_mse": 0.02171812678179167
+      },
+      {
+        "cell_mse": 0.009052202053355263,
+        "centered_mse": 0.004898603118684383,
+        "chromatic_mse": 0.00578906054606846,
+        "cohort": "include_generic_flower_20",
+        "label_source": "external",
+        "mask": 9,
+        "mean_error_mse": 0.004153598934670881,
+        "species_logloss": 1.207871370453526,
+        "white_mse": 0.018841626575215674
+      },
+      {
+        "cell_mse": 0.008057712075661696,
+        "centered_mse": 0.005182066362394524,
+        "chromatic_mse": 0.005527529218476267,
+        "cohort": "include_generic_flower_20",
+        "label_source": "external",
+        "mask": 10,
+        "mean_error_mse": 0.002875645713267174,
+        "species_logloss": 1.3273546537609604,
+        "white_mse": 0.015648260647217985
+      },
+      {
+        "cell_mse": 0.007086826248073298,
+        "centered_mse": 0.004522281905686479,
+        "chromatic_mse": 0.004822414241462764,
+        "cohort": "include_generic_flower_20",
+        "label_source": "external",
+        "mask": 11,
+        "mean_error_mse": 0.00256454434238682,
+        "species_logloss": 1.1930368757415661,
+        "white_mse": 0.013880062267904896
+      },
+      {
+        "cell_mse": 0.01160581694771919,
+        "centered_mse": 0.006243682998130485,
+        "chromatic_mse": 0.008480552492193537,
+        "cohort": "include_generic_flower_20",
+        "label_source": "external",
+        "mask": 12,
+        "mean_error_mse": 0.005362133949588708,
+        "species_logloss": 1.3478647133159132,
+        "white_mse": 0.02098161031429616
+      },
+      {
+        "cell_mse": 0.008967277461455514,
+        "centered_mse": 0.0050346008939058055,
+        "chromatic_mse": 0.005930256749034312,
+        "cohort": "include_generic_flower_20",
+        "label_source": "external",
+        "mask": 13,
+        "mean_error_mse": 0.003932676567549697,
+        "species_logloss": 1.2073595527877021,
+        "white_mse": 0.01807833959871911
+      },
+      {
+        "cell_mse": 0.009414632125041313,
+        "centered_mse": 0.005395625693456809,
+        "chromatic_mse": 0.0069802930596278975,
+        "cohort": "include_generic_flower_20",
+        "label_source": "external",
+        "mask": 14,
+        "mean_error_mse": 0.0040190064315845,
+        "species_logloss": 1.334682611700234,
+        "white_mse": 0.016717649321281558
+      },
+      {
+        "cell_mse": 0.007735586069848389,
+        "centered_mse": 0.004513718186352111,
+        "chromatic_mse": 0.005730056865678384,
+        "cohort": "include_generic_flower_20",
+        "label_source": "external",
+        "mask": 15,
+        "mean_error_mse": 0.003221867883496277,
+        "species_logloss": 1.19782804102664,
+        "white_mse": 0.013752173682358409
+      },
+      {
+        "cell_mse": 0.0037644522536949337,
+        "centered_mse": 0.0018469527849470284,
+        "chromatic_mse": 0.0033772455669889025,
+        "cohort": "include_generic_flower_50",
+        "label_source": "photo",
+        "mask": 0,
+        "mean_error_mse": 0.0019174994687479053,
+        "species_logloss": 1.045524171469565,
+        "white_mse": 0.004926072313813023
+      },
+      {
+        "cell_mse": 0.003468448527441089,
+        "centered_mse": 0.0017680913354631773,
+        "chromatic_mse": 0.003005374817568877,
+        "cohort": "include_generic_flower_50",
+        "label_source": "photo",
+        "mask": 1,
+        "mean_error_mse": 0.0017003571919779114,
+        "species_logloss": 0.9692051563070919,
+        "white_mse": 0.004857669657057723
+      },
+      {
+        "cell_mse": 0.0023111240990472334,
+        "centered_mse": 0.0011630266903027563,
+        "chromatic_mse": 0.002253551903317363,
+        "cohort": "include_generic_flower_50",
+        "label_source": "photo",
+        "mask": 2,
+        "mean_error_mse": 0.001148097408744477,
+        "species_logloss": 1.039868436279321,
+        "white_mse": 0.002483840686236844
+      },
+      {
+        "cell_mse": 0.0021958018381183393,
+        "centered_mse": 0.0011769216527908882,
+        "chromatic_mse": 0.002002053746692994,
+        "cohort": "include_generic_flower_50",
+        "label_source": "photo",
+        "mask": 3,
+        "mean_error_mse": 0.0010188801853274509,
+        "species_logloss": 0.9633159749712329,
+        "white_mse": 0.0027770461123943742
+      },
+      {
+        "cell_mse": 0.0025792771231214345,
+        "centered_mse": 0.0012825669104036574,
+        "chromatic_mse": 0.002290573125313884,
+        "cohort": "include_generic_flower_50",
+        "label_source": "photo",
+        "mask": 4,
+        "mean_error_mse": 0.001296710212717778,
+        "species_logloss": 1.0390077873403316,
+        "white_mse": 0.0034453891165440857
+      },
+      {
+        "cell_mse": 0.0024283508250057617,
+        "centered_mse": 0.0012664671195978308,
+        "chromatic_mse": 0.0020587702949958317,
+        "cohort": "include_generic_flower_50",
+        "label_source": "photo",
+        "mask": 5,
+        "mean_error_mse": 0.00116188370540793,
+        "species_logloss": 0.9638472874625869,
+        "white_mse": 0.0035370924150355506
+      },
+      {
+        "cell_mse": 0.00207977890418323,
+        "centered_mse": 0.0011130150897805933,
+        "chromatic_mse": 0.002029080069999458,
+        "cohort": "include_generic_flower_50",
+        "label_source": "photo",
+        "mask": 6,
+        "mean_error_mse": 0.000966763814402637,
+        "species_logloss": 1.0402526291077099,
+        "white_mse": 0.002231875406734547
+      },
+      {
+        "cell_mse": 0.0019387843513471719,
+        "centered_mse": 0.0011232460039971373,
+        "chromatic_mse": 0.0017823946478792544,
+        "cohort": "include_generic_flower_50",
+        "label_source": "photo",
+        "mask": 7,
+        "mean_error_mse": 0.0008155383473500341,
+        "species_logloss": 0.9638387947179445,
+        "white_mse": 0.002407953461750926
+      },
+      {
+        "cell_mse": 0.004294124688798355,
+        "centered_mse": 0.0023021344277978067,
+        "chromatic_mse": 0.002977499062202043,
+        "cohort": "include_generic_flower_50",
+        "label_source": "photo",
+        "mask": 8,
+        "mean_error_mse": 0.0019919902610005466,
+        "species_logloss": 1.054783197121984,
+        "white_mse": 0.00824400156858729
+      },
+      {
+        "cell_mse": 0.003768058796349808,
+        "centered_mse": 0.0020035950605609984,
+        "chromatic_mse": 0.0026091796522247322,
+        "cohort": "include_generic_flower_50",
+        "label_source": "photo",
+        "mask": 9,
+        "mean_error_mse": 0.0017644637357888096,
+        "species_logloss": 0.9753464839031382,
+        "white_mse": 0.007244696228725035
+      },
+      {
+        "cell_mse": 0.0027631914919176064,
+        "centered_mse": 0.0015871040433440794,
+        "chromatic_mse": 0.0021483054683945893,
+        "cohort": "include_generic_flower_50",
+        "label_source": "photo",
+        "mask": 10,
+        "mean_error_mse": 0.0011760874485735268,
+        "species_logloss": 1.0473500929903619,
+        "white_mse": 0.004607849562486657
+      },
+      {
+        "cell_mse": 0.0022360201090438963,
+        "centered_mse": 0.0013446382785126136,
+        "chromatic_mse": 0.0017993654183439056,
+        "cohort": "include_generic_flower_50",
+        "label_source": "photo",
+        "mask": 11,
+        "mean_error_mse": 0.0008913818305312824,
+        "species_logloss": 0.9677126825283189,
+        "white_mse": 0.0035459841811438684
+      },
+      {
+        "cell_mse": 0.0035692766101603195,
+        "centered_mse": 0.0019508758085199362,
+        "chromatic_mse": 0.0024283406063533514,
+        "cohort": "include_generic_flower_50",
+        "label_source": "photo",
+        "mask": 12,
+        "mean_error_mse": 0.001618400801640383,
+        "species_logloss": 1.0494070492279786,
+        "white_mse": 0.006992084621581222
+      },
+      {
+        "cell_mse": 0.0030457472494502215,
+        "centered_mse": 0.0016912090317465734,
+        "chromatic_mse": 0.0021032595923218037,
+        "cohort": "include_generic_flower_50",
+        "label_source": "photo",
+        "mask": 13,
+        "mean_error_mse": 0.0013545382177036487,
+        "species_logloss": 0.9711135925275809,
+        "white_mse": 0.005873210220835476
+      },
+      {
+        "cell_mse": 0.0031499114736923,
+        "centered_mse": 0.001790723235322862,
+        "chromatic_mse": 0.0022665025249042534,
+        "cohort": "include_generic_flower_50",
+        "label_source": "photo",
+        "mask": 14,
+        "mean_error_mse": 0.0013591882383694371,
+        "species_logloss": 1.049967182528837,
+        "white_mse": 0.005800138320056439
+      },
+      {
+        "cell_mse": 0.0021801375003789,
+        "centered_mse": 0.0013467894161588582,
+        "chromatic_mse": 0.0017163844015389317,
+        "cohort": "include_generic_flower_50",
+        "label_source": "photo",
+        "mask": 15,
+        "mean_error_mse": 0.0008333480842200423,
+        "species_logloss": 0.9688162503212844,
+        "white_mse": 0.003571396796898806
+      },
+      {
+        "cell_mse": 0.00456703265101936,
+        "centered_mse": 0.00230241730443747,
+        "chromatic_mse": 0.004101890173443692,
+        "cohort": "include_generic_flower_50",
+        "label_source": "external",
+        "mask": 0,
+        "mean_error_mse": 0.0022646153465818875,
+        "species_logloss": 1.3230647839456096,
+        "white_mse": 0.005962460083746362
+      },
+      {
+        "cell_mse": 0.0040364926508770155,
+        "centered_mse": 0.0020929096233353226,
+        "chromatic_mse": 0.0036399372085280965,
+        "cohort": "include_generic_flower_50",
+        "label_source": "external",
+        "mask": 1,
+        "mean_error_mse": 0.0019435830275416942,
+        "species_logloss": 1.1899060629918334,
+        "white_mse": 0.005226158977923773
+      },
+      {
+        "cell_mse": 0.003782317252906904,
+        "centered_mse": 0.002403151224247373,
+        "chromatic_mse": 0.003519094372862524,
+        "cohort": "include_generic_flower_50",
+        "label_source": "external",
+        "mask": 2,
+        "mean_error_mse": 0.0013791660286595314,
+        "species_logloss": 1.3179342088252222,
+        "white_mse": 0.004571985893040046
+      },
+      {
+        "cell_mse": 0.0032254810564527614,
+        "centered_mse": 0.0020099901223018268,
+        "chromatic_mse": 0.0029827850433179156,
+        "cohort": "include_generic_flower_50",
+        "label_source": "external",
+        "mask": 3,
+        "mean_error_mse": 0.0012154909341509346,
+        "species_logloss": 1.1843074036137395,
+        "white_mse": 0.0039535690958573
+      },
+      {
+        "cell_mse": 0.004212970380876996,
+        "centered_mse": 0.002418449754140344,
+        "chromatic_mse": 0.003452791407467481,
+        "cohort": "include_generic_flower_50",
+        "label_source": "external",
+        "mask": 4,
+        "mean_error_mse": 0.0017945206267366523,
+        "species_logloss": 1.3195524292971137,
+        "white_mse": 0.00649350730110554
+      },
+      {
+        "cell_mse": 0.003594358291987953,
+        "centered_mse": 0.0020764124073649826,
+        "chromatic_mse": 0.0030044923607193976,
+        "cohort": "include_generic_flower_50",
+        "label_source": "external",
+        "mask": 5,
+        "mean_error_mse": 0.0015179458846229705,
+        "species_logloss": 1.1873567045676643,
+        "white_mse": 0.005363956085793619
+      },
+      {
+        "cell_mse": 0.0038890766630022082,
+        "centered_mse": 0.0024961735294049283,
+        "chromatic_mse": 0.003621166600751151,
+        "cohort": "include_generic_flower_50",
+        "label_source": "external",
+        "mask": 6,
+        "mean_error_mse": 0.0013929031335972793,
+        "species_logloss": 1.3216885088796526,
+        "white_mse": 0.0046928068497553805
+      },
+      {
+        "cell_mse": 0.0032467955273447085,
+        "centered_mse": 0.002052515841374758,
+        "chromatic_mse": 0.0029879883475709434,
+        "cohort": "include_generic_flower_50",
+        "label_source": "external",
+        "mask": 7,
+        "mean_error_mse": 0.0011942796859699502,
+        "species_logloss": 1.188524157019133,
+        "white_mse": 0.004023217066666004
+      },
+      {
+        "cell_mse": 0.008939697480307755,
+        "centered_mse": 0.0037784141158025667,
+        "chromatic_mse": 0.005547098222461879,
+        "cohort": "include_generic_flower_50",
+        "label_source": "external",
+        "mask": 8,
+        "mean_error_mse": 0.005161283364505178,
+        "species_logloss": 1.3467661700645912,
+        "white_mse": 0.01911749525384538
+      },
+      {
+        "cell_mse": 0.0070226202987633095,
+        "centered_mse": 0.003012370075955508,
+        "chromatic_mse": 0.004010835523132793,
+        "cohort": "include_generic_flower_50",
+        "label_source": "external",
+        "mask": 9,
+        "mean_error_mse": 0.004010250222807802,
+        "species_logloss": 1.207871370453526,
+        "white_mse": 0.016057974625654864
+      },
+      {
+        "cell_mse": 0.005276449784588446,
+        "centered_mse": 0.003077254923760958,
+        "chromatic_mse": 0.0032829564959392637,
+        "cohort": "include_generic_flower_50",
+        "label_source": "external",
+        "mask": 10,
+        "mean_error_mse": 0.002199194860827486,
+        "species_logloss": 1.3273546537609604,
+        "white_mse": 0.011256929650535994
+      },
+      {
+        "cell_mse": 0.004534937198464994,
+        "centered_mse": 0.002593639723271773,
+        "chromatic_mse": 0.002918090335653827,
+        "cohort": "include_generic_flower_50",
+        "label_source": "external",
+        "mask": 11,
+        "mean_error_mse": 0.00194129747519322,
+        "species_logloss": 1.1930368757415661,
+        "white_mse": 0.009385477786898496
+      },
+      {
+        "cell_mse": 0.009729108648275111,
+        "centered_mse": 0.004619987367339982,
+        "chromatic_mse": 0.006827592442855534,
+        "cohort": "include_generic_flower_50",
+        "label_source": "external",
+        "mask": 12,
+        "mean_error_mse": 0.0051091212809351305,
+        "species_logloss": 1.3478647133159132,
+        "white_mse": 0.01843365726453384
+      },
+      {
+        "cell_mse": 0.007179387585180443,
+        "centered_mse": 0.003435030163622854,
+        "chromatic_mse": 0.004515360076960843,
+        "cohort": "include_generic_flower_50",
+        "label_source": "external",
+        "mask": 13,
+        "mean_error_mse": 0.0037443574215575933,
+        "species_logloss": 1.2073595527877021,
+        "white_mse": 0.01517147010983924
+      },
+      {
+        "cell_mse": 0.0064564273714246,
+        "centered_mse": 0.0034594776901126115,
+        "chromatic_mse": 0.004774178968181441,
+        "cohort": "include_generic_flower_50",
+        "label_source": "external",
+        "mask": 14,
+        "mean_error_mse": 0.002996949681311987,
+        "species_logloss": 1.334682611700234,
+        "white_mse": 0.011503172581154077
+      },
+      {
+        "cell_mse": 0.005194796598675926,
+        "centered_mse": 0.0026818916115501214,
+        "chromatic_mse": 0.0040250061018969555,
+        "cohort": "include_generic_flower_50",
+        "label_source": "external",
+        "mask": 15,
+        "mean_error_mse": 0.002512904987125804,
+        "species_logloss": 1.19782804102664,
+        "white_mse": 0.008704168089012839
+      }
+    ]
+  }
+}

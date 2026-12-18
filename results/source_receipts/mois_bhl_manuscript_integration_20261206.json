@@ -1,0 +1,254 @@
+{
+  "schema": "mois_manuscript_integration_receipt_v1",
+  "date": "2026-12-06",
+  "timezone": "Asia/Tokyo",
+  "repository": "zuizui0223/mois",
+  "branch": "analysis/mois-global-floral-colour-assembly-null-20261118",
+  "draft_pr_url": "https://github.com/zuizui0223/mois/pull/206",
+  "base_commit": "9a9ce64787fcd56a1d18260b199aed95af9d036c",
+  "base_tree": "cc70d439284e3bece2871d60a04da07497b7215e",
+  "status": "MANUSCRIPT_SI_FIGURE_AND_EXACT_TABLES_INTEGRATED_AND_VERIFIED",
+  "commit_binding": "The containing Git commit binds this receipt to its files. This receipt excludes its own digest to avoid self-reference.",
+  "scope": "Integrate an already completed independent botanical-text comparison; no source analysis or model refit during this revision.",
+  "main_manuscript": "manuscript/MOIS_GEB_ALL_COLOUR_RESEARCH_ARTICLE_v012_20261206.md",
+  "supporting_information": "manuscript/MOIS_GEB_ALL_COLOUR_SUPPORTING_INFORMATION_v012_20261206.md",
+  "figure": "figures/mois_independent_bhl_20261206/FigS13_independent_bhl.pdf",
+  "analysis_workflow_run_url": "https://github.com/zuizui0223/mois/actions/runs/47629252207",
+  "analysis_workflow_commit": "0e95ac32b1fd2a30aff13334b43876db338e6450",
+  "analysis_artifact_id": 15978727419,
+  "analysis_artifact_archive_sha256": "8673a54ea186977b0ec75f35d98fbf7bedf316ee8d61fcb5f961accd177127b2",
+  "botanical_source_doi": "https://doi.org/10.5519/p3dm31kc",
+  "source_inventory": "results/source_receipts/mois_independent_BHL_source_inventory_20261206.json",
+  "aggregate_verification_manifest": "results/mois_independent_bhl_manuscript_20261206/verification_manifest.json",
+  "checks": {
+    "archive_sha256_match": true,
+    "zip_crc_verified": true,
+    "extracted_files_byte_identical": 13,
+    "aggregate_csv_sha256_matches": 12,
+    "derived_output_sha256_matches": 11,
+    "summary_script_sha256_and_python_syntax_verified": true,
+    "pooled_gain_rows_independently_recalculated": 8,
+    "endpoint_growth_ratios_independently_recalculated": 16,
+    "independent_manuscript_audit_numeric_table_rows_checked": 71,
+    "independent_manuscript_audit_numeric_mismatches": 0,
+    "relative_markdown_links_checked": 38,
+    "local_markdown_anchors_checked": 1,
+    "broken_relative_links_or_local_anchors": 0,
+    "figure_visually_inspected": true,
+    "previous_versions_and_frozen_analysis_files_unchanged": [
+      "manuscript/MOIS_GEB_ALL_COLOUR_RESEARCH_ARTICLE_v011_20261205.md",
+      "manuscript/MOIS_GEB_ALL_COLOUR_SUPPORTING_INFORMATION_v010_20261205.md",
+      "scripts/analysis/mois_independent_bhl_matched_turnover_20261206.py",
+      ".github/workflows/mois-independent-bhl-matched-turnover-20261206.yml",
+      "results/source_receipts/mois_independent_BHL_source_inventory_20261206.json"
+    ],
+    "original_bhl_workflow_trigger_files_changed": false
+  },
+  "new_source_analyses": 0,
+  "new_model_fits": 0,
+  "new_permutations": 0,
+  "new_significance_tests": 0,
+  "critical_boundaries": [
+    "Agreement: 1177 names before native filtering; native pool: 1129 source keys and 175115 complete-footprint incidences; eligible evaluation support: 2987 cells.",
+    "BHL prediction withholds target-sector source keys, not jointly all aliases sharing a WCVP accepted taxon. Whether such aliases cross train/test is unmeasured.",
+    "Neither label source is expert-authenticated phenotype truth; the matched cohort is label-selected and recorded memberships are not independently resampled.",
+    "Q-growth ratios are descriptive and use each source's own class frequencies; approximately one does not establish equivalence.",
+    "No botanical-text environmental replication or new source-difference significance test was performed."
+  ],
+  "remaining_submission_gates_reference": "manuscript/MOIS_GEB_ALL_COLOUR_SUPPORTING_INFORMATION_v012_20261206.md#s14--remaining-submission-gates",
+  "submitted": false,
+  "files_excluding_this_receipt": [
+    {
+      "path": "README.md",
+      "bytes": 5810,
+      "sha256": "f19c8c5890d3ea3fe5d1206015c21a32b0d22fd27fabb70009610c89257adccc",
+      "git_blob_sha": "1e923c610c5f5b6026edc449d337bbf3713f2215"
+    },
+    {
+      "path": "docs/MOIS_INDEPENDENT_BHL_MATCHED_TURNOVER_RESULTS_20261206.md",
+      "bytes": 14791,
+      "sha256": "d1196e95ea8cfa816426d6016400ce6a604afd179e356be06d9157a8ff34a596",
+      "git_blob_sha": "449661e514129d1ab45e5bae33703bad75f8f326"
+    },
+    {
+      "path": "figures/mois_independent_bhl_20261206/FigS13_independent_bhl.pdf",
+      "bytes": 34114,
+      "sha256": "67e66435effd39c7caa40604e3209334a1ca8fe3f637b2da86f10ba603ccc15a",
+      "git_blob_sha": "da52616039472b8eb4429f5e271d2ce55b853710"
+    },
+    {
+      "path": "figures/mois_independent_bhl_20261206/FigS13_independent_bhl.png",
+      "bytes": 421316,
+      "sha256": "908cceca02a12fe485bd449205dc0889ea26799689a90652b450f21c8c8fbba6",
+      "git_blob_sha": "b7a718b31a3e71f31d7a8eba8fd7a1c1f8ae270d"
+    },
+    {
+      "path": "figures/mois_independent_bhl_20261206/FigS13_independent_bhl.svg",
+      "bytes": 49034,
+      "sha256": "6baf2ff4078e0f37ad852048664da0cad5cdcca653a51eed82e4f5fbdb9af323",
+      "git_blob_sha": "f03a0ebed94e6821019152efad6d45b92fab7887"
+    },
+    {
+      "path": "figures/mois_independent_bhl_20261206/caption.md",
+      "bytes": 5025,
+      "sha256": "c9e42b704e1f67e3b071578fcfd0912c3851aa079920cfb44e6d336686ef7fc1",
+      "git_blob_sha": "5c31187cef7037465b2a02ded218ec90c502334d"
+    },
+    {
+      "path": "manuscript/MOIS_GEB_ALL_COLOUR_RESEARCH_ARTICLE_v012_20261206.md",
+      "bytes": 56609,
+      "sha256": "53766989cfed5a8d9b6f83ee9ee2958c64ead6fe04788e9ffca39ea4751016b9",
+      "git_blob_sha": "5c23a80ef2b432e4c5717a0a1f102423922bc375"
+    },
+    {
+      "path": "manuscript/MOIS_GEB_ALL_COLOUR_SUPPORTING_INFORMATION_v012_20261206.md",
+      "bytes": 145792,
+      "sha256": "df95ccf708a1edf3127bfde546a3dbc587b64117df45cbb4c8188e65089e6807",
+      "git_blob_sha": "31dfcb6a99daf77985d05765e6a8a92dd994333b"
+    },
+    {
+      "path": "manuscript/README.md",
+      "bytes": 4429,
+      "sha256": "1071b893ffb3fd8f1b84924118f98d6edbe6ce398c833976f8866e5a7ea80942",
+      "git_blob_sha": "0d5360dbb082ab51ccf27868b89fb40f7a64ad74"
+    },
+    {
+      "path": "results/mois_independent_bhl_manuscript_20261206/agreement_summary.csv",
+      "bytes": 546,
+      "sha256": "a270c33509e2919173c215a531b1c75e072f311c798dc1b2fb681fd6fdb89f5c",
+      "git_blob_sha": "0dcc82807527544371706c6e6fa7f962b27d553a"
+    },
+    {
+      "path": "results/mois_independent_bhl_manuscript_20261206/confusion_long.csv",
+      "bytes": 1451,
+      "sha256": "e3e41617927e42cd65b8c7c04037482d4e681c2e6e1e53728f48827b51263bf2",
+      "git_blob_sha": "0d11750aba4048928dd8fd034b4989a7be35117c"
+    },
+    {
+      "path": "results/mois_independent_bhl_manuscript_20261206/growth_comparison.csv",
+      "bytes": 5103,
+      "sha256": "062c9039c640a151f787baa1ca91976a48c1568f08ba0f79caf6e19cd72622ae",
+      "git_blob_sha": "60aaaa290b9adda4ba6f57f2ca076982e2c6611c"
+    },
+    {
+      "path": "results/mois_independent_bhl_manuscript_20261206/pooled_transfer.csv",
+      "bytes": 1013,
+      "sha256": "66585281149727aff18c447b7988d585d548d3fa8237013568e47f3f1275d01c",
+      "git_blob_sha": "40f81b499a7a4ed05f02a50f55f0b0631f627148"
+    },
+    {
+      "path": "results/mois_independent_bhl_manuscript_20261206/sector_transfer.csv",
+      "bytes": 5234,
+      "sha256": "9007413f3fb3e7f99c750279d50416449ba7ff57e39e14d4777812c29f946d02",
+      "git_blob_sha": "020d69658354ca28ca70935b485ff2f4c082aefb"
+    },
+    {
+      "path": "results/mois_independent_bhl_manuscript_20261206/summary.json",
+      "bytes": 80717,
+      "sha256": "21fed6a9ab62b8c0af3da26b0dc6cb258e70591d342ba003a9a2065328aff565",
+      "git_blob_sha": "0957f207b60cf2c7490c76e7c150b8ee1fd9d83d"
+    },
+    {
+      "path": "results/mois_independent_bhl_manuscript_20261206/turnover.csv",
+      "bytes": 15731,
+      "sha256": "bbac5bba3880dfb250505be19c2f8df287c21dd93d9deb73be9fdd0c05fc5baf",
+      "git_blob_sha": "e5898539e5146d196bf4f97ea9dc5c21b8914351"
+    },
+    {
+      "path": "results/mois_independent_bhl_manuscript_20261206/verification_manifest.json",
+      "bytes": 3869,
+      "sha256": "1742b8b1819e867f4433043f6e1baab781c3a9e6c31faaf95fc4b60166e01452",
+      "git_blob_sha": "b29488aeadc7484f2057c2bed33c6c5433d603e6"
+    },
+    {
+      "path": "results/mois_independent_bhl_matched_turnover_20261206/explicit_perianth_20_confusion.csv",
+      "bytes": 138,
+      "sha256": "24be85fbe91125f72cb779bcf7c0b0c463cbd81c3d0705e947c5249969a92863",
+      "git_blob_sha": "4d7a0dfad81cf8d95d89ae246a6d914da8f8f865"
+    },
+    {
+      "path": "results/mois_independent_bhl_matched_turnover_20261206/explicit_perianth_20_transfer.csv",
+      "bytes": 1156,
+      "sha256": "ad8db40bd9aeff310ec2051d7a58e942485b7bfafd53b539f49fa9c9bcb3ff2f",
+      "git_blob_sha": "c0bacf0de28bc65ac78fd81f3b289fd3168e85a6"
+    },
+    {
+      "path": "results/mois_independent_bhl_matched_turnover_20261206/explicit_perianth_20_turnover.csv",
+      "bytes": 3534,
+      "sha256": "3591d00439939a69cd5b2f5464f51a4e2ed3a0ce19a982473896dfec940c6c62",
+      "git_blob_sha": "6f1f3acb180ce443b2a2824f5903ff546f65f3fb"
+    },
+    {
+      "path": "results/mois_independent_bhl_matched_turnover_20261206/explicit_perianth_50_confusion.csv",
+      "bytes": 138,
+      "sha256": "24be85fbe91125f72cb779bcf7c0b0c463cbd81c3d0705e947c5249969a92863",
+      "git_blob_sha": "4d7a0dfad81cf8d95d89ae246a6d914da8f8f865"
+    },
+    {
+      "path": "results/mois_independent_bhl_matched_turnover_20261206/explicit_perianth_50_transfer.csv",
+      "bytes": 985,
+      "sha256": "396e3b0a74e9bf8e5cccd979dee658ac549f494f2bfc13a3316bb258389b7275",
+      "git_blob_sha": "81081b5efe8226f7550186b3d847bbc093ad03f1"
+    },
+    {
+      "path": "results/mois_independent_bhl_matched_turnover_20261206/explicit_perianth_50_turnover.csv",
+      "bytes": 3575,
+      "sha256": "872f96b526228c3020fb3f26432781187012016ece1414140b8e728877c96809",
+      "git_blob_sha": "efe6de4a32da06ae1e3424210d75bb79d189e16e"
+    },
+    {
+      "path": "results/mois_independent_bhl_matched_turnover_20261206/include_generic_flower_20_confusion.csv",
+      "bytes": 143,
+      "sha256": "be8fe8e7d3027513f4de6f6568583e0a830b17e2d6c738c2459b1badaf03c688",
+      "git_blob_sha": "197496d98c8c42f64965c0bc23b83cca77a5c331"
+    },
+    {
+      "path": "results/mois_independent_bhl_matched_turnover_20261206/include_generic_flower_20_transfer.csv",
+      "bytes": 1167,
+      "sha256": "8f6a87cd9a763cd7877f1075b9b8b4249d955bf0081ea901a267dd616ad6de3f",
+      "git_blob_sha": "f6e0a5063c3fe448999a3499883a724d1c54b4b2"
+    },
+    {
+      "path": "results/mois_independent_bhl_matched_turnover_20261206/include_generic_flower_20_turnover.csv",
+      "bytes": 3554,
+      "sha256": "9b8e35c39227f6cd3dda512589bbb223e6eb0ad79bbf0ca023880feee2d8220c",
+      "git_blob_sha": "38f7db87e6a476e3f32a921dee6890c9adad3eaa"
+    },
+    {
+      "path": "results/mois_independent_bhl_matched_turnover_20261206/include_generic_flower_50_confusion.csv",
+      "bytes": 143,
+      "sha256": "be8fe8e7d3027513f4de6f6568583e0a830b17e2d6c738c2459b1badaf03c688",
+      "git_blob_sha": "197496d98c8c42f64965c0bc23b83cca77a5c331"
+    },
+    {
+      "path": "results/mois_independent_bhl_matched_turnover_20261206/include_generic_flower_50_transfer.csv",
+      "bytes": 1172,
+      "sha256": "f92781864b32fe1111f23f56d34318426a647ef1bfbe3ec37aaba43b5ee9454e",
+      "git_blob_sha": "47e7dc974d907c037ccdd05218b23f821fa6fb07"
+    },
+    {
+      "path": "results/mois_independent_bhl_matched_turnover_20261206/include_generic_flower_50_turnover.csv",
+      "bytes": 3565,
+      "sha256": "f8ae740787c25bd24cdf3a3cceba78c11f31506e8ed7dccd3c3e097f0ae47c55",
+      "git_blob_sha": "a9e7a041a2d802b6dec0f21059a65bc59fbe8b21"
+    },
+    {
+      "path": "results/mois_independent_bhl_matched_turnover_20261206/receipt.json",
+      "bytes": 4610,
+      "sha256": "61af486161b3e132f05e62f00e0dbd2d9e4502b1081b1c6b68d0392463e2de37",
+      "git_blob_sha": "385a2c6820e8f1bae4e2cf80f72a06bf1fca7568"
+    },
+    {
+      "path": "scripts/analysis/mois_bhl_manuscript_summary_20261206.py",
+      "bytes": 27044,
+      "sha256": "621d8258be5a79a4cd4de9f22a1f67055ebce162f525364c32c9a9e9bf6bc040",
+      "git_blob_sha": "712bfa0074822eb1017a03d22fed762fbd62d205"
+    },
+    {
+      "path": "study_scope.json",
+      "bytes": 6694,
+      "sha256": "a58ea871ee8f23217a04f7839f66ca974c674704af34b135ecf26319a56cf27e",
+      "git_blob_sha": "30f0b2f93f47bc7d927d96887f1bf61de7c91bb8"
+    }
+  ]
+}

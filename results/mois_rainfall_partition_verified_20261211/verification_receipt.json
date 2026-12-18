@@ -1,0 +1,60 @@
+{
+  "status": "COMPLETE_ORIGINAL_OUTPUT_ARCHIVE_AUDIT",
+  "audit_run": 48668129185,
+  "audit_job": 149586652001,
+  "audit_commit": "ade1b11ae48c8c0abd5ea28255d0a3d003a28531",
+  "audit_artifact": {
+    "id": 16466765611,
+    "sha256": "309396856a081a8ff7e1d6e5611ddfc191e9beb914e432219a03340fca683058",
+    "size": 34585
+  },
+  "originals": [
+    {
+      "cohort": "bhl",
+      "artifact": {
+        "id": 16424004417,
+        "size": 24321,
+        "sha256": "b371f6b38ec843d0aaffd798f59e3f451fdf23eba6c5a3bc13cc2908af593cf2"
+      },
+      "members": {
+        "null_tests.csv": "dd93391c5e0d9c3d17aa54cfbd75c93d75289e07fe8e51d84975ef1cc8ef6bb1",
+        "slopes.csv": "3099cba9980efbfaa83e141a2d599adbef09567445db477032bde0a66f84cb5b"
+      },
+      "slopes": 480,
+      "tests": 48,
+      "log_value_checks": 1512,
+      "log_max_error": 0,
+      "closure_checks": 312,
+      "closure_max_error": 1.4099832412739488e-14,
+      "figure_checks": 48,
+      "figure_max_error": 4.440892098500626e-16
+    },
+    {
+      "cohort": "baseflor",
+      "artifact": {
+        "id": 16455954412,
+        "size": 9427,
+        "sha256": "cdcb02e753011b15bc25b98e6ba66fa373ff4a21815fef7eb6fbf2f2c3639c5a"
+      },
+      "members": {
+        "null_tests.csv": "07d7c9c76ab6c97af1e238c23d73663c6fa5fb8952d1d60037367ad96daaff32",
+        "omission_meta.csv": "20bdfdf291cee97e8dadfef6573385e093659d96228fd403094e6ddf8ec98279",
+        "omission_white.csv": "89a547a67fc834abc37aebe69c4115cde41d07466dd096fcb27400e3bdd2b365",
+        "slopes.csv": "c09a690ffc4b84a114d27d8c5d9e44169bce29f38363a2aff9fbce5e8faf43cb"
+      },
+      "slopes": 120,
+      "tests": 12,
+      "log_value_checks": 1428,
+      "log_max_error": 0,
+      "closure_checks": 78,
+      "closure_max_error": 5.551115123125783e-15,
+      "figure_checks": 48,
+      "figure_max_error": 1.1102230246251565e-16
+    }
+  ],
+  "slopes_csv_reconstruction": "All slope records were printed as exact CSV strings by the independent audit. LF reconstruction from the logged strings reproduces the original SHA256 for each original slopes.csv. Null test and omission numeric records remain in the two original log receipts.",
+  "source_receipts": [
+    "../source_receipts/mois_bhl_local_moisture_partition_20261211_log_receipt.json",
+    "../source_receipts/mois_baseflor_local_moisture_partition_20261211_log_receipt.json"
+  ]
+}
